@@ -1,10 +1,82 @@
 {
-  "versionCode": 10,
-  "versionName": "1.0.9",
-  "url": "https://github.com/mohadexter/Pixie-Dust-capture-handshake-for-android-without-root/releases/download/v1.0.9/PixieDust-release.apk",
-  "sha256": "636fdf9ef66e31d0a842642c0b84fc0556da4027bf423cf0ecc59f871dec0489",
-  "size": 32099515,
+  "versionCode": 11,
+  "versionName": "1.0.10",
+  "url": "https://github.com/mohadexter/Pixie-Dust-capture-handshake-for-android-without-root/releases/download/v1.0.10/PixieDust-release.apk",
+  "sha256": "b8613a5c0fa1f29734ccfe9fb082fb8ac8e0199c462dab842a750e59ba1dc0ae",
+  "size": 32767013,
   "changelog": [
+    {
+      "versionCode": 11,
+      "versionName": "1.0.10",
+      "date": "2026-12-01",
+      "items": [
+        {
+          "type": "new",
+          "en": "A new Tools menu gathers the WPA Cracker, Capture converter, Hash manager and Speed test",
+          "fr": "Un nouveau menu Outils rassemble le Craqueur WPA, le Convertisseur de capture, le Gestionnaire de hash et le Test de vitesse"
+        },
+        {
+          "type": "new",
+          "en": "WPA Cracker via wordlist: crack a captured handshake offline with a wordlist, the built-in list, SSID-based guesses or a mask",
+          "fr": "Craqueur WPA par liste de mots : cassez un handshake capturé hors ligne avec une liste de mots, la liste intégrée, des essais basés sur le SSID ou un masque"
+        },
+        {
+          "type": "new",
+          "en": "Capture converter: open a .pcap, .pcapng or .cap, inspect its networks, save them as .hc22000 or jump straight into the cracker",
+          "fr": "Convertisseur de capture : ouvrez un .pcap, .pcapng ou .cap, inspectez ses réseaux, enregistrez-les en .hc22000 ou passez directement au craqueur"
+        },
+        {
+          "type": "new",
+          "en": "Hash manager: merge several .hc22000 files, remove duplicates, inspect the networks and export",
+          "fr": "Gestionnaire de hash : fusionnez plusieurs fichiers .hc22000, supprimez les doublons, inspectez les réseaux et exportez"
+        },
+        {
+          "type": "new",
+          "en": "Wordlists are downloaded from the project's GitHub wordlists folder: a new file appears automatically and a deleted one disappears",
+          "fr": "Les listes de mots sont téléchargées depuis le dossier wordlists du projet sur GitHub : un nouveau fichier apparaît automatiquement et un fichier supprimé disparaît"
+        },
+        {
+          "type": "improvement",
+          "en": "The wordlist download shows the percentage and the downloaded / total size; lists are unpacked automatically and an already downloaded list opens instantly",
+          "fr": "Le téléchargement d'une liste affiche le pourcentage et la taille téléchargée / totale ; les listes sont décompressées automatiquement et une liste déjà téléchargée s'ouvre instantanément"
+        },
+        {
+          "type": "new",
+          "en": "A .pcap, .pcapng or .cap can be picked directly in the cracker; it is prepared automatically before the run",
+          "fr": "Un .pcap, .pcapng ou .cap peut être choisi directement dans le craqueur ; il est préparé automatiquement avant l'exécution"
+        },
+        {
+          "type": "new",
+          "en": "RTL8192EU adapters and the experimental RTL8192CU / RTL8188CU / RTL8188RU family",
+          "fr": "Adaptateurs RTL8192EU et famille expérimentale RTL8192CU / RTL8188CU / RTL8188RU"
+        },
+        {
+          "type": "fix",
+          "en": "Some handshakes crack about twice as fast; the speed and time-left displays are more accurate",
+          "fr": "Certains handshakes se cassent environ deux fois plus vite ; la vitesse et le temps restant affichés sont plus précis"
+        },
+        {
+          "type": "fix",
+          "en": "Progress and Stop work correctly during a run, and the password-found card no longer reappears",
+          "fr": "La progression et le bouton Arrêter fonctionnent correctement pendant une exécution, et la carte « mot de passe trouvé » ne réapparaît plus"
+        },
+        {
+          "type": "new",
+          "en": "Updates download and install inside the app",
+          "fr": "Les mises à jour se téléchargent et s'installent dans l'application"
+        },
+        {
+          "type": "new",
+          "en": "Arabic (right-to-left), Spanish, Portuguese, Russian, Chinese and Turkish",
+          "fr": "Arabe (de droite à gauche), espagnol, portugais, russe, chinois et turc"
+        },
+        {
+          "type": "improvement",
+          "en": "The adapter bar is red / green / amber for no adapter / supported / unsupported, and the titles are clearer",
+          "fr": "La bande de l'adaptateur est rouge / verte / ambre selon qu'il n'y a pas d'adaptateur / qu'il est pris en charge / qu'il ne l'est pas, et les titres sont plus clairs"
+        }
+      ]
+    },
     {
       "versionCode": 10,
       "versionName": "1.0.9",
