@@ -35,7 +35,7 @@
 
 
 # Download APK 📥
-> https://github.com/mohadexter/Pixie-Dust-capture-handshake-for-android-without-root/releases/tag/v1.0.9
+> https://github.com/mohadexter/Pixie-Dust-capture-handshake-for-android-without-root/releases/tag/v1.0.10
 
 
 ## Table of contents
