@@ -127,9 +127,9 @@ RTL). Capture, PIN recovery and history are unchanged.
 
 - Package `ma.pixiedust.app`, versionCode 11, versionName 1.0.10, minSdk 24,
   targetSdk 36, `arm64-v8a` + `armeabi-v7a`.
-- Signed with the existing release key (`apksigner` certificate SHA-256
-  `7d4b2127cd71b659444d58a4da013f92cc4064e3fddc0b1c2a1eb8264bd7cb9a`).
-- APK SHA-256 `b8613a5c0fa1f29734ccfe9fb082fb8ac8e0199c462dab842a750e59ba1dc0ae`,
+- Signed with the existing release key of 1.0.9 (same certificate, so it updates in place) (`apksigner` certificate SHA-256
+  `18fab90662b96344e4548c36bcc5eebbb7c714582af2b120b746cdbfcfabb17c`).
+- APK SHA-256 `916855aa9869364513fab820fa9ff5ffcc39445e83250674d61c2d2649d2377e`,
   32,767,013 bytes.
 
 ---
@@ -167,7 +167,7 @@ Capture, PIN recovery and history are unchanged.
 
 - Package `ma.pixiedust.app`, versionCode 10, versionName 1.0.9, minSdk 24,
   targetSdk 36, `arm64-v8a` + `armeabi-v7a`.
-- Signed with the existing release key (`apksigner` certificate SHA-256
+- Signed with the existing release key of 1.0.9 (same certificate, so it updates in place) (`apksigner` certificate SHA-256
   `7d4b2127...`).
 
 ---
@@ -214,7 +214,7 @@ history behaviour changed.
 
 - Package `ma.pixiedust.app`, versionCode 9, versionName 1.0.8, minSdk 24,
   targetSdk 36, `arm64-v8a` + `armeabi-v7a`.
-- Signed with the existing release key (`apksigner` certificate SHA-256
+- Signed with the existing release key of 1.0.9 (same certificate, so it updates in place) (`apksigner` certificate SHA-256
   `18fab906...`).
 
 ---
@@ -263,7 +263,7 @@ changes in this release.
 
 - Package `ma.pixiedust.app`, versionCode 8, versionName 1.0.7, minSdk 24,
   targetSdk 36, `arm64-v8a` + `armeabi-v7a`.
-- Signed with the existing release key (`apksigner` certificate SHA-256
+- Signed with the existing release key of 1.0.9 (same certificate, so it updates in place) (`apksigner` certificate SHA-256
   `18fab906...`).
 
 ---
