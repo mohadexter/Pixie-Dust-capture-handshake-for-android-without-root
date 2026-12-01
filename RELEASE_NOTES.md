@@ -1,4 +1,140 @@
-﻿# Pixie Dust 1.0.9 - RTL8188FTV, Radio Switch Fix, Donations
+# Pixie Dust 1.0.10 - Tools, New Adapters, Faster Cracking, Wordlists from GitHub
+
+Release number: 1.0.10 (versionCode 11), continuing the published 1.0.9 line.
+Everything below is new since 1.0.9: 1.0.10 was never published on its own, so
+this build carries all of it at once.
+
+A new Tools screen, two more adapter families, a capture converter, a capture
+picked in the cracker being converted automatically, wordlists read straight
+from the GitHub folder, nonce-corrected handshakes cracking about twice as fast,
+and a large interface pass (in-app update install, eight languages with Arabic
+RTL). Capture, PIN recovery and history are unchanged.
+
+## What is new in this release
+
+1. **Tools screen**
+   - The header icon opens Tools, which gathers the **WPA Cracker via
+     wordlist**, the **Capture converter**, the **Hash manager**, the PBKDF2
+     speed test, Settings and the project link. 1.0.9 only had the Settings
+     icon there.
+   - The cracker and the hash tools are the same screens as before, reachable
+     from one place instead of four header icons that no longer fit.
+
+2. **RTL8192EU support**
+   - New driver for the `rtl8xxxu` chip, written for this app's own driver
+     layer: `0bda:818b`, `0bda:818c`, TP-Link TL-WN821N v5/v6,
+     TL-WN822N v4, TL-WN823N v2/v3, D-Link DWA-131 rev. E. 2.4 GHz only.
+   - Bundled firmware `rtl8192eu_nic.bin`; full bring-up, monitor mode and
+     channel hops.
+
+3. **RTL8192CU / RTL8188CU / RTL8188RU support (experimental)**
+   - New driver covering the full `rtl8192c_usb_ids[]` table (72 IDs):
+     ALFA AWUS036NHR, Edimax EW-7811Un, Netgear WNA1000M,
+     Belkin Surf N300, TP-Link TL-WN8200ND and more.
+   - Firmware `rtl8192cufw_A/B/TMSC.bin` ships inside the APK.
+   - Marked **experimental** on the adapter screen: RX, TX and power-off have
+     not been exercised on real hardware yet, so treat it as untested.
+
+4. **Capture converter (Tools -> Capture converter)**
+   - Reads `.pcap`, `.pcapng` and `.cap`, detected from the magic bytes, never
+     the extension.
+   - radiotap / PPI / Prism / AVS / raw 802.11, with CRC-32 FCS detection.
+   - Feeds the same sink as a live capture, so the `WPA*01` / `WPA*02` lines it
+     writes are identical to the app's own.
+   - One row per network, save `.hc22000`, or jump straight into the cracker.
+   - **The cracker now converts a picked capture automatically** before the run,
+     so a `.pcap` can be used directly instead of only a `.hc22000`. The type is
+     read from the first bytes as well as the name, so a `.cap` or a capture
+     with no extension is still handled.
+
+5. **Cracker speed on nonce-corrected handshakes**
+   - A `.hc22000` line whose message-pair byte carries the nonce-correction
+     bit (`0x80`) makes the verifier try seventeen ANonce values per candidate.
+     Every one of those checks ran in Python, held the interpreter lock, and so
+     could not use more than one core: such a file was stuck near 2,000
+     candidates a second however many threads the phone has, while a line
+     without that bit ran at the full engine speed.
+   - The line is now parsed and pre-hashed once per file, and the seventeen
+     checks reuse the PRF's SHA-1 state and pre-built HMAC pads instead of
+     rebuilding them from the hex text every time.
+   - Measured on the same line: **245 us -> 111 us per candidate** (1.97x), with
+     the same results on every hash kind (PMKID, PSK-SHA256, EAP-SHA1,
+     FT-PSK, and both ANonce byte orders).
+   - The number on screen now counts **real candidates**: lines shorter than
+     eight characters, which no WPA key can be, are still read (they define the
+     progress percentage) but are no longer counted as guesses.
+
+6. **Word sources, including downloadable lists**
+   - Built-in common-password list, candidates derived from the SSID, and a
+     hashcat-style mask (`?d ?l ?u ?s ?a`), capped at 10 million candidates.
+   - **Wordlists are just files in the repository**: the app reads the
+     `wordlists/` folder listing from GitHub, so dropping a `.gz`, `.zip` or
+     `.txt` there is enough for it to appear on the phone, with no manifest to
+     edit and no app update.
+   - Only files that are really in that folder are shown: a list deleted from
+     GitHub disappears from the app, and an old `catalog.json` cannot bring it
+     back. The catalog is optional and may only describe files that exist.
+   - Each entry shows the download size, and the download dialog shows the
+     percentage next to the megabytes received out of the total.
+   - Downloads are decompressed automatically (gzip, zip or plain text is
+     detected from the bytes, never the extension) and checked against git's
+     own blob SHA-1, which rejects a truncated transfer before it becomes a
+     short wordlist.
+   - The folder is re-read each time the list is opened, so a newly uploaded
+     file appears at once; the last listing is kept and reused when the phone
+     is offline or GitHub's anonymous request limit is reached.
+   - A downloaded list is counted while it is unpacked, so selecting it again
+     does not re-read a multi-gigabyte file.
+   - A run that refuses to start now says why instead of ending with "0 tried".
+
+7. **Hash manager (Tools -> Hash manager)**
+   - Merge several `.hc22000` files, drop duplicates, inspect the networks, and
+     export the merged set or a CSV.
+
+8. **In-app update install**
+   - The verified APK is handed to Android's `PackageInstaller` session from
+     inside the app; the user no longer leaves Pixie Dust for a file manager.
+     The system confirmation sheet and the unknown-sources check remain.
+
+9. **Languages and typography**
+   - Eight bundled languages: English, French, **Arabic (full, RTL)**, Spanish,
+     Portuguese, Russian, Chinese (Simplified) and Turkish. The five new
+     languages cover the main screens and fall back to English elsewhere.
+   - The interface uses the Android system typeface (Roboto). Arabic, CJK and
+     every other script render natively, and the app stays the size it was
+     before the font experiment.
+   - `supportsRtl` is now enabled, and a stored Arabic choice is no longer
+     discarded.
+
+10. **Scan screen and cracker fixes**
+   - The adapter strip is **red** with no adapter, **green** with a supported
+     one, and **amber** with an attached but unsupported one.
+   - The cracker title now reads **WPA Cracker via wordlist**, and the picker
+     reads **Upload wordlist**.
+   - The success card no longer reappears every time the cracker screen is
+     reopened after a password was found; it is shown once per result.
+   - A weekly, dismissible Telegram invitation with the Telegram mark.
+   - The release build's code shrinker (R8) had removed the three methods
+     Python calls to report a run: `onProgress`, `onWord` and the stop flag's
+     `shouldStop`. The cracking itself still worked, but the screen stayed at
+     **0%**, the live candidate never changed, and **Stop** did nothing.
+   - Keep rules now preserve those methods, so percentage, speed, time left,
+     live candidate and Stop behave like the debug build.
+   - The percentage now shows two decimals, so even a multi-million-word list
+     visibly moves in the first second.
+
+## Verification
+
+- Package `ma.pixiedust.app`, versionCode 11, versionName 1.0.10, minSdk 24,
+  targetSdk 36, `arm64-v8a` + `armeabi-v7a`.
+- Signed with the existing release key (`apksigner` certificate SHA-256
+  `7d4b2127cd71b659444d58a4da013f92cc4064e3fddc0b1c2a1eb8264bd7cb9a`).
+- APK SHA-256 `b8613a5c0fa1f29734ccfe9fb082fb8ac8e0199c462dab842a750e59ba1dc0ae`,
+  32,767,013 bytes.
+
+---
+
+# Pixie Dust 1.0.9 - RTL8188FTV, Radio Switch Fix, Donations
 
 Release number: 1.0.9 (versionCode 10).
 
@@ -32,16 +168,7 @@ Capture, PIN recovery and history are unchanged.
 - Package `ma.pixiedust.app`, versionCode 10, versionName 1.0.9, minSdk 24,
   targetSdk 36, `arm64-v8a` + `armeabi-v7a`.
 - Signed with the existing release key (`apksigner` certificate SHA-256
-  `18fab906...`).
-
----
-
-## Verification
-
-- Package `ma.pixiedust.app`, versionCode 10, versionName 1.0.9, minSdk 24,
-  targetSdk 36, `arm64-v8a` + `armeabi-v7a`.
-- Signed with the existing release key (`apksigner` certificate SHA-256
-  `18fab906...`).
+  `7d4b2127...`).
 
 ---
 
