@@ -109,8 +109,6 @@ The interface is **Java + XML**; the radio engine is embedded **Python 3.11** (C
 | 📶 **Signal-sorted network list** | Strongest first, with manufacturer and (when known) router model, cached on-device |
 | 📁 **Handshake storage** | Saved to `Download/Handshake` (not `Android/data`), configurable in Settings |
 | 📊 **Results & private history** | Split **Handshake** / **PixieDust** tabs, stored locally only |
-| ❌ **Honest failures** | Every failed operation shows a red X and the actual reason, never a fake success |
-| 🔄 **Optional in-app updates** | GitHub changelog check, SHA-256 + signature verified download, install only on tap |
 | 🌍 **12 languages** | English, French, Arabic (RTL), Spanish, Portuguese, Russian, Chinese, Turkish, German, Italian, Japanese, Indonesian |
 
 No third-party product name appears in the interface; required license/NOTICE files still ship with the source and app.
