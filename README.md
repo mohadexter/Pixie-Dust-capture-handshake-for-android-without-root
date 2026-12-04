@@ -1,5 +1,4 @@
-# PixieCoreX — Android Wi-Fi Security Auditing & Handshake Capture, No Root
-
+# PixieCoreX — Android PixieDust WPS & Capture handshake via USB OTG — No Root
 <p align="center">
   <img src="docs/social-preview.png" alt="PixieCoreX Social Preview" width="100%">
 </p>
