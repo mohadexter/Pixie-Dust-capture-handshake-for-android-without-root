@@ -224,7 +224,7 @@ Atheros devices using `/dev/random` are generally **not** affected. Vendors re-s
 
 Runs on any Android 7.0–16 phone with USB OTG support (high-power adapters may need a powered hub).
 
-### Screenshots (1.0.8)
+### Screenshots 🖼️
 
 These frames were captured on a real phone running **1.0.8**; the current build adds the Tools screen, the Wi-Fi audit and the offline cracker.
 
