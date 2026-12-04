@@ -85,7 +85,7 @@ Questions or support: **[t.me/PixieDustapp](https://t.me/PixieDustapp)**
 2. **Capture** a WPA 4-way handshake, or **harvest a PMKID** without waiting for a client.
 3. **Convert** a capture to hashcat's `.hc22000` format.
 4. **Crack** it offline on the phone with a wordlist, the built-in list, SSID-based guesses or a mask.
-5. **Audit** the network with three checks: **PBC WPS**, **Reveal a hidden SSID** and **Evil twin**.
+5. **PixieDust WPS** and **PBC WPS**
 
 The interface is **Java + XML**; the radio engine is embedded **Python 3.11** (Chaquopy) on top of **libusb**. No root, no `wpa_supplicant`, no second machine.
 
