@@ -96,7 +96,7 @@ The interface is **Java + XML**; the radio engine is embedded **Python 3.11** (C
 |---|---|
 | 🤝 **WPA 4-way handshake capture** | Validated by the bundled handshake validator before a pcap is ever saved |
 | 🆔 **PMKID harvest** | Forges one association and reads the PMKID the AP returns — no client has to reconnect. WPA2-PSK on 2.4 GHz |
-| 🔑 **Offline WPA cracker** | A `.hc22000` file against a wordlist, on-device; GitHub wordlists, the built-in common-password list, SSID variants and a mask (up to 10,000,000 candidates) |
+| 🔑 **Offline WPA cracker** | A `.hc22000` file against a wordlist, on-device; GitHub wordlists, the built-in common-password list, (up to 10,000,000 candidates) |
 | ⚡ **WPA Cracker hand-off** | After a successful handshake or PMKID capture, one button opens the cracker with the file already loaded |
 | 🔁 **Capture converter** | `.pcap`, `.pcapng` or `.cap` in, hashcat `-m 22000` out, offline; the format is detected from the bytes |
 | 🧰 **Hash manager** | Merge several `.hc22000` files, drop duplicates, inspect the networks, export the set or a CSV |
