@@ -1,7 +1,9 @@
 package ma.pixiedust.app.ui;
 
+import android.app.PendingIntent;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
+import android.content.pm.PackageInstaller;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -13,11 +15,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
 
 import ma.pixiedust.app.PixieApp;
 import ma.pixiedust.app.R;
 import ma.pixiedust.app.core.ApkVerifier;
 import ma.pixiedust.app.core.Prefs;
+import ma.pixiedust.app.core.UpdateReceiver;
 import ma.pixiedust.app.databinding.ActivityInstallBinding;
 
 /**
@@ -138,12 +144,58 @@ public class InstallActivity extends AppCompatActivity {
             }
             return;
         }
+        if (targetCode > 0) {
+            prefs.setPendingWhatsNew(targetCode);
+        }
+        // Hand the APK straight to the system installer through a session, so
+        // the user never leaves the app for a file manager.
+        if (installThroughSession()) {
+            return;
+        }
+        installThroughIntent();
+    }
+
+    /** PackageInstaller session: the OS still asks, but the flow stays in-app. */
+    private boolean installThroughSession() {
+        try {
+            PackageInstaller installer = getPackageManager().getPackageInstaller();
+            PackageInstaller.SessionParams params = new PackageInstaller.SessionParams(
+                    PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+            params.setAppPackageName(getPackageName());
+            int sessionId = installer.createSession(params);
+            PackageInstaller.Session session = installer.openSession(sessionId);
+            try (InputStream in = new FileInputStream(apk);
+                 OutputStream out = session.openWrite("base.apk", 0, apk.length())) {
+                byte[] buffer = new byte[64 * 1024];
+                int read;
+                while ((read = in.read(buffer)) > 0) {
+                    out.write(buffer, 0, read);
+                }
+                session.fsync(out);
+            }
+
+            Intent callback = new Intent(this, UpdateReceiver.class)
+                    .setAction(UpdateReceiver.ACTION_INSTALL_COMMIT)
+                    .putExtra(UpdateReceiver.EXTRA_SESSION_ID, sessionId);
+            int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                flags |= PendingIntent.FLAG_MUTABLE;
+            }
+            PendingIntent pending = PendingIntent.getBroadcast(this, sessionId, callback, flags);
+            session.commit(pending.getIntentSender());
+            b.btnInstall.setEnabled(false);
+            b.installBody.setText(R.string.install_starting);
+            return true;
+        } catch (Exception ignored) {
+            // A vendor build without working sessions still gets the classic path.
+            return false;
+        }
+    }
+
+    private void installThroughIntent() {
         try {
             Uri uri = FileProvider.getUriForFile(this,
                     getPackageName() + ".fileprovider", apk);
-            if (targetCode > 0) {
-                prefs.setPendingWhatsNew(targetCode);
-            }
             Intent install = new Intent(Intent.ACTION_VIEW)
                     .setDataAndType(uri, "application/vnd.android.package-archive")
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)

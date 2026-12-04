@@ -17,12 +17,15 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -85,12 +88,35 @@ public final class Repo {
     // ------------------------------------------------------------------- state
     public final List<String> logs = new ArrayList<>();
     public volatile List<AccessPoint> accessPoints = new ArrayList<>();
+    /**
+     * How many consecutive scans missed each carried-over BSSID. A faint AP is
+     * kept for one pass so it stops blinking, then dropped for good.
+     */
+    private final Map<String, Integer> misses = new HashMap<>();
     /** Live clients per BSSID, refreshed from the Python snapshots every ~0.5 s. */
     public volatile Map<String, List<Data.Client>> liveClients = Collections.emptyMap();
     public volatile boolean scanning;
     public volatile boolean attacking;
     public volatile boolean capturing;
     public volatile Data.Handshake handshake;
+    /** BSSID the stored handshake belongs to, so another network never shows it. */
+    public volatile String handshakeBssid = "";
+    /** True once the saved handshake has been announced on screen. */
+    public volatile boolean handshakeAnnounced;
+    public volatile boolean harvestingPmkid;
+    public volatile Data.Pmkid pmkid;
+    /** BSSID the stored PMKID belongs to, same rule as the handshake. */
+    public volatile String pmkidBssid = "";
+    /** True once the harvested PMKID has been announced on screen. */
+    public volatile boolean pmkidAnnounced;
+    /** One WPS/audit action at a time: it owns the radio like a capture does. */
+    public volatile boolean auditing;
+    /** Which audit action is running / produced the stored result. */
+    public volatile String auditTool = "";
+    public volatile String auditBssid = "";
+    public volatile Data.Decloak decloak;
+    public volatile Data.Pbc pbc;
+    public volatile Data.EvilTwin evilTwin;
     public volatile Stage stage = Stage.USB;
     public volatile PixieError error;
     public volatile Capture capture;
@@ -99,6 +125,8 @@ public final class Repo {
     public volatile String adapterDescription = "";
     public volatile ScanOutcome lastScan;
     public volatile AccessPoint target;
+    /** True once the PixieDust result has been announced on screen. */
+    public volatile boolean attackAnnounced;
     public volatile int countdown = 30;
     public volatile boolean engineAvailable = true;
 
@@ -113,7 +141,8 @@ public final class Repo {
         @Override
         public void run() {
             try {
-                if (foreground && !scanning && !attacking && !capturing) {
+                if (foreground && !scanning && !attacking && !capturing && !harvestingPmkid
+                        && !auditing) {
                     if (countdown > 0) {
                         countdown--;
                     } else {
@@ -200,7 +229,7 @@ public final class Repo {
     // ------------------------------------------------------------------- scans
 
     public void triggerScan(boolean awaitPermission) {
-        if (scanning || attacking || capturing) {
+        if (scanning || attacking || capturing || harvestingPmkid || auditing) {
             return;
         }
         scanning = true;
@@ -213,14 +242,35 @@ public final class Repo {
                 if (!connectAdapter(null, awaitPermission)) {
                     return;
                 }
-                ScanOutcome outcome = bridge.scan(timeout, prefs.showAllNetworks(),
+                ScanOutcome outcome = bridge.scan(timeout, true,
                         line -> handleStreamedLog(line, null, null));
                 lastScan = outcome;
 
-                List<AccessPoint> sorted = new ArrayList<>();
-                for (AccessPoint ap : outcome.aps) {
-                    if (prefs.showAllNetworks() || ap.wps) {
-                        sorted.add(ap);
+                // Every access point the radio hears is listed, weak or far ones
+                // included: no WPS-only filter and no signal cut-off.
+                List<AccessPoint> sorted = new ArrayList<>(outcome.aps);
+                // A faint network is not decoded in every pass. Carry over what
+                // the previous pass saw so a distant AP does not blink out and
+                // back in between scans; it disappears once two passes miss it.
+                Set<String> heard = new HashSet<>();
+                for (AccessPoint ap : sorted) {
+                    heard.add(ap.bssid);
+                    misses.remove(ap.bssid);
+                }
+                if (!accessPoints.isEmpty()) {
+                    for (AccessPoint old : accessPoints) {
+                        if (heard.contains(old.bssid)) {
+                            continue;
+                        }
+                        Integer missed = misses.get(old.bssid);
+                        int count = missed == null ? 0 : missed;
+                        if (count >= 2) {
+                            // Two passes without hearing it: really gone.
+                            misses.remove(old.bssid);
+                            continue;
+                        }
+                        misses.put(old.bssid, count + 1);
+                        sorted.add(old);
                     }
                 }
                 // Strongest signal first, exactly as requested; the MAC keeps the
@@ -234,9 +284,6 @@ public final class Repo {
                     return a.bssid.compareTo(b.bssid);
                 });
                 accessPoints = sorted;
-                if (!prefs.showAllNetworks()) {
-                    addLog("WPS networks: " + sorted.size() + " of " + outcome.aps.size());
-                }
 
                 if (outcome.aps.isEmpty()) {
                     error = emptyScanError(outcome);
@@ -302,10 +349,14 @@ public final class Repo {
     // ------------------------------------------------------------------ attack
 
     public void startAttack(AccessPoint accessPoint, boolean deep, boolean autoVerify) {
+        if (auditing) {
+            return;
+        }
         cancelCurrent();
         target = accessPoint;
         attacking = true;
         stage = Stage.USB;
+        attackAnnounced = false;
         logs.clear();
         capture = null;
         crack = null;
@@ -408,7 +459,7 @@ public final class Repo {
     }
 
     public void verifyPin(AccessPoint accessPoint, String pin) {
-        if (accessPoint == null || pin == null || pin.isEmpty()) {
+        if (accessPoint == null || pin == null || pin.isEmpty() || auditing) {
             return;
         }
         attacking = true;
@@ -482,11 +533,14 @@ public final class Repo {
      */
     public void captureHandshake(final AccessPoint accessPoint, final int timeoutSeconds,
                                  final boolean deauth) {
-        if (accessPoint == null || scanning || attacking || capturing) {
+        if (accessPoint == null || scanning || attacking || capturing || harvestingPmkid
+                || auditing) {
             return;
         }
         capturing = true;
         handshake = null;
+        handshakeBssid = accessPoint.bssid;
+        handshakeAnnounced = false;
         error = null;
         logs.clear();
         // A fresh capture starts with an empty live table, so devices from an
@@ -523,6 +577,9 @@ public final class Repo {
                 } else {
                     addLog((result.complete ? "Complete handshake saved: " : "Partial capture saved: ")
                             + result.displayPath());
+                    if (result.hasHashFile()) {
+                        addLog("hashcat -m 22000: " + result.displayHashPath());
+                    }
                 }
             } catch (Throwable t) {
                 Data.Handshake failed = new Data.Handshake();
@@ -543,6 +600,351 @@ public final class Repo {
         capturing = false;
         addLog("Capture stopped by the user.");
         fire();
+    }
+
+    /** True when the stored capture result belongs to {@code bssid}. */
+    public boolean handshakeResultFor(String bssid) {
+        return handshake != null
+                && bssid != null && !bssid.isEmpty()
+                && handshakeBssid != null && !handshakeBssid.isEmpty()
+                && handshakeBssid.equalsIgnoreCase(bssid);
+    }
+
+    /**
+     * Forgets the last capture when the capture screen opens. Every visit starts
+     * clean: the saved pcap is already in the user's folder, so showing its banner
+     * again on the next visit only looks like a repeated result. A capture that is
+     * still running is left untouched.
+     */
+    public void resetHandshake() {
+        if (capturing) {
+            return;
+        }
+        if (handshake == null && (handshakeBssid == null || handshakeBssid.isEmpty())) {
+            return;
+        }
+        handshake = null;
+        handshakeBssid = "";
+        handshakeAnnounced = false;
+        fire();
+    }
+
+    // -------------------------------------------------------------------- pmkid
+
+    /**
+     * Harvests one PMKID from {@code accessPoint}. The engine forges an
+     * association that forces AKM=PSK and reads the PMKID the AP ships in its
+     * first EAPOL message. The resulting hashcat {@code WPA*01*} line is saved
+     * as a {@code .hc22000} file in {@code Download/<folder>/hc22000}.
+     */
+    public void startPmkidAttack(final AccessPoint accessPoint, final int timeoutSeconds) {
+        if (accessPoint == null || scanning || attacking || capturing || harvestingPmkid
+                || auditing) {
+            return;
+        }
+        harvestingPmkid = true;
+        pmkid = null;
+        pmkidBssid = accessPoint.bssid;
+        pmkidAnnounced = false;
+        error = null;
+        logs.clear();
+        liveClients = Collections.emptyMap();
+        fire();
+
+        Future<?> task = engine.submit(() -> {
+            try {
+                addLog("PMKID harvest: " + accessPoint.bssid + "  ch " + accessPoint.channel);
+                if (!connectAdapter(null, true)) {
+                    return;
+                }
+                Data.Pmkid result = bridge.pmkidAttack(
+                        accessPoint.bssid,
+                        accessPoint.ssid,
+                        accessPoint.channel,
+                        Math.max(15, timeoutSeconds),
+                        pmkidStagingFolder(),
+                        line -> handleStreamedLog(line, null, null));
+                if (result.ok && result.harvested && result.hasFile()) {
+                    publishPmkid(result);
+                }
+                pmkid = result;
+                if (!result.ok) {
+                    addLog("PMKID error: " + result.error);
+                } else if (result.harvested) {
+                    addLog("PMKID harvested: " + result.pmkid
+                            + "  →  " + result.displayPath());
+                } else {
+                    addLog(result.error.isEmpty()
+                            ? "No PMKID: the AP answered without a PMKID KDE."
+                            : result.error);
+                }
+            } catch (Throwable t) {
+                Data.Pmkid failed = new Data.Pmkid();
+                failed.error = message(t);
+                pmkid = failed;
+                error = mapError(message(t));
+                addLog("PMKID error: " + message(t));
+            } finally {
+                harvestingPmkid = false;
+                fire();
+            }
+        });
+        running = task;
+    }
+
+    public void cancelPmkidHarvest() {
+        cancelCurrent();
+        harvestingPmkid = false;
+        addLog("PMKID harvest stopped by the user.");
+        fire();
+    }
+
+    /** True when the stored PMKID result belongs to {@code bssid}. */
+    public boolean pmkidResultFor(String bssid) {
+        return pmkid != null
+                && bssid != null && !bssid.isEmpty()
+                && pmkidBssid != null && !pmkidBssid.isEmpty()
+                && pmkidBssid.equalsIgnoreCase(bssid);
+    }
+
+    /**
+     * Forgets the last harvest when the PMKID screen opens. Every visit starts
+     * clean: the hash is already in the user's folder, so showing its banner again
+     * on the next visit only looks like a repeated result. A harvest that is still
+     * running is left untouched.
+     */
+    public void resetPmkid() {
+        if (harvestingPmkid) {
+            return;
+        }
+        if (pmkid == null && (pmkidBssid == null || pmkidBssid.isEmpty())) {
+            return;
+        }
+        pmkid = null;
+        pmkidBssid = "";
+        pmkidAnnounced = false;
+        fire();
+    }
+
+    // ------------------------------------------------------------------ wps lab
+
+    /**
+     * Starts one audit action on {@code accessPoint}. Only one runs at a time and
+     * it holds the radio for the engine tools; {@code known_pins} is offline.
+     */
+    private boolean beginAudit(AccessPoint accessPoint, String tool) {
+        if (accessPoint == null || scanning || attacking || capturing
+                || harvestingPmkid || auditing) {
+            return false;
+        }
+        auditing = true;
+        auditTool = tool;
+        auditBssid = accessPoint.bssid;
+        decloak = null;
+        pbc = null;
+        evilTwin = null;
+        error = null;
+        logs.clear();
+        fire();
+        return true;
+    }
+
+    private void endAudit() {
+        auditing = false;
+        fire();
+    }
+
+    /** Hidden SSID guess: one bounded decloak campaign on the AP's channel. */
+    public void runDecloak(final AccessPoint accessPoint) {
+        if (!beginAudit(accessPoint, "decloak")) {
+            return;
+        }
+        Future<?> task = engine.submit(() -> {
+            try {
+                addLog("Decloak: " + accessPoint.bssid + "  ch " + accessPoint.channel);
+                if (!connectAdapter(null, true)) {
+                    return;
+                }
+                Data.Decloak result = bridge.decloak(
+                        accessPoint.bssid,
+                        accessPoint.ssid,
+                        accessPoint.channel,
+                        45f,
+                        line -> handleStreamedLog(line, null, null));
+                decloak = result;
+                if (!result.error.isEmpty()) {
+                    error = mapError(result.error);
+                    addLog("Decloak error: " + result.error);
+                } else if (result.ok) {
+                    addLog("Hidden SSID revealed: " + result.ssid);
+                } else {
+                    addLog("No name matched after " + result.sent + "/"
+                            + result.planned + " probes.");
+                }
+            } catch (Throwable t) {
+                Data.Decloak failed = new Data.Decloak();
+                failed.error = message(t);
+                decloak = failed;
+                error = mapError(message(t));
+                addLog("Decloak error: " + message(t));
+            } finally {
+                endAudit();
+            }
+        });
+        running = task;
+    }
+
+    /** PBC WPS: associate only while the AP's button window is open. */
+    public void runPbc(final AccessPoint accessPoint) {
+        if (!beginAudit(accessPoint, "pbc")) {
+            return;
+        }
+        Future<?> task = engine.submit(() -> {
+            try {
+                addLog("PBC WPS: " + accessPoint.bssid
+                        + "  ch " + accessPoint.channel);
+                addLog("One attempt: press the router's WPS button before starting, then wait.");
+                if (!connectAdapter(null, true)) {
+                    return;
+                }
+                Data.Pbc result = bridge.pbcCapture(
+                        accessPoint.bssid,
+                        accessPoint.ssid,
+                        accessPoint.channel,
+                        60f,
+                        line -> handleStreamedLog(line, null, null));
+                pbc = result;
+                if (!result.error.isEmpty()) {
+                    error = mapError(result.error);
+                    addLog("PBC WPS error: " + result.error);
+                } else if (result.ok) {
+                    addLog("Password recovered. It is shown on screen and never uploaded.");
+                } else {
+                    addLog("No PSK: " + (result.detail.isEmpty()
+                            ? "no WPS button window answered."
+                            : result.detail));
+                }
+            } catch (Throwable t) {
+                Data.Pbc failed = new Data.Pbc();
+                failed.error = message(t);
+                pbc = failed;
+                error = mapError(message(t));
+                addLog("PBC WPS error: " + message(t));
+            } finally {
+                endAudit();
+            }
+        });
+        running = task;
+    }
+
+    public void cancelAudit() {
+        if (!auditing) {
+            return;
+        }
+        cancelCurrent();
+        auditing = false;
+        addLog("Audit stopped by the user.");
+        fire();
+    }
+
+    /** Clears the previous audit result when its screen opens. */
+    public void resetAudit() {
+        if (auditing) {
+            return;
+        }
+        auditTool = "";
+        auditBssid = "";
+        decloak = null;
+        pbc = null;
+        evilTwin = null;
+        error = null;
+        logs.clear();
+        fire();
+    }
+
+    /**
+     * Read-only evil-twin check: compares every BSSID that advertises the same
+     * name in the last scan. Nothing is transmitted; the APs are already known.
+     */
+    public void runEvilTwin(final AccessPoint accessPoint) {
+        if (!beginAudit(accessPoint, "eviltwin")) {
+            return;
+        }
+        Future<?> task = engine.submit(() -> {
+            try {
+                String name = accessPoint.ssid == null ? "" : accessPoint.ssid;
+                addLog("Evil twin check: comparing every BSSID that uses \""
+                        + name + "\". Nothing is transmitted.");
+                Data.EvilTwin result = new Data.EvilTwin();
+                List<AccessPoint> all = accessPoints;
+                Set<String> ouis = new HashSet<>();
+                Set<String> security = new HashSet<>();
+                if (all != null) {
+                    for (AccessPoint other : all) {
+                        if (other == null || other.ssid == null || other.isHidden()) {
+                            continue;
+                        }
+                        if (!other.ssid.equalsIgnoreCase(name)) {
+                            continue;
+                        }
+                        result.aps.add(other);
+                        String bssid = other.bssid == null
+                                ? "" : other.bssid.toUpperCase(Locale.US);
+                        ouis.add(bssid.length() >= 8 ? bssid.substring(0, 8) : bssid);
+                        security.add(other.encryption == null || other.encryption.trim().isEmpty()
+                                ? "OPEN"
+                                : other.encryption.trim().toUpperCase(Locale.US));
+                    }
+                }
+                result.differentVendor = ouis.size() > 1;
+                result.downgrade = security.size() > 1;
+                // Keep the working state visible long enough to read.
+                try {
+                    Thread.sleep(900);
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                }
+                evilTwin = result;
+                addLog(result.aps.size() < 2
+                        ? "No other BSSID uses this name."
+                        : result.aps.size() + " BSSID(s) use this name.");
+            } catch (Throwable t) {
+                Data.EvilTwin failed = new Data.EvilTwin();
+                failed.ok = false;
+                failed.error = message(t);
+                evilTwin = failed;
+                error = mapError(message(t));
+                addLog("Evil twin check error: " + message(t));
+            } finally {
+                endAudit();
+            }
+        });
+        running = task;
+    }
+
+    /** Private working folder; the .hc22000 file is copied out right after the run. */
+    private String pmkidStagingFolder() {
+        return new File(context.getCacheDir(), "pmkid").getAbsolutePath();
+    }
+
+    /**
+     * Copies the harvested hash into {@code Download/<folder>/hc22000}. On any
+     * failure the private path is kept and shown, never a save that did not happen.
+     */
+    private void publishPmkid(Data.Pmkid result) {
+        File src = new File(result.path);
+        if (!src.isFile()) {
+            return;
+        }
+        Published published = publishFile(src, "application/octet-stream", "hc22000");
+        if (published == null) {
+            return;
+        }
+        result.publicPath = published.path;
+        result.publicUri = published.uri;
+        if (src.delete()) {
+            result.path = published.path;
+        }
     }
 
     /** Private working folder; pcap files are copied out of it right after capture. */
@@ -569,106 +971,200 @@ public final class Repo {
     }
 
     /**
-     * Copies the staged pcap into the chosen public folder. A SAF folder wins when
-     * the user picked one; otherwise MediaStore writes Download/&lt;folder&gt; on
-     * Android 10+ (no permission needed) and the public folder directly on older
-     * releases. On any failure the private path is kept and reported honestly
-     * instead of claiming a save that did not happen.
+     * Copies the staged pcap and hc22000 files into their public folders:
+     * {@code Download/<folder>/pcap} and {@code Download/<folder>/hc22000}.
+     * A SAF folder wins when the user picked one; otherwise MediaStore writes
+     * under Download on Android 10+ (no permission needed) and the public
+     * folder directly on older releases. On any failure the private path is
+     * kept and reported honestly instead of claiming a save that did not happen.
      */
     private void publishHandshake(Data.Handshake result) {
-        File src = new File(result.path);
-        if (!src.isFile()) {
+        File pcap = new File(result.path);
+        if (pcap.isFile()) {
+            Published published = publishFile(pcap, "application/vnd.tcpdump.pcap", "pcap");
+            if (published != null) {
+                result.publicPath = published.path;
+                result.publicUri = published.uri;
+                if (pcap.delete()) {
+                    result.path = published.path;
+                }
+            }
+        }
+        if (result.hc22000Path == null || result.hc22000Path.trim().isEmpty()) {
             return;
         }
-        String name = src.getName();
-        boolean published = false;
-        String tree = prefs.handshakeTreeUri();
-        if (!tree.isEmpty()) {
-            published = publishToTree(result, src, name, Uri.parse(tree));
+        File hc = new File(result.hc22000Path);
+        if (!hc.isFile()) {
+            return;
         }
-        if (!published) {
-            published = publishToDownloads(result, src, name);
-        }
-        if (published && src.delete()) {
-            result.path = result.publicPath;
+        Published published = publishFile(hc, "application/octet-stream", "hc22000");
+        if (published != null) {
+            result.publicHc22000Path = published.path;
+            result.publicHc22000Uri = published.uri;
+            if (hc.delete()) {
+                result.hc22000Path = published.path;
+            }
         }
     }
 
-    /** Writes the pcap into the tree the user picked with the system folder picker. */
-    private boolean publishToTree(Data.Handshake result, File src, String name, Uri treeUri) {
+    /** Where a published file ended up: display path plus content URI (if any). */
+    private static final class Published {
+        final String path;
+        final String uri;
+
+        Published(String path, String uri) {
+            this.path = path;
+            this.uri = uri;
+        }
+    }
+
+    /**
+     * Publishes a generated text file (converted {@code .hc22000}, a merged hash
+     * set, a CSV export) next to the captures, in {@code <folder>/<subfolder>}.
+     *
+     * <p>The text is staged in the app cache first so the existing SAF/MediaStore
+     * writers can copy it like any capture file. Returns the display path, or
+     * {@code ""} when the save failed; never a path that does not exist.
+     */
+    public String publishText(String name, String text, String mime, String subfolder) {
+        File dir = new File(context.getCacheDir(), "export");
+        //noinspection ResultOfMethodCallIgnored
+        dir.mkdirs();
+        File staged = new File(dir, name);
+        try (FileOutputStream out = new FileOutputStream(staged)) {
+            out.write(text.getBytes(StandardCharsets.UTF_8));
+        } catch (Exception e) {
+            return "";
+        }
+        Published published = publishFile(staged, mime, subfolder);
+        //noinspection ResultOfMethodCallIgnored
+        staged.delete();
+        return published == null ? "" : published.path;
+    }
+
+    /**
+     * Publishes one file into {@code <chosen folder>/<subfolder>}. A SAF tree
+     * wins when the user picked one; otherwise {@code Download/<folder>/<subfolder>}.
+     */
+    private Published publishFile(File src, String mime, String subfolder) {
+        String tree = prefs.handshakeTreeUri();
+        if (!tree.isEmpty()) {
+            Published published = publishToTree(src, mime, subfolder, Uri.parse(tree));
+            if (published != null) {
+                return published;
+            }
+        }
+        return publishToDownloads(src, mime, subfolder);
+    }
+
+    /** Writes the file into the SAF tree the user picked, creating the subfolder. */
+    private Published publishToTree(File src, String mime, String subfolder, Uri treeUri) {
         try {
             String rootId = DocumentsContract.getTreeDocumentId(treeUri);
             Uri parent = DocumentsContract.buildDocumentUriUsingTree(treeUri, rootId);
+            if (subfolder != null && !subfolder.isEmpty()) {
+                parent = treeChild(treeUri, parent, subfolder,
+                        DocumentsContract.Document.MIME_TYPE_DIR);
+                if (parent == null) {
+                    return null;
+                }
+            }
+            String name = src.getName();
             Uri child = DocumentsContract.createDocument(context.getContentResolver(), parent,
-                    "application/vnd.tcpdump.pcap", name);
+                    mime, name);
             if (child == null) {
-                return false;
+                return null;
             }
             try (InputStream in = new FileInputStream(src);
                  OutputStream out = context.getContentResolver().openOutputStream(child)) {
                 if (out == null) {
                     context.getContentResolver().delete(child, null, null);
-                    return false;
+                    return null;
                 }
                 copy(in, out);
             }
             String folder = treeDocumentName(treeUri);
-            result.publicPath = (folder.isEmpty() ? "Documents" : "Documents/" + folder)
-                    + "/" + name;
-            result.publicUri = child.toString();
-            return true;
+            String path = folder.isEmpty() ? "Documents" : "Documents/" + folder;
+            if (subfolder != null && !subfolder.isEmpty()) {
+                path += "/" + subfolder;
+            }
+            return new Published(path + "/" + name, child.toString());
         } catch (Exception ignored) {
-            return false;
+            return null;
         }
     }
 
-    /** Public Download/&lt;folder&gt; target, MediaStore on Android 10+ and direct before that. */
-    private boolean publishToDownloads(Data.Handshake result, File src, String name) {
+    /** An existing child document of {@code parent}, created when absent. */
+    private Uri treeChild(Uri treeUri, Uri parent, String name, String mime) {
+        Uri children = DocumentsContract.buildChildDocumentsUriUsingTree(
+                treeUri, DocumentsContract.getDocumentId(parent));
+        try (Cursor cursor = context.getContentResolver().query(children,
+                new String[]{DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+                        DocumentsContract.Document.COLUMN_DISPLAY_NAME},
+                null, null, null)) {
+            while (cursor != null && cursor.moveToNext()) {
+                if (name.equals(cursor.getString(1))) {
+                    return DocumentsContract.buildDocumentUriUsingTree(
+                            treeUri, cursor.getString(0));
+                }
+            }
+        } catch (Exception ignored) {
+            // fall through and try to create it
+        }
+        try {
+            return DocumentsContract.createDocument(
+                    context.getContentResolver(), parent, mime, name);
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
+    /** Public Download/&lt;folder&gt;/&lt;subfolder&gt; target, MediaStore on Android 10+. */
+    private Published publishToDownloads(File src, String mime, String subfolder) {
         String folderName = prefs.handshakeFolderName();
+        String suffix = subfolder == null || subfolder.isEmpty() ? "" : "/" + subfolder;
+        String relative = Environment.DIRECTORY_DOWNLOADS + "/" + folderName + suffix;
+        String name = src.getName();
         String folder = new File(
                 Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-                folderName).getAbsolutePath();
+                folderName + suffix).getAbsolutePath();
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 ContentValues values = new ContentValues();
                 values.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
-                values.put(MediaStore.MediaColumns.MIME_TYPE, "application/vnd.tcpdump.pcap");
-                values.put(MediaStore.MediaColumns.RELATIVE_PATH,
-                        Environment.DIRECTORY_DOWNLOADS + "/" + folderName);
+                values.put(MediaStore.MediaColumns.MIME_TYPE, mime);
+                values.put(MediaStore.MediaColumns.RELATIVE_PATH, relative);
                 values.put(MediaStore.MediaColumns.IS_PENDING, 1);
                 Uri uri = context.getContentResolver()
                         .insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
                 if (uri == null) {
-                    return false;
+                    return null;
                 }
                 try (InputStream in = new FileInputStream(src);
                      OutputStream out = context.getContentResolver().openOutputStream(uri)) {
                     if (out == null) {
                         context.getContentResolver().delete(uri, null, null);
-                        return false;
+                        return null;
                     }
                     copy(in, out);
                 }
                 ContentValues done = new ContentValues();
                 done.put(MediaStore.MediaColumns.IS_PENDING, 0);
                 context.getContentResolver().update(uri, done, null, null);
-                result.publicPath = new File(folder, name).getAbsolutePath();
-                result.publicUri = uri.toString();
-                return true;
+                return new Published(new File(folder, name).getAbsolutePath(), uri.toString());
             }
             File dir = new File(folder);
             if (!dir.isDirectory() && !dir.mkdirs()) {
-                return false;
+                return null;
             }
             File dst = new File(dir, name);
             try (InputStream in = new FileInputStream(src);
                  OutputStream out = new FileOutputStream(dst)) {
                 copy(in, out);
             }
-            result.publicPath = dst.getAbsolutePath();
-            return true;
+            return new Published(dst.getAbsolutePath(), "");
         } catch (Exception ignored) {
-            return false;
+            return null;
         }
     }
 
@@ -933,6 +1429,7 @@ public final class Repo {
             scanning = false;
             attacking = false;
             capturing = false;
+            harvestingPmkid = false;
             stage = Stage.FAILED;
             adapterDescription = "";
             error = PixieError.of(PixieError.Kind.USB_DETACHED);

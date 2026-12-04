@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ================= Scan ================= -->
+    <string name="scan_title">扫描网络</string>
+    <string name="scan_adapter_none">未连接适配器</string>
+    <string name="scan_adapter_unsupported">不支持的适配器：%1$s</string>
+    <string name="scan_adapter_unsupported_short">已连接不支持的适配器</string>
+    <string name="scan_adapter_named">适配器：%1$s</string>
+    <string name="scan_count_zero">尚未发现</string>
+    <string name="scan_count_many">%1$d 个网络</string>
+    <string name="scan_btn_scan">扫描</string>
+    <string name="scan_btn_scanning">正在扫描…</string>
+    <string name="scan_next_in">%1$d 秒后进行下一次</string>
+    <string name="scan_waiting">正在打开 USB 适配器…</string>
+    <string name="scan_empty_title">暂无内容</string>
+    <string name="scan_empty_body">使用 OTG 线将受支持的 USB Wi-Fi 适配器连接到手机，然后点击“扫描”。</string>
+    <string name="scan_hidden">（隐藏）</string>
+    <string name="scan_ch">信道 %1$d</string>
+    <string name="scan_dbm">%1$d dBm</string>
+    <string name="scan_wps">WPS</string>
+    <string name="scan_pixie">Pixie</string>
+    <string name="scan_wps_lock">已锁定</string>
+    <string name="btn_drivers">适配器</string>
+    <string name="btn_settings">设置</string>
+    <string name="cd_settings">设置</string>
+    <string name="cd_support">Telegram 支持</string>
+    <string name="crack_entry_title">离线 WPA 破解器</string>
+    <string name="crack_entry_sub">用词表尝试 .hc22000 文件</string>
+
+    <string name="err_title">出错了</string>
+    <string name="err_details_show">技术详情</string>
+    <string name="btn_retry">重试</string>
+
+    <string name="settings_title">设置</string>
+    <string name="settings_scan_section">扫描</string>
+    <string name="settings_scan_timeout">扫描时长</string>
+    <string name="settings_refresh">自动扫描间隔</string>
+    <string name="settings_seconds">%1$d 秒</string>
+    <string name="settings_keep_on_title">保持屏幕常亮</string>
+    <string name="settings_keep_on_body">在尝试期间阻止 CPU 休眠。</string>
+    <string name="settings_auto_title">自动扫描</string>
+    <string name="settings_auto_body">应用打开时刷新列表。</string>
+    <string name="settings_all_title">显示所有网络</string>
+    <string name="settings_all_body">同时列出不支持 WPS 或 WPA 的网络。默认关闭。</string>
+    <string name="settings_attack_section">运行默认值</string>
+    <string name="settings_deep_title">深度离线搜索</string>
+    <string name="settings_deep_body">尝试更多 PRNG 模型。更慢，但有时会决定结果。</string>
+    <string name="settings_verify_title">同一次运行获取 PSK</string>
+    <string name="settings_verify_body">找到 PIN 后额外执行一次 WPS 事务。</string>
+    <string name="settings_language_section">语言</string>
+    <string name="settings_language_system">跟随系统</string>
+    <string name="settings_language_note">已内置英语、法语、阿拉伯语、西班牙语、葡萄牙语、俄语、中文和土耳其语。Android 13 以上还可为单个应用选择语言。</string>
+    <string name="settings_language_change">更改</string>
+    <string name="settings_driver_section">适配器与驱动</string>
+    <string name="settings_chipset">强制芯片组</string>
+    <string name="settings_chipset_auto">自动检测</string>
+    <string name="settings_reset">重置强制设置</string>
+    <string name="settings_open_drivers">打开适配器诊断</string>
+    <string name="settings_about_row">关于 PixieCoreX</string>
+
+    <string name="scan_only_candidates">仅显示 PixieCoreX 可用的网络（WPS + WPA）。在设置中开启“显示所有网络”可查看其余网络。</string>
+    <string name="scan_none_candidates_title">没有 PixieCoreX 可用的网络</string>
+    <string name="scan_none_candidates_body">发现 %1$d 个网络，但都没有在 WPA/WPA2 上宣告 WPS。在设置中开启“显示所有网络”仍可查看。</string>
+    <string name="scan_clients">%1$d 个客户端</string>
+    <string name="scan_clients_one">1 个客户端</string>
+
+    <string name="crack_section">通过词表破解 WPA</string>
+    <string name="crack_hashes_title">哈希</string>
+    <string name="crack_hashes_none">尚无哈希文件</string>
+    <string name="crack_hashes_hint">.hc22000 文件，或会先转换的 .pcap/.pcapng/.cap。</string>
+    <string name="crack_pick_hashes">选择 .hc22000 或抓包</string>
+    <string name="crack_words_title">词表</string>
+    <string name="crack_words_none">尚无词表</string>
+    <string name="crack_words_hint">每行一个候选，纯文本。</string>
+    <string name="crack_pick_words">上传词表</string>
+    <string name="crack_run_title">运行</string>
+    <string name="crack_current_word_label">当前词</string>
+    <string name="crack_ready">请选择哈希文件和词表。</string>
+    <string name="crack_start">开始破解</string>
+    <string name="crack_stop">停止</string>
+    <string name="crack_result_label">口令</string>
+    <string name="crack_copy">复制</string>
+    <string name="crack_copied">口令已复制</string>
+    <string name="crack_save_history">保存到历史</string>
+    <string name="crack_saved">已保存到历史</string>
+    <string name="crack_importing">正在读取文件...</string>
+    <string name="crack_converting">正在转换抓包...</string>
+    <string name="crack_convert_failed">该抓包中没有可转换的 WPA 握手。</string>
+    <string name="crack_source_title">词源</string>
+    <string name="crack_source_file">上传词表</string>
+    <string name="crack_source_rockyou">来自 GitHub 的词表</string>
+    <string name="crack_rockyou_title">词表</string>
+    <string name="crack_rockyou_body">从项目的 GitHub 下载，解压一次后重复使用。</string>
+    <string name="crack_rockyou_failed">词表下载失败，请检查网络连接后重试。</string>
+    <string name="crack_rockyou_ready">词表已就绪。</string>
+    <string name="crack_source_builtin">内置列表（常见密码）</string>
+    <string name="crack_source_ssid">根据 SSID 生成的密码</string>
+    <string name="crack_source_mask">掩码（暴力破解）</string>
+    <string name="crack_source_builtin_label">内置列表</string>
+    <string name="crack_source_ssid_label">SSID 变体</string>
+    <string name="crack_source_mask_label">掩码 %1$s</string>
+    <string name="crack_source_need_hashes">请先选择哈希文件；这些列表需要其中的 SSID。</string>
+    <string name="crack_source_empty">该列表没有生成候选。</string>
+    <string name="crack_source_ssid_empty">哈希文件中没有可读取的 SSID。</string>
+    <string name="crack_mask_title">掩码</string>
+    <string name="crack_mask_use">使用掩码</string>
+    <string name="crack_mask_invalid">该掩码无效。</string>
+    <string name="crack_found_title">已找到密码</string>
+    <string name="crack_found_note">运行在此停止。</string>
+
+    <string name="tools_title">工具</string>
+    <string name="tools_cracker_title">通过词表破解 WPA</string>
+    <string name="tools_settings_title">设置</string>
+    <string name="tools_convert_title">抓包转换器</string>
+    <string name="tools_hash_title">哈希管理器</string>
+
+    <string name="sheet_capture">抓取 WPA 握手</string>
+    <string name="sheet_capture_sub">等待客户端完成认证。</string>
+    <string name="sheet_attack">PixieDust 攻击</string>
+    <string name="sheet_attack_sub">利用 WPS 漏洞。</string>
+    <string name="sheet_title">网络详情</string>
+    <string name="details_start">开始单次尝试</string>
+    <string name="details_consent_start">执行一次尝试</string>
+
+    <string name="success_title">操作成功</string>
+    <string name="success_psk">已恢复 Wi-Fi 密码</string>
+    <string name="success_pin">已恢复 WPS PIN</string>
+    <string name="result_title">结果</string>
+    <string name="result_pin_label">WPS PIN</string>
+    <string name="result_psk_label">Wi-Fi 密码</string>
+    <string name="result_copy">复制</string>
+    <string name="result_copied">已复制</string>
+
+    <string name="update_title">有可用更新</string>
+    <string name="update_download">下载</string>
+    <string name="update_later">稍后</string>
+    <string name="update_checking">正在检查更新…</string>
+    <string name="update_check_current">已是最新版本。</string>
+    <string name="update_check_failed">无法检查更新。请检查网络后重试。</string>
+
+    <string name="tg_prompt_title">Telegram 上的 PixieCoreX</string>
+    <string name="tg_prompt_body">新闻、技巧和支持都在 Telegram 群组。要加入吗？</string>
+    <string name="tg_prompt_join">加入</string>
+    <string name="tg_prompt_later">稍后</string>
+
+    <string name="generic_back">返回</string>
+    <string name="generic_cancel">取消</string>
+    <string name="generic_close">关闭</string>
+    <string name="install_install">安装</string>
+    <string name="install_starting">正在启动安装程序…</string>
+</resources>

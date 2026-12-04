@@ -27,7 +27,7 @@ The project is open source under GPL-2.0:
 | `minSdk` | **24 — Android 7.0 (Nougat)** |
 | `targetSdk` / `compileSdk` | **36 — Android 16** |
 | ABIs | `arm64-v8a`, `armeabi-v7a` (ARM only, no x86, no emulator) |
-| Languages | English, French |
+| Languages | English, French, Arabic (RTL), Spanish, Portuguese, Russian, Chinese (Simplified), Turkish |
 | Theme | Light only |
 | Internet permission | Only for the optional update check (manifest + APK); never for captured data |
 
@@ -166,7 +166,7 @@ The app is designed to be usable by someone who has never run a Wi-Fi audit befo
 - Tapping a network opens a sheet with technical facts — BSSID, channel, encryption, WPS version, client count — and exactly two equal cards: **Capture WPA handshake** and **PixieDust attack**.
 - The **capture screen** walks through five stages with a live stepper, a plain-language stage explanation, and one button toggling *Start capture handshake* / *Stop capture*.
 - On success a small frame shows the file path (Open file / Copy path); on failure a warning icon is shown.
-- Available in **English and French** only, light theme only.
+- Available in **English, French, Arabic (full, RTL), Spanish, Portuguese, Russian, Chinese and Turkish**; the Android system typeface is used. Light theme only.
 
 ---
 

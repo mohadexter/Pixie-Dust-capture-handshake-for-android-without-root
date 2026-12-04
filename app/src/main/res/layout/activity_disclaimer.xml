@@ -21,7 +21,7 @@
             android:layout_width="34dp"
             android:layout_height="34dp"
             android:contentDescription="@string/cd_logo"
-            android:src="@drawable/ic_spark" />
+            android:src="@drawable/ic_launcher_legacy" />
 
         <TextView
             android:layout_width="0dp"
@@ -57,10 +57,12 @@
     </LinearLayout>
 
     <ScrollView
+        android:id="@+id/scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:clipToPadding="false"
+        android:fillViewport="true"
         android:paddingStart="@dimen/screen_pad"
         android:paddingTop="10dp"
         android:paddingEnd="@dimen/screen_pad"
@@ -85,6 +87,29 @@
         android:paddingTop="6dp"
         android:paddingEnd="@dimen/screen_pad"
         android:paddingBottom="14dp">
+
+        <TextView
+            android:id="@+id/scrollHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingTop="2dp"
+            android:paddingBottom="8dp"
+            android:text="@string/disclaimer_scroll_hint"
+            android:textAppearance="@style/TextAppearance.PixieDust.Caption"
+            android:textColor="@color/ink_faint"
+            android:textSize="12sp" />
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/agreeCheck"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:enabled="false"
+            android:text="@string/disclaimer_agree"
+            android:textColor="@color/ink"
+            android:textSize="13sp"
+            app:buttonTint="@color/indigo" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAccept"

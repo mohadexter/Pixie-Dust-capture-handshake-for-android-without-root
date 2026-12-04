@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lang_de">Deutsch</string>
+    <string name="lang_it">Italiano</string>
+    <string name="lang_ja">日本語</string>
+    <string name="lang_id">Bahasa Indonesia</string>
+
+    <string name="scan_title">Pindai jaringan</string>
+    <string name="scan_adapter_none">Tidak ada adaptor terhubung</string>
+    <string name="scan_adapter_unsupported">Adaptor tidak didukung: %1$s</string>
+    <string name="scan_adapter_unsupported_short">Adaptor tidak didukung terpasang</string>
+    <string name="scan_adapter_named">Adaptor: %1$s</string>
+    <string name="scan_count_zero">Belum ada yang ditemukan</string>
+    <string name="scan_count_many">%1$d jaringan</string>
+    <string name="scan_btn_scan">Pindai</string>
+    <string name="scan_btn_scanning">Memindai…</string>
+    <string name="scan_next_in">berikutnya dalam %1$d dtk</string>
+    <string name="scan_waiting">Membuka adaptor USB…</string>
+    <string name="scan_empty_title">Belum ada apa-apa</string>
+    <string name="scan_empty_body">Sambungkan adaptor Wi-Fi USB yang didukung ke ponsel dengan kabel OTG, lalu ketuk Pindai.</string>
+    <string name="scan_hidden">(tersembunyi)</string>
+    <string name="scan_ch">saluran %1$d</string>
+    <string name="scan_dbm">%1$d dBm</string>
+    <string name="scan_wps">WPS</string>
+    <string name="scan_wps_lock">terkunci</string>
+    <string name="btn_drivers">Adaptor</string>
+    <string name="btn_settings">Pengaturan</string>
+    <string name="cd_settings">Pengaturan</string>
+    <string name="cd_support">Bantuan di Telegram</string>
+    <string name="err_title">Terjadi kesalahan</string>
+    <string name="btn_retry">Coba lagi</string>
+
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_scan_section">Pemindaian</string>
+    <string name="settings_language_section">Bahasa</string>
+    <string name="settings_language_system">Ikuti sistem</string>
+    <string name="settings_language_change">Ubah</string>
+    <string name="settings_about_row">Tentang PixieCoreX</string>
+
+    <string name="tools_title">Alat</string>
+
+    <string name="sheet_title">Detail jaringan</string>
+    <string name="sheet_capture">Tangkap handshake WPA</string>
+    <string name="sheet_capture_sub">Tunggu perangkat terhubung.</string>
+    <string name="sheet_attack">Serangan PixieDust</string>
+    <string name="sheet_attack_sub">Memanfaatkan celah WPS.</string>
+    <string name="details_start">Jalankan satu percobaan</string>
+
+    <string name="success_title">Berhasil</string>
+    <string name="success_psk">Kata sandi Wi-Fi berhasil diambil</string>
+    <string name="success_pin">PIN WPS berhasil diambil</string>
+    <string name="result_title">Hasil</string>
+    <string name="result_pin_label">PIN WPS</string>
+    <string name="result_psk_label">Kata sandi Wi-Fi</string>
+    <string name="result_copy">Salin</string>
+    <string name="result_copied">Disalin</string>
+
+    <string name="update_title">Pembaruan tersedia</string>
+    <string name="update_download">Unduh</string>
+    <string name="update_later">Nanti</string>
+    <string name="update_checking">Memeriksa pembaruan…</string>
+    <string name="update_check_current">Anda sudah memakai versi terbaru.</string>
+    <string name="update_check_failed">Tidak dapat memeriksa pembaruan. Periksa koneksi lalu coba lagi.</string>
+
+    <string name="tg_prompt_title">PixieCoreX di Telegram</string>
+    <string name="tg_prompt_body">Berita, tips, dan bantuan ada di grup Telegram. Mau bergabung?</string>
+    <string name="tg_prompt_join">Gabung</string>
+    <string name="tg_prompt_later">Nanti</string>
+
+    <string name="generic_back">Kembali</string>
+    <string name="generic_cancel">Batal</string>
+    <string name="generic_close">Tutup</string>
+    <string name="install_install">Pasang</string>
+
+    <string name="audit_title">Pemeriksaan Wi-Fi</string>
+    <string name="audit_pbc">PBC WPS</string>
+    <string name="audit_decloak">Tampilkan SSID tersembunyi</string>
+    <string name="sheet_audit_pbc_sub">Tekan tombol WPS di router lalu baca kata sandinya</string>
+    <string name="sheet_audit_decloak_sub">Temukan nama jaringan tersembunyi</string>
+    <string name="audit_working_title">Memuat…</string>
+    <string name="audit_working_sub">Satu percobaan. Bisa butuh beberapa detik.</string>
+    <string name="audit_busy">Operasi lain sedang memakai adaptor. Coba lagi sebentar.</string>
+    <string name="audit_evil_twin">Pemeriksaan evil twin</string>
+    <string name="sheet_audit_eviltwin_sub">Deteksi titik akses lain yang menyamar sebagai jaringan ini</string>
+    <string name="audit_result_evil_twin">Pemeriksaan evil twin</string>
+    <string name="audit_result_evil_twin_hint">Pindai dulu.</string>
+    <string name="audit_result_evil_twin_none">Tidak ada titik akses lain yang memakai nama ini pada pemindaian terakhir.</string>
+    <string name="audit_result_evil_twin_count">%1$d titik akses memakai nama ini</string>
+    <string name="audit_result_evil_twin_weak">Peringatan: salah satunya kurang aman (kemungkinan downgrade)</string>
+    <string name="audit_result_evil_twin_vendor">Produsen berbeda menjawab nama yang sama</string>
+</resources>

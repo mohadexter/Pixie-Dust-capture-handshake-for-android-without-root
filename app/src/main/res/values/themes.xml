@@ -20,6 +20,8 @@
         <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
         <item name="android:windowAnimationStyle">@style/Animation.PixieDust.Activity</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.PixieDust.Dialog</item>
+        <!-- System font (Roboto): Arabic, CJK and every other script render
+             natively, and the app stays the size it was before. -->
     </style>
 
     <style name="Animation.PixieDust.Activity" parent="@android:style/Animation.Activity">
@@ -57,7 +59,6 @@
     <style name="TextAppearance.PixieDust.ScreenTitle" parent="TextAppearance.Material3.HeadlineSmall">
         <item name="android:textSize">26sp</item>
         <item name="android:textColor">@color/ink</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:letterSpacing">-0.02</item>
     </style>
 
@@ -71,7 +72,6 @@
     <style name="TextAppearance.PixieDust.Title" parent="TextAppearance.Material3.TitleMedium">
         <item name="android:textSize">16sp</item>
         <item name="android:textColor">@color/ink</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
     <style name="TextAppearance.PixieDust.Body" parent="TextAppearance.Material3.BodyMedium">

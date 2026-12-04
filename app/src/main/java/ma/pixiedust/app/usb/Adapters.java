@@ -53,6 +53,11 @@ public final class Adapters {
         ALL.add(new Info(0x0bda, 0x8188, "RTL8188EUS", "Realtek RTL8188EUS", "2.4 GHz"));
         ALL.add(new Info(0x0bda, 0xf179, "RTL8188FTV", "Realtek RTL8188FTV", "2.4 GHz"));
         ALL.add(new Info(0x0bda, 0x8192, "RTL8192FU", "Realtek RTL8192FU", "2.4 GHz"));
+        ALL.add(new Info(0x0bda, 0x818b, "RTL8192EU", "Realtek RTL8192EU", "2.4 GHz"));
+        ALL.add(new Info(0x0bda, 0x818c, "RTL8192EU", "Realtek RTL8192EU", "2.4 GHz"));
+        ALL.add(new Info(0x0bda, 0x8178, "RTL8192CU", "Realtek RTL8192CU (experimental)", "2.4 GHz"));
+        ALL.add(new Info(0x0bda, 0x8176, "RTL8188CU", "Realtek RTL8188CU (experimental)", "2.4 GHz"));
+        ALL.add(new Info(0x0bda, 0x817f, "RTL8188RU", "ALFA AWUS036NHR (experimental)", "2.4 GHz"));
         ALL.add(new Info(0x0bda, 0x8812, "RTL8812AU", "Realtek RTL8812AU (AWUS036ACH)", "2.4/5 GHz"));
         ALL.add(new Info(0x0bda, 0x8813, "RTL8814AU", "Realtek RTL8814AU AC1900", "2.4/5 GHz"));
         ALL.add(new Info(0x0bda, 0x8821, "RTL8821AU", "Realtek RTL8821AU AC600", "2.4/5 GHz"));
@@ -63,8 +68,21 @@ public final class Adapters {
 
         // TP-Link
         ALL.add(new Info(0x2357, 0x0109, "RTL8192EU", "TP-Link TL-WN823N v2/v3", "2.4 GHz"));
+        ALL.add(new Info(0x2357, 0x0107, "RTL8192EU", "TP-Link TL-WN821N v5/v6", "2.4 GHz"));
+        ALL.add(new Info(0x2357, 0x0108, "RTL8192EU", "TP-Link TL-WN822N v4", "2.4 GHz"));
+        ALL.add(new Info(0x2357, 0x0100, "RTL8192CU", "TP-Link TL-WN8200ND (experimental)", "2.4 GHz"));
         ALL.add(new Info(0x2357, 0x010c, "RTL8188EUS", "TP-Link TL-WN722N v2/v3", "2.4 GHz"));
         ALL.add(new Info(0x2357, 0x0137, "Archer T2U Plus", "TP-Link Archer T2U Plus", "2.4/5 GHz"));
+
+        // D-Link, Netgear, Edimax and friends that share the two Realtek ports
+        ALL.add(new Info(0x2001, 0x3319, "RTL8192EU", "D-Link DWA-131 (rev. E)", "2.4 GHz"));
+        ALL.add(new Info(0x2001, 0x330d, "RTL8192CU", "D-Link DWA-131 (experimental)", "2.4 GHz"));
+        ALL.add(new Info(0x0846, 0x9041, "RTL8188CU", "Netgear WNA1000M (experimental)", "2.4 GHz"));
+        ALL.add(new Info(0x0846, 0x9043, "RTL8188CU", "Netgear WNA1000M v2 (experimental)", "2.4 GHz"));
+        ALL.add(new Info(0x0846, 0x9042, "RTL8188CU", "On Networks N150MA (experimental)", "2.4 GHz"));
+        ALL.add(new Info(0x0846, 0xf001, "RTL8192CU", "On Networks N300MA (experimental)", "2.4 GHz"));
+        ALL.add(new Info(0x050d, 0x1004, "RTL8192CU", "Belkin Surf N300 (experimental)", "2.4 GHz"));
+        ALL.add(new Info(0x7392, 0x7811, "RTL8188CU", "Edimax EW-7811Un (experimental)", "2.4 GHz"));
     }
 
     private Adapters() {

@@ -6,13 +6,13 @@ import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
-import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -36,8 +36,7 @@ public class HandshakeActivity extends AppCompatActivity implements Repo.Listene
     private Repo repo;
     private Data.AccessPoint ap;
     private ValueAnimator pulse;
-    private boolean vibrated;
-    private boolean successDialogShown;
+    private String lastLog = "";
 
     public static void start(android.app.Activity from, Data.AccessPoint ap) {
         Intent intent = new Intent(from, HandshakeActivity.class);
@@ -59,6 +58,9 @@ public class HandshakeActivity extends AppCompatActivity implements Repo.Listene
             finish();
             return;
         }
+        // Every visit starts clean: a capture announced on a previous visit is not
+        // shown again, and nothing pops up by itself.
+        repo.resetHandshake();
 
         b.targetText.setText(getString(R.string.handshake_target,
                 ap.displayName(getString(R.string.scan_hidden)), ap.bssid));
@@ -75,7 +77,12 @@ public class HandshakeActivity extends AppCompatActivity implements Repo.Listene
         });
 
         render();
-        confirmAndStart();
+
+        // The disclaimer is the only step: agreeing starts the capture, with no
+        // second tap on the main button.
+        if (savedInstanceState == null) {
+            b.getRoot().post(this::confirmAndStart);
+        }
     }
 
     @Override
@@ -130,8 +137,6 @@ public class HandshakeActivity extends AppCompatActivity implements Repo.Listene
     }
 
     private void begin() {
-        vibrated = false;
-        successDialogShown = false;
         repo.note(getString(R.string.hs_log_1, ap.channel));
         repo.note(getString(R.string.hs_log_2));
         repo.note(getString(R.string.hs_log_3));
@@ -163,7 +168,7 @@ public class HandshakeActivity extends AppCompatActivity implements Repo.Listene
         if (b == null) {
             return;
         }
-        Data.Handshake handshake = repo.handshake;
+        Data.Handshake handshake = repo.handshakeResultFor(ap.bssid) ? repo.handshake : null;
         boolean running = repo.capturing;
         boolean finished = !running && handshake != null;
         boolean hasFile = handshake != null && handshake.hasFile() && handshake.complete;
@@ -179,6 +184,7 @@ public class HandshakeActivity extends AppCompatActivity implements Repo.Listene
         b.btnStart.setIconResource(running ? R.drawable.ic_close : R.drawable.ic_play);
         b.btnStart.setEnabled(true);
         updatePulse(running);
+        renderDevices(running);
 
         b.successCard.setVisibility(handshake == null ? View.GONE : View.VISIBLE);
         if (handshake != null) {
@@ -189,23 +195,27 @@ public class HandshakeActivity extends AppCompatActivity implements Repo.Listene
                 b.successText.setText(R.string.handshake_valid_title);
                 b.successText.setTextColor(getColor(R.color.green));
                 b.successSub.setTextColor(getColor(R.color.green));
-                b.successSub.setText(getString(R.string.handshake_valid_sub,
-                        handshake.displayPath()));
+                String saved = getString(R.string.handshake_valid_sub, handshake.displayPath());
+                if (handshake.hasHashFile()) {
+                    saved += "\n" + getString(R.string.handshake_hash_sub,
+                            handshake.displayHashPath());
+                }
+                b.successSub.setText(saved);
             } else if (!handshake.error.isEmpty()) {
                 b.successCard.setCardBackgroundColor(getColor(R.color.red_soft));
-                b.successIcon.setImageResource(R.drawable.ic_warning);
+                b.successIcon.setImageResource(R.drawable.ic_fail);
                 b.successIcon.setImageTintList(ColorStateList.valueOf(getColor(R.color.red)));
                 b.successText.setText(R.string.handshake_failed_title);
                 b.successText.setTextColor(getColor(R.color.red));
                 b.successSub.setTextColor(getColor(R.color.red));
                 b.successSub.setText(handshake.error);
             } else {
-                b.successCard.setCardBackgroundColor(getColor(R.color.amber_soft));
-                b.successIcon.setImageResource(R.drawable.ic_warning);
-                b.successIcon.setImageTintList(ColorStateList.valueOf(getColor(R.color.amber)));
+                b.successCard.setCardBackgroundColor(getColor(R.color.red_soft));
+                b.successIcon.setImageResource(R.drawable.ic_fail);
+                b.successIcon.setImageTintList(ColorStateList.valueOf(getColor(R.color.red)));
                 b.successText.setText(R.string.handshake_no_valid_title);
-                b.successText.setTextColor(getColor(R.color.amber));
-                b.successSub.setTextColor(getColor(R.color.amber));
+                b.successText.setTextColor(getColor(R.color.red));
+                b.successSub.setTextColor(getColor(R.color.red));
                 b.successSub.setText(getString(R.string.handshake_no_valid_sub, reason(handshake)));
             }
 
@@ -230,51 +240,117 @@ public class HandshakeActivity extends AppCompatActivity implements Repo.Listene
             b.statsText.setVisibility(View.GONE);
         }
 
-        b.logText.setText(joinLogs(repo.logs));
-        b.logScroll.post(() -> b.logScroll.fullScroll(View.FOCUS_DOWN));
+        boolean showLog = running || handshake != null;
+        String plain = showLog ? TerminalLog.plain(repo.logs, running) : "";
+        if (!plain.equals(lastLog)) {
+            lastLog = plain;
+            b.logText.setText(showLog ? TerminalLog.render(this, repo.logs, running) : "");
+            b.logScroll.post(() -> b.logScroll.fullScroll(View.FOCUS_DOWN));
+        }
 
-        if (hasFile && !vibrated) {
-            vibrated = true;
+        // One announcement per result, not per screen: reopening the same
+        // network keeps the green banner but never pops the dialog again.
+        if (hasFile && !repo.handshakeAnnounced) {
+            repo.handshakeAnnounced = true;
             Ui.vibrateSuccess(this);
             Ui.enter(b.successCard);
-        }
-        if (hasFile && !successDialogShown) {
-            successDialogShown = true;
             showSuccessDialog(handshake);
         }
     }
 
     /**
-     * Small frame over the screen: the success, the file path in a heavier
-     * monospace line, and the actions that matter (open the file, copy the path).
+     * Centered result card with the saved pcap and, when written, the hashcat
+     * Paths stay selectable, and the copy action prefers the .hc22000 file.
      */
     private void showSuccessDialog(Data.Handshake handshake) {
         if (isFinishing()) {
             return;
         }
-        View content = getLayoutInflater().inflate(R.layout.dialog_success, null);
-        TextView title = content.findViewById(R.id.dlgTitle);
-        TextView body = content.findViewById(R.id.dlgBody);
-        TextView value = content.findViewById(R.id.dlgValue);
-        title.setText(R.string.hs_dialog_title);
-        body.setText(R.string.hs_dialog_body);
-        value.setText(handshake.displayPath());
+        List<SuccessSheet.Row> rows = new ArrayList<>();
+        rows.add(new SuccessSheet.Row(getString(R.string.sheet_label_pcap),
+                handshake.displayPath(), R.color.green));
+        if (handshake.hasHashFile()) {
+            rows.add(new SuccessSheet.Row(getString(R.string.sheet_label_hc22000),
+                    handshake.displayHashPath(), R.color.amber));
+        }
 
-        new MaterialAlertDialogBuilder(this)
-                .setView(content)
-                .setPositiveButton(R.string.hs_dialog_open, (d, w) -> {
+        List<SuccessSheet.Action> actions = new ArrayList<>();
+        actions.add(new SuccessSheet.Action(getString(R.string.generic_close),
+                R.color.ink_soft, null));
+        actions.add(new SuccessSheet.Action(getString(R.string.success_crack),
+                R.color.indigo, () -> openCracker(
+                        handshake.publicHc22000Uri, handshake.hc22000Path)));
+        actions.add(new SuccessSheet.Action(getString(R.string.hs_dialog_open),
+                R.color.indigo, () -> {
                     String path = handshake.displayPath();
                     if (!Ui.openDocument(this, handshake.publicUri, path,
                             "application/vnd.tcpdump.pcap")) {
                         Ui.copy(this, path, R.string.handshake_path_copied);
                         Ui.toast(this, R.string.hs_dialog_open_failed);
                     }
-                })
-                .setNeutralButton(R.string.handshake_copy_path,
-                        (d, w) -> Ui.copy(this, handshake.displayPath(),
-                                R.string.handshake_path_copied))
-                .setNegativeButton(R.string.generic_close, null)
-                .show();
+                }));
+        actions.add(new SuccessSheet.Action(getString(R.string.handshake_copy_path),
+                R.color.indigo, () -> {
+                    String path = handshake.hasHashFile()
+                            ? handshake.displayHashPath()
+                            : handshake.displayPath();
+                    Ui.copy(this, path, R.string.handshake_path_copied);
+                }));
+
+        SuccessSheet.show(this, getString(R.string.hs_dialog_title),
+                getString(R.string.sheet_sub_handshake), rows, actions);
+    }
+
+    /** Opens the offline cracker with this .hc22000 file already selected. */
+    private void openCracker(String uri, String path) {
+        Intent intent = new Intent(this, CrackActivity.class);
+        if (uri != null && !uri.trim().isEmpty()) {
+            intent.putExtra(CrackActivity.EXTRA_HASH_URI, uri);
+        } else if (path != null && !path.trim().isEmpty()) {
+            intent.putExtra(CrackActivity.EXTRA_HASH_PATH, path);
+        } else {
+            Ui.toast(this, R.string.crack_import_failed);
+            return;
+        }
+        startActivity(intent);
+    }
+
+    /** Live client table: only stations heard within this window count as online. */
+    private static final float ONLINE_WINDOW_S = 8f;
+
+    /** Live client table streamed by the engine every ~0.5 s. */
+    private void renderDevices(boolean running) {
+        if (!running) {
+            b.devicesCount.setText("0");
+            b.devicesText.setTextColor(getColor(R.color.terminal_dim));
+            b.devicesText.setText(R.string.handshake_devices_empty);
+            return;
+        }
+        List<Data.Client> online = new ArrayList<>();
+        for (Data.Client client : repo.clientsFor(ap.bssid)) {
+            if (client.ageS <= ONLINE_WINDOW_S) {
+                online.add(client);
+            }
+        }
+        b.devicesCount.setText(String.valueOf(online.size()));
+        if (online.isEmpty()) {
+            b.devicesText.setTextColor(getColor(R.color.terminal_dim));
+            b.devicesText.setText(R.string.handshake_devices_scanning);
+            return;
+        }
+        b.devicesText.setTextColor(getColor(R.color.terminal_text));
+        StringBuilder sb = new StringBuilder();
+        for (Data.Client client : online) {
+            if (sb.length() > 0) {
+                sb.append('\n');
+            }
+            sb.append(client.mac)
+                    .append("  ")
+                    .append(client.rssi)
+                    .append(" dBm  ")
+                    .append(String.format(Locale.US, "%.1fs", client.ageS));
+        }
+        b.devicesText.setText(sb);
     }
 
     /** Last honest note from the engine, without the deauth bookkeeping lines. */
@@ -294,13 +370,13 @@ public class HandshakeActivity extends AppCompatActivity implements Repo.Listene
 
     private int step() {
         if (!repo.capturing) {
-            return repo.handshake != null ? 4 : 0;
+            return repo.handshakeResultFor(ap.bssid) ? 4 : 0;
         }
         if (!repo.isSessionOpen()) {
             return 0;
         }
         if (sawDeauth()) {
-            return repo.handshake == null ? 2 : 3;
+            return repo.handshakeResultFor(ap.bssid) ? 3 : 2;
         }
         return 1;
     }
@@ -375,13 +451,5 @@ public class HandshakeActivity extends AppCompatActivity implements Repo.Listene
             b.pulseIcon.setScaleX(1f);
             b.pulseIcon.setScaleY(1f);
         }
-    }
-
-    private static String joinLogs(List<String> lines) {
-        StringBuilder sb = new StringBuilder();
-        for (String line : lines) {
-            sb.append(line).append('\n');
-        }
-        return sb.toString();
     }
 }

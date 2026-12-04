@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lang_de">Deutsch</string>
+    <string name="lang_it">Italiano</string>
+    <string name="lang_ja">日本語</string>
+    <string name="lang_id">Bahasa Indonesia</string>
+
+    <string name="scan_title">Cerca reti</string>
+    <string name="scan_adapter_none">Nessun adattatore collegato</string>
+    <string name="scan_adapter_unsupported">Adattatore non supportato: %1$s</string>
+    <string name="scan_adapter_unsupported_short">Adattatore non supportato collegato</string>
+    <string name="scan_adapter_named">Adattatore: %1$s</string>
+    <string name="scan_count_zero">Ancora nessun risultato</string>
+    <string name="scan_count_many">%1$d reti</string>
+    <string name="scan_btn_scan">Cerca</string>
+    <string name="scan_btn_scanning">Ricerca in corso…</string>
+    <string name="scan_next_in">prossima tra %1$d s</string>
+    <string name="scan_waiting">Apertura dell\'adattatore USB…</string>
+    <string name="scan_empty_title">Ancora niente</string>
+    <string name="scan_empty_body">Collega un adattatore Wi-Fi USB supportato al telefono con un cavo OTG, poi tocca Cerca.</string>
+    <string name="scan_hidden">(nascosta)</string>
+    <string name="scan_ch">canale %1$d</string>
+    <string name="scan_dbm">%1$d dBm</string>
+    <string name="scan_wps">WPS</string>
+    <string name="scan_wps_lock">bloccato</string>
+    <string name="btn_drivers">Adattatore</string>
+    <string name="btn_settings">Impostazioni</string>
+    <string name="cd_settings">Impostazioni</string>
+    <string name="cd_support">Assistenza su Telegram</string>
+    <string name="err_title">Qualcosa è andato storto</string>
+    <string name="btn_retry">Riprova</string>
+
+    <string name="settings_title">Impostazioni</string>
+    <string name="settings_scan_section">Ricerca</string>
+    <string name="settings_language_section">Lingua</string>
+    <string name="settings_language_system">Segui il sistema</string>
+    <string name="settings_language_change">Cambia</string>
+    <string name="settings_about_row">Informazioni su PixieCoreX</string>
+
+    <string name="tools_title">Strumenti</string>
+
+    <string name="sheet_title">Dettagli rete</string>
+    <string name="sheet_capture">Cattura handshake WPA</string>
+    <string name="sheet_capture_sub">Attendi che un dispositivo si colleghi.</string>
+    <string name="sheet_attack">Attacco PixieDust</string>
+    <string name="sheet_attack_sub">Sfrutta una falla WPS.</string>
+    <string name="details_start">Avvia un solo tentativo</string>
+
+    <string name="success_title">Operazione riuscita</string>
+    <string name="success_psk">La password Wi-Fi è stata recuperata</string>
+    <string name="success_pin">Il PIN WPS è stato recuperato</string>
+    <string name="result_title">Risultato</string>
+    <string name="result_pin_label">PIN WPS</string>
+    <string name="result_psk_label">Password Wi-Fi</string>
+    <string name="result_copy">Copia</string>
+    <string name="result_copied">Copiato</string>
+
+    <string name="update_title">Aggiornamento disponibile</string>
+    <string name="update_download">Scarica</string>
+    <string name="update_later">Più tardi</string>
+    <string name="update_checking">Ricerca aggiornamenti…</string>
+    <string name="update_check_current">Hai già l\'ultima versione.</string>
+    <string name="update_check_failed">Impossibile cercare aggiornamenti. Controlla la connessione e riprova.</string>
+
+    <string name="tg_prompt_title">PixieCoreX su Telegram</string>
+    <string name="tg_prompt_body">Notizie, consigli e assistenza nel gruppo Telegram. Vuoi unirti?</string>
+    <string name="tg_prompt_join">Unisciti</string>
+    <string name="tg_prompt_later">Più tardi</string>
+
+    <string name="generic_back">Indietro</string>
+    <string name="generic_cancel">Annulla</string>
+    <string name="generic_close">Chiudi</string>
+    <string name="install_install">Installa</string>
+
+    <string name="audit_title">Controllo Wi-Fi</string>
+    <string name="audit_pbc">PBC WPS</string>
+    <string name="audit_decloak">Mostra rete nascosta</string>
+    <string name="sheet_audit_pbc_sub">Premi il pulsante WPS del router e leggi la password</string>
+    <string name="sheet_audit_decloak_sub">Trova il nome di una rete nascosta</string>
+    <string name="audit_working_title">Caricamento…</string>
+    <string name="audit_working_sub">Un solo tentativo. Può richiedere qualche secondo.</string>
+    <string name="audit_busy">Un\'altra operazione sta usando l\'adattatore. Riprova tra poco.</string>
+    <string name="audit_evil_twin">Controllo evil twin</string>
+    <string name="sheet_audit_eviltwin_sub">Rileva un altro access point che si spaccia per questo</string>
+    <string name="audit_result_evil_twin">Controllo evil twin</string>
+    <string name="audit_result_evil_twin_hint">Esegui prima una scansione.</string>
+    <string name="audit_result_evil_twin_none">Nessun altro access point usa questo nome nell\'ultima scansione.</string>
+    <string name="audit_result_evil_twin_count">%1$d access point usano questo nome</string>
+    <string name="audit_result_evil_twin_weak">Attenzione: uno di loro è meno sicuro (possibile downgrade)</string>
+    <string name="audit_result_evil_twin_vendor">Produttori diversi rispondono allo stesso nome</string>
+</resources>

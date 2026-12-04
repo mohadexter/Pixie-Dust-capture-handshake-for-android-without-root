@@ -14,7 +14,8 @@ public final class Prefs {
 
     private static final String FILE = "pixie_prefs";
 
-    private static final String K_DISCLAIMER = "disclaimer_accepted";
+    // Bumped when the terms themselves change: everyone re-consents once.
+    private static final String K_DISCLAIMER = "disclaimer_accepted_v2";
     private static final String K_SCAN_TIMEOUT = "scan_timeout";
     private static final String K_REFRESH = "refresh_interval";
     private static final String K_KEEP_ON = "keep_screen_on";
@@ -28,6 +29,7 @@ public final class Prefs {
     private static final String K_VID = "override_vid";
     private static final String K_PID = "override_pid";
     private static final String K_LANGUAGE = "language";
+    private static final String K_TELEGRAM_PROMPT = "telegram_prompt_at";
     private static final String K_MIGRATED_V3 = "migrated_v3";
     private static final String K_HANDSHAKE_FOLDER = "handshake_folder";
     private static final String K_HANDSHAKE_TREE = "handshake_tree";
@@ -64,18 +66,15 @@ public final class Prefs {
 
     /**
      * 1.0.5 ships English and French only and stores handshakes in Download/Hanshake.
-     * A stored Arabic choice silently falls back to the system language, and the
-     * old folder choice becomes the new default exactly once.
+     * The old folder choice becomes the new default exactly once; the language
+     * choice is left alone now that Arabic, Spanish, Portuguese, Russian,
+     * Chinese and Turkish are bundled too.
      */
     private void migrateV5() {
         if (sp.getBoolean(K_MIGRATED_V5, false)) {
             return;
         }
-        SharedPreferences.Editor editor = sp.edit().putBoolean(K_MIGRATED_V5, true);
-        if ("ar".equals(sp.getString(K_LANGUAGE, ""))) {
-            editor.remove(K_LANGUAGE);
-        }
-        editor.apply();
+        sp.edit().putBoolean(K_MIGRATED_V5, true).apply();
     }
 
     public boolean isDisclaimerAccepted() {
@@ -87,7 +86,7 @@ public final class Prefs {
     }
 
     public int scanTimeout() {
-        return clamp(sp.getInt(K_SCAN_TIMEOUT, 5), 5, 60);
+        return clamp(sp.getInt(K_SCAN_TIMEOUT, 10), 5, 60);
     }
 
     public void setScanTimeout(int seconds) {
@@ -155,6 +154,15 @@ public final class Prefs {
         } else {
             sp.edit().putString(K_LANGUAGE, tag).apply();
         }
+    }
+
+    /** When the Telegram invitation was last shown, so it only asks now and then. */
+    public long telegramPromptAt() {
+        return sp.getLong(K_TELEGRAM_PROMPT, 0L);
+    }
+
+    public void setTelegramPromptAt(long millis) {
+        sp.edit().putLong(K_TELEGRAM_PROMPT, millis).apply();
     }
 
     // ------------------------------------------------------- handshake storage

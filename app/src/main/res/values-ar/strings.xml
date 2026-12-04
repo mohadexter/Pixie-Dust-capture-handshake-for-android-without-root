@@ -1,0 +1,730 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">PixieCoreX</string>
+
+    <!-- ================= Scan ================= -->
+    <string name="scan_title">فحص الشبكة</string>
+    <string name="scan_adapter_none">لا يوجد محول متصل</string>
+    <string name="scan_adapter_unsupported">محول غير مدعوم: %1$s</string>
+    <string name="scan_adapter_unsupported_short">محول متصل غير مدعوم</string>
+    <string name="scan_adapter_named">المحول: %1$s</string>
+    <string name="scan_count_zero">لم يتم العثور على شيء بعد</string>
+    <string name="scan_count_many">%1$d شبكة</string>
+    <string name="scan_last_scan">%1$d نقطة وصول · %2$d إشارة · %3$s</string>
+    <string name="scan_btn_scan">فحص</string>
+    <string name="scan_btn_scanning">جارٍ الفحص…</string>
+    <string name="scan_next_in">التالي خلال %1$d ث</string>
+    <string name="scan_waiting">جارٍ فتح محول USB…</string>
+    <string name="scan_empty_title">لا شيء بعد</string>
+    <string name="scan_empty_body">وصّل محول Wi-Fi USB مدعومًا بالهاتف عبر كابل OTG ثم اضغط فحص.</string>
+    <string name="scan_hidden">(مخفي)</string>
+    <string name="scan_ch">قناة %1$d</string>
+    <string name="scan_dbm">%1$d dBm</string>
+    <string name="scan_wps">WPS</string>
+    <string name="scan_pixie">Pixie</string>
+    <string name="scan_wps_lock">مقفل</string>
+    <string name="btn_drivers">المحول</string>
+    <string name="btn_settings">الإعدادات</string>
+    <string name="cd_settings">الإعدادات</string>
+    <string name="cd_support">الدعم على تيليجرام</string>
+    <string name="crack_entry_title">كاسر WPA دون اتصال</string>
+    <string name="crack_entry_sub">جرّب ملف .hc22000 مقابل قائمة كلمات</string>
+    <string name="support_no_browser">لا يوجد متصفح لفتح تيليجرام.</string>
+    <string name="cd_adapter">المحول</string>
+    <string name="cd_logo">PixieCoreX</string>
+    <string name="cd_signal">قوة الإشارة</string>
+
+    <!-- ================= Errors ================= -->
+    <string name="err_title">حدث خطأ ما</string>
+    <string name="err_details_show">التفاصيل التقنية</string>
+    <string name="result_failed_title">فشل الهجوم</string>
+    <string name="result_failed_reason">انتهت العملية دون نتيجة. راجع السجل أدناه.</string>
+    <string name="btn_retry">حاول مجددًا</string>
+    <string name="err_usb_permission">رُفض الوصول إلى USB. اضغط الزر واسمح بالمحول.</string>
+    <string name="err_no_device">لا يوجد محول USB في منفذ OTG.</string>
+    <string name="err_no_driver">لا يوجد برنامج تشغيل مطابق لهذا المحول.</string>
+    <string name="err_driver_mismatch">برنامج التشغيل المفروض لا يطابق المحول. أعد ضبط التجاوز.</string>
+    <string name="err_wrong_interface">واجهة USB خاطئة. افصل المحول ثم أعد توصيله.</string>
+    <string name="err_firmware">البرنامج الثابت مفقود أو تالف لهذه الشريحة.</string>
+    <string name="err_zerocd">المحول في وضع CD-ROM. أخرجه ثم أعد توصيله.</string>
+    <string name="err_libusb">فشلت طبقة USB. أعد توصيل المحول.</string>
+    <string name="err_interface_claim">تعذّر حجز واجهة USB. أعد توصيل المحول.</string>
+    <string name="err_driver_init">تعذّر تشغيل برنامج التشغيل على هذا المحول.</string>
+    <string name="err_rfkill_off">المحول يفيد بأن مفتاح الراديو مغلق. شغّله أو أعد توصيل المحول بمنفذ آخر.</string>
+    <string name="err_zero_frames">فُتح المحول لكن لم تصل أي إطارات راديو.</string>
+    <string name="err_no_beacons">وردت %1$d إطارًا، لكن تعذّر فك ترميز أي نقطة وصول.</string>
+    <string name="err_scan_empty">لا توجد شبكات Wi-Fi في هذا الفحص.</string>
+    <string name="err_wps_locked">نقطة الوصول تفيد بقفل WPS.</string>
+    <string name="err_m1m3_timeout">لم تستجب نقطة الوصول لمصافحة WPS في الوقت المناسب.</string>
+    <string name="err_assoc_failed">فشل الارتباط بنقطة الوصول.</string>
+    <string name="err_no_m1">لم يبدأ الموجه جلسة WPS جديدة. انتظر دقيقة ثم حاول مجددًا.</string>
+    <string name="err_offline_crack">تعذّر على Pixie Dust استعادة هذا الرمز. النصف الأول في التفاصيل.</string>
+    <string name="err_engine">واجه محرك PixieCoreX خطأً داخليًا.</string>
+    <string name="err_verify_rejected">رفضت نقطة الوصول الرمز.</string>
+    <string name="err_pin_ok_no_credential">الرمز صالح لكن نقطة الوصول لم تُرجع كلمة مرور.</string>
+    <string name="err_m7_decrypt">تعذّر فك تشفير الرسالة الأخيرة الحاملة لكلمة المرور.</string>
+    <string name="err_verify_timeout">انتهت مهلة معاملة WPS للتحقق.</string>
+    <string name="err_usb_detached">تم فصل المحول.</string>
+    <string name="err_internal">خطأ غير متوقع. راجع التفاصيل.</string>
+
+    <!-- ================= Details ================= -->
+    <string name="details_title">الشبكة</string>
+    <string name="details_bssid">BSSID</string>
+    <string name="details_channel">القناة</string>
+    <string name="details_band">النطاق</string>
+    <string name="details_band_24">2.4 غيغاهرتز</string>
+    <string name="details_band_5">5 غيغاهرتز</string>
+    <string name="details_security">الأمان</string>
+    <string name="details_vendor">الشركة المصنعة</string>
+    <string name="details_wps_on">WPS %1$s</string>
+    <string name="details_section_plan">ما تفعله المحاولة الواحدة</string>
+    <string name="details_step1">1. يفتح المحول ويلتقط مصافحة WPS (M1–M3).</string>
+    <string name="details_step2">2. يستعيد الرمز دون اتصال باستخدام Pixie Dust.</string>
+    <string name="details_step3">3. يرسل معاملة WPS واحدة للتحقق من الرمز وقراءة PSK.</string>
+    <string name="details_step4">4. لا إعادة محاولة ولا تجاوز للقفل: محاولة واحدة لكل تشغيل.</string>
+    <string name="details_locked_title">أُبلغ عن قفل WPS</string>
+    <string name="details_locked_body">ردّت نقطة الوصول بعلم قفل. قد تُرفض المحاولة الواحدة أو تستهلك خانة متبقية.</string>
+    <string name="details_options">هذا التشغيل</string>
+    <string name="details_deep">بحث عميق دون اتصال</string>
+    <string name="details_deep_hint">نماذج PRNG إضافية: أبطأ وتغطية أفضل.</string>
+    <string name="details_verify">اجلب PSK الآن</string>
+    <string name="details_verify_hint">معاملة WPS واحدة بعد العثور على الرمز.</string>
+    <string name="details_start">ابدأ المحاولة الواحدة</string>
+    <string name="details_blocked_title">لا يمكن استهداف هذه الشبكة</string>
+    <string name="details_blocked_no_wps">هذه الشبكة لا تعلن WPS.</string>
+    <string name="details_blocked_hidden">الشبكات المخفية تحتاج اسمًا وقناة يدويًا.</string>
+    <string name="details_blocked_channel">يمكن استخدام قنوات 2.4 غيغاهرتز من 1 إلى 14 فقط.</string>
+    <string name="details_consent_title">محاولة واحدة، شبكتك</string>
+    <string name="details_consent_body">يشغّل هذا محاولة WPS واحدة بالرمز المستعاد على %1$s. قد يستهلك ذلك خانة من ميزانية قفل WPS للموجه. تابع فقط إذا كانت الشبكة ملكك أو لديك إذن كتابي باختبارها.</string>
+    <string name="details_consent_locked">نقطة الوصول تفيد أصلًا بقفل WPS: قد تفشل المحاولة فورًا.</string>
+    <string name="details_consent_start">نفّذ محاولة واحدة</string>
+    <string name="details_footnote">يُحفظ الرمز وكلمة المرور على هذا الجهاز في سجلك الخاص، ولا يُرسلان عبر الإنترنت ولا يُكتبان في السجلات.</string>
+
+    <!-- ================= Attack ================= -->
+    <string name="attack_title">المحاولة</string>
+    <string name="attack_running_title">جارٍ العمل على %1$s</string>
+    <string name="attack_step_usb">المحول</string>
+    <string name="attack_step_capture">الالتقاط</string>
+    <string name="attack_step_offline">بحث الرمز</string>
+    <string name="attack_step_verify">التحقق</string>
+    <string name="attack_step_password">PSK</string>
+    <string name="attack_step_done">تم</string>
+    <string name="attack_step_failed">توقف</string>
+    <string name="attack_log_title">سجل مباشر</string>
+    <string name="attack_cancel">إيقاف</string>
+    <string name="attack_cancel_confirm">إيقاف المحاولة؟</string>
+    <string name="attack_cancel_body">يُغلق المحول فورًا ولا تُعاد أي محاولة.</string>
+    <string name="attack_keep_open">أبقِ هذه الشاشة مفتوحة والمحول موصولًا.</string>
+
+    <!-- ================= Result ================= -->
+    <string name="result_title">النتيجة</string>
+    <string name="result_pin_label">رمز WPS</string>
+    <string name="result_psk_label">كلمة مرور Wi-Fi</string>
+    <string name="result_copy">نسخ</string>
+    <string name="result_copied">تم النسخ</string>
+    <string name="result_psk_pending">قُبل الرمز لكن الموجه لم يُرجع PSK. شغّل التحقق المباشر لجلبها.</string>
+    <string name="result_psk_none">لم يتم الحصول على PSK.</string>
+    <string name="result_verify_again">تحقق من الرمز واجلب PSK</string>
+    <string name="result_rescan">فحص جديد</string>
+    <string name="result_status_pin_psk">تم استعادة الرمز + PSK</string>
+    <string name="result_status_pin_only">تم استعادة الرمز · PSK مفقودة</string>
+    <string name="result_status_failed">توقفت المحاولة</string>
+
+    <!-- ================= Settings ================= -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_scan_section">الفحص</string>
+    <string name="settings_scan_timeout">مدة الفحص</string>
+    <string name="settings_refresh">فاصل الفحص التلقائي</string>
+    <string name="settings_seconds">%1$d ث</string>
+    <string name="settings_keep_on_title">إبقاء الشاشة قيد التشغيل</string>
+    <string name="settings_keep_on_body">يمنع نوم المعالج أثناء المحاولة.</string>
+    <string name="settings_auto_title">الفحص التلقائي</string>
+    <string name="settings_auto_body">تحديث القائمة أثناء فتح التطبيق.</string>
+    <string name="settings_all_title">إظهار كل الشبكات</string>
+    <string name="settings_all_body">يعرض أيضًا الشبكات التي لا تدعم WPS أو WPA. معطّل افتراضيًا: تعرض القائمة فقط الشبكات التي يستطيع PixieCoreX استخدامها فعلًا.</string>
+    <string name="settings_attack_section">الإعدادات الافتراضية للتشغيل</string>
+    <string name="settings_deep_title">بحث عميق دون اتصال</string>
+    <string name="settings_deep_body">يجرّب نماذج PRNG إضافية. أبطأ وأحيانًا حاسم.</string>
+    <string name="settings_verify_title">جلب PSK في نفس التشغيل</string>
+    <string name="settings_verify_body">معاملة WPS إضافية واحدة عند العثور على رمز.</string>
+    <string name="settings_language_section">اللغة</string>
+    <string name="settings_language_system">اتبع النظام</string>
+    <string name="settings_language_note">الإنجليزية والفرنسية والعربية والإسبانية والبرتغالية والروسية والصينية والتركية والألمانية والإيطالية واليابانية والإندونيسية مضمّنة. في Android 13+ يمكنك أيضًا اختيار لغة التطبيق بشكل منفصل.</string>
+    <string name="settings_language_change">تغيير</string>
+    <string name="settings_driver_section">المحول وبرنامج التشغيل</string>
+    <string name="settings_chipset">تجاوز الشريحة</string>
+    <string name="settings_chipset_auto">اكتشاف تلقائي</string>
+    <string name="settings_reset">إعادة ضبط التجاوزات</string>
+    <string name="settings_open_drivers">فتح تشخيص المحول</string>
+    <string name="settings_about_row">عن PixieCoreX</string>
+    <string name="lang_en">English</string>
+    <string name="lang_fr">Français</string>
+    <string name="lang_ar">العربية</string>
+    <string name="lang_es">Español</string>
+    <string name="lang_pt">Português</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_zh">中文</string>
+    <string name="lang_tr">Türkçe</string>
+
+    <!-- Handshake storage -->
+    <string name="settings_storage_section">تخزين المصافحات</string>
+    <string name="settings_storage_body">تُكتب ملفات pcap الملتقطة هنا خارج Android/data كي يفتحها أي مدير ملفات.</string>
+    <string name="settings_folder_change">تغيير المجلد</string>
+    <string name="settings_folder_default">Download/Hanshake (افتراضي)</string>
+    <string name="settings_folder_pick">اختيار مجلد آخر…</string>
+    <string name="settings_folder_custom">اسم مجلد مخصص…</string>
+    <string name="settings_folder_name_title">اسم المجلد</string>
+    <string name="settings_folder_save">حفظ</string>
+    <string name="settings_folder_invalid">استخدم اسمًا بلا / أو ..</string>
+    <string name="settings_folder_pick_failed">منتقي مجلدات النظام غير متاح</string>
+    <string name="settings_folder_saved">تم تحديث المجلد</string>
+    <string name="settings_updates_section">التحديثات</string>
+    <string name="settings_updates_body">يتحقق من GitHub عند التشغيل عند الاتصال. لا يُنزَّل أو يُثبَّت شيء دون اختيارك.</string>
+    <string name="settings_check_updates">التحقق من التحديثات</string>
+
+    <!-- ================= Drivers ================= -->
+    <string name="drivers_title">المحول</string>
+    <string name="drivers_connected_title">المحول المتصل</string>
+    <string name="drivers_none_title">لا يوجد محول</string>
+    <string name="drivers_none_body">وصّل محول Wi-Fi USB مدعومًا عبر كابل OTG.</string>
+    <string name="drivers_supported">مدعوم</string>
+    <string name="drivers_unknown">غير موجود في القائمة</string>
+    <string name="drivers_permission">منح الوصول إلى USB</string>
+    <string name="drivers_test">تشغيل اختبار برنامج التشغيل</string>
+    <string name="drivers_testing">جارٍ تشغيل اختبار برنامج التشغيل…</string>
+    <string name="drivers_steps_title">خطوات الاختبار</string>
+    <string name="drivers_list_title">المحولات المدعومة</string>
+    <string name="drivers_list_hint">تأتي أسماء الشرائح والنطاقات من سجل برامج التشغيل المضمن.</string>
+    <string name="drivers_vidpid">0x%1$s</string>
+
+    <!-- ================= Disclaimer ================= -->
+    <string name="disclaimer_title">قبل أن تبدأ</string>
+    <string name="disclaimer_kicker">اقرأ حتى النهاية ثم علّم المربع - لن يسأل التطبيق مجددًا</string>
+    <string name="disclaimer_body">PixieCoreX أداة تدقيق أمني لشبكات Wi-Fi لتقنية WPS Pixie Dust، مع كاسر WPA دون اتصال يعتمد على القواميس. هذه الشروط هي الاتفاق الكامل بينك وبين التطبيق. اقرأها حتى النهاية، علّم المربع، ثم تابع.
+
+1. ما يفعله التطبيق
+• يفتح محول USB مدعومًا في وضع المراقبة ويلتقط مصافحة WPS (M1-M3) لنقطة وصول واحدة.
+• يستعيد رمز WPS الافتراضي دون اتصال بهجوم Pixie Dust، دون إرسال إطارات إضافية.
+• يرسل معاملة WPS واحدة بالضبط (M4-M7) للتحقق من ذلك الرمز وقراءة كلمة مرور الشبكة.
+• يمكنه أيضًا التقاط مصافحة WPA، وحصاد PMKID، وتجربة ملف .hc22000 مقابل قائمة كلمات بالكامل على هذا الهاتف.
+• يحتاج إلى محول Wi-Fi USB مدعوم لأعمال الراديو. بلا روت، بلا wpa_supplicant، وبلا تخمين رموز عبر الإنترنت.
+
+2. الاستخدام المسموح
+• فقط على شبكة تملكها، أو شبكة منحك مالكها إذنًا كتابيًا باختبارها.
+• احتفظ بذلك الإذن الكتابي طالما احتفظت بالنتائج.
+• اختبار شبكة دون إذن جريمة جنائية في معظم البلدان، بما في ذلك المغرب (القانون 07-03) والاتحاد الأوروبي.
+• أنت تؤكد أن عمرك 18 عامًا على الأقل وأنه يُسمح لك قانونًا باستخدام هذا البرنامج حيث تقيم.
+
+3. ما لا يفعله التطبيق أبدًا
+• لا يعيد محاولة رمز فاشل: محاولة واحدة لكل تشغيل، بحكم التصميم.
+• لا يتجاوز عدّاد قفل WPS ولا يعيد ضبطه ولا يهاجمه.
+• لا يُغرق شبكة، ولا يرسل إلغاء مصادقة في حلقة، ولا يشغّل تخمين رموز عبر الإنترنت.
+• لا حساب له ولا يرفع شبكاتك أو مصافحاتك أو رموزك أو كلمات مرورك أو إحصاءاتك.
+
+4. استخدام الشبكة
+• يملك التطبيق إذن INTERNET لغرض واحد فقط: التحقق من GitHub عن إصدار أحدث، وتنزيل ذلك التحديث إن قبلت.
+• لا يغادر أي التقاط أو مفتاح أو قائمة كلمات أو SSID أو إحصاءة استخدام الهاتف أبدًا.
+• فحص التحديثات اختياري؛ وتبقى كل الأدوات تعمل دون اتصال.
+
+5. المخاطر التي تقبلها
+• قد يستهلك رمز خاطئ خانة من ميزانية قفل الموجه. بعض الموجهات تبقى مقفلة حتى إعادة تشغيلها.
+• قد يقطع التقاط أو محاولة اتصال العملاء المتصلين لفترة وجيزة، وقد تسجل بعض الموجهات المحاولة أو تُخطر مالكها.
+• الهاتف والمحول والراديو والبطارية وخطة بياناتك مسؤوليتك.
+• يُقدَّم البرنامج «كما هو»، دون أي ضمان. المؤلف غير مسؤول عن أي ضرر أو فقدان بيانات أو عواقب قانونية أو انقطاع خدمة يسببه استخدامه.
+
+6. بياناتك
+• تظهر الرموز وكلمات المرور والالتقاطات المستعادة على الشاشة وفي بطاقة النتيجة. تُكتب في تخزين التطبيق الخاص على هذا الهاتف فقط عند الضغط على حفظ.
+• لا يُكتب شيء في سجلات النظام، ولا يُرسل شيء عبر الإنترنت.
+• حذف التطبيق يحذف سجله الخاص نهائيًا. صدّر ما تحتاجه أولًا.
+
+7. الكاسر دون اتصال
+• يستخدم كاسر القاموس معالج هذا الهاتف فقط. لا يستخدم الراديو ولا الروت ولا أي خدمة سحابية.
+• يجرّب المرشحين في قائمة الكلمات التي تختارها. تعتمد المدة على هاتفك، وقد لا يجد كلمة المرور أبدًا.
+• قوائم الكلمات وملفات .hc22000 مسؤوليتك ويجب أن تكون قانونية حيث تقيم.
+
+8. التحديثات والشيفرة الخارجية
+• التحديثات اختيارية. يتحقق التطبيق من التوقيع قبل عرض التثبيت ولا يغيّر شيئًا حتى تقبل.
+• يضم PixieDust مكونات مفتوحة المصدر (Python وChaquopy وlibusb وشيفرة برامج التشغيل) بموجب رخصها الخاصة.
+
+9. لا ضمان وحدود
+• لا يوجد ضمان بإمكان استعادة رمز أو كلمة مرور.
+• إلى الحد الذي يسمح به القانون، المؤلف غير مسؤول عن أي ضرر مباشر أو غير مباشر ينشأ عن هذا التطبيق.
+
+10. التغييرات والإنهاء
+• قد تتغير هذه الشروط مع إصدار جديد؛ الإصدار الذي تثبّته يحمل الشروط التي قبلتها.
+• إن لم تقبل هذه الشروط، اخرج من التطبيق الآن وأزله.</string>
+    <string name="disclaimer_agree">قرأت هذه الشروط وأوافق عليها</string>
+    <string name="disclaimer_accept">متابعة</string>
+    <string name="disclaimer_decline">خروج</string>
+    <string name="disclaimer_scroll_hint">مرّر إلى النهاية ثم علّم المربع</string>
+
+    <!-- ================= About ================= -->
+    <string name="about_title">حول</string>
+    <string name="about_version">الإصدار %1$s</string>
+    <string name="about_body">أداة صغيرة أحادية الغرض لاستعادة رمز WPS بطريقة Pixie Dust والتحقق منه مرة واحدة مع نقطة الوصول.</string>
+    <string name="about_line_no_internet">لا حساب ولا تتبع - تُستخدم الشبكة فقط للتحقق الاختياري من التحديثات</string>
+    <string name="about_line_no_root">بلا روت وبلا wpa_supplicant</string>
+    <string name="about_line_one_attempt">محاولة رمز واحدة بالضبط لكل تشغيل</string>
+    <string name="about_line_logs">يبقى الرمز وPSK في سجل التطبيق الخاص، ولا يدخلان السجلات أبدًا</string>
+    <string name="about_engine">المحرك: PixieCoreX (Python 3.11، مضمّن مع Chaquopy)</string>
+    <string name="about_licence">GPL-3.0 — الرخصة الكاملة مع أرشيف المصدر.</string>
+    <string name="about_close">إغلاق</string>
+
+    <!-- Optional in-app update -->
+    <string name="update_channel_name">التحديثات</string>
+    <string name="update_title">تحديث متاح</string>
+    <string name="update_body">PixieCoreX %1$s متاح. أنت على %2$s. لا يتغير شيء حتى تثبّته.</string>
+    <string name="update_download">تنزيل</string>
+    <string name="update_download_queued">جارٍ تنزيل التحديث. يمكنك متابعة استخدام PixieCoreX.</string>
+    <string name="update_download_failed">تعذّر بدء التنزيل.</string>
+    <string name="update_download_title">جارٍ تنزيل PixieCoreX %1$s</string>
+    <string name="update_download_body">لا يفتح المثبّت إلا عند الضغط عليه.</string>
+    <string name="update_later">لاحقًا</string>
+    <string name="update_whats_new">الجديد</string>
+    <string name="update_checking">جارٍ التحقق من التحديثات…</string>
+    <string name="update_check_current">لديك أحدث إصدار.</string>
+    <string name="update_check_failed">تعذّر التحقق من التحديثات. تحقق من اتصالك وحاول مجددًا.</string>
+    <string name="update_no_notes">لا ملاحظات إصدار لهذه النسخة.</string>
+    <string name="update_notes_title">الجديد في %1$s</string>
+    <string name="update_notes_all">ملاحظات الإصدار</string>
+    <string name="update_type_new">جديد</string>
+    <string name="update_type_fix">إصلاح</string>
+    <string name="update_type_improvement">تحسين</string>
+    <string name="update_note_title">PixieCoreX %1$s متاح</string>
+    <string name="update_note_text">اضغط لرؤية الجديد وتنزيله.</string>
+    <string name="update_ready_title">التحديث جاهز للتثبيت</string>
+    <string name="update_ready_text">نُزّل PixieCoreX وتم التحقق منه. اضغط للتثبيت.</string>
+    <string name="update_failed_title">فشل تنزيل التحديث</string>
+    <string name="update_failed_text">كان الملف ناقصًا أو غير مطابق. لم يتغير PixieCoreX.</string>
+    <string name="about_check_updates">التحقق من التحديثات</string>
+    <string name="about_release_notes">ملاحظات الإصدار</string>
+    <string name="about_telegram_support">انضم لدعم تيليجرام</string>
+    <string name="about_support_project">ادعم المشروع</string>
+
+    <!-- ================= Support / donations ================= -->
+    <string name="support_title">ادعم المشروع</string>
+    <string name="support_body">إن كان PixieCoreX مفيدًا لك، يمكنك مساعدته على البقاء مستقلًا: انسخ عنوانًا أدناه وأرسل أي مبلغ. شكرًا.</string>
+    <string name="support_copy">نسخ</string>
+    <string name="support_copied">تم نسخ العنوان</string>
+    <string name="support_telegram">انضم لدعم تيليجرام</string>
+    <string name="tg_prompt_title">PixieCoreX على تيليجرام</string>
+    <string name="tg_prompt_body">الأخبار والنصائح والدعم في مجموعة تيليجرام. تنضم؟</string>
+    <string name="tg_prompt_join">انضمام</string>
+    <string name="tg_prompt_later">لاحقًا</string>
+    <string name="support_note">العناوين للعلم فقط. لا يطلب PixieCoreX أي دفعة لفتح ميزة.</string>
+    <string name="support_btc">Bitcoin (BTC)</string>
+    <string name="support_btc_address">bc1qkcxl9wssq0ulfkapshupu6s4p9m9spyypgyudw</string>
+    <string name="support_eth">Ethereum (ETH)</string>
+    <string name="support_eth_address">0x785D5A5a29FC25D7460095f8c09CEC4C6c10c8e0</string>
+    <string name="support_ltc">Litecoin (LTC)</string>
+    <string name="support_ltc_address">ltc1qpsn499zgzu9sqap67w8l4vumjlda3mk7gnrnfc</string>
+    <string name="support_sol">Solana (SOL)</string>
+    <string name="support_sol_address">8xnMikxK2SADx4ZAo46WRZ6cMZ2gdLjhegNi1PBuf1oe</string>
+    <string name="support_trx">Tron (TRX)</string>
+    <string name="support_trx_address">TXUYnmCwXAXV7HRntyKzkkrZSDRaBVTFzK</string>
+    <string name="install_title">تحديث</string>
+    <string name="install_verifying">جارٍ التحقق من التنزيل…</string>
+    <string name="install_ready_title">جاهز للتثبيت</string>
+    <string name="install_ready_body">نُزّل PixieCoreX %1$s وتوقيعه مطابق للتطبيق المثبّت.</string>
+    <string name="install_install">تثبيت</string>
+    <string name="install_later">لاحقًا</string>
+    <string name="install_allow">السماح بالتثبيت</string>
+    <string name="install_unknown_sources">يحتاج Android إلى إذنك لتثبيت تحديثات من PixieCoreX.</string>
+    <string name="install_missing">الملف المنزّل لم يعد متاحًا. نزّله مجددًا.</string>
+    <string name="install_hash">الملف لا يطابق البصمة المنشورة. لم يُثبَّت شيء.</string>
+    <string name="install_signature">الملف غير موقّع بالمفتاح نفسه الخاص بـ PixieCoreX. لم يُثبَّت شيء.</string>
+    <string name="install_error">تعذّر التحقق من الملف. لم يُثبَّت شيء.</string>
+    <string name="install_failed_to_open">تعذّر فتح المثبّت.</string>
+    <string name="install_starting">جارٍ بدء المثبّت…</string>
+
+    <!-- ================= Service ================= -->
+    <string name="service_channel">المحاولة</string>
+    <string name="service_title">PixieCoreX يعمل</string>
+    <string name="service_text">أبقِ المحول موصولًا</string>
+
+    <string name="generic_back">رجوع</string>
+    <string name="generic_cancel">إلغاء</string>
+    <string name="generic_close">إغلاق</string>
+
+    <!-- ================= USB engine ================= -->
+    <string name="drivers_engine_title">محرك USB</string>
+    <string name="drivers_engine_ok">libusb %1$s · %2$s</string>
+    <string name="drivers_engine_fail">لم يتم تحميل libusb</string>
+    <string name="drivers_engine_checking">جارٍ فحص محرك USB…</string>
+
+    <string name="scan_only_candidates">تعرض فقط الشبكات التي يستطيع PixieCoreX استخدامها (WPS + WPA). فعّل «إظهار كل الشبكات» في الإعدادات لرؤية الباقي.</string>
+    <string name="scan_none_candidates_title">لا شيء يستطيع PixieCoreX استخدامه</string>
+    <string name="scan_none_candidates_body">عُثر على %1$d شبكة، لكن لا شيء منها يعلن WPS فوق WPA/WPA2. فعّل «إظهار كل الشبكات» في الإعدادات لرؤيتها رغم ذلك.</string>
+    <string name="scan_clients">%1$d عميل</string>
+    <string name="scan_clients_one">عميل واحد</string>
+    <string name="attack_detail_usb">جارٍ فتح المحول وقراءة واصفات USB…</string>
+    <string name="attack_detail_capture">EAPOL-Start واحدة على القناة %1$d، ثم انتظار تبادل WPS M1–M3…</string>
+    <string name="attack_detail_offline">جارٍ البحث في PRNG دون اتصال — يبقى الراديو صامتًا أثناء ذلك…</string>
+    <string name="attack_detail_verify">معاملة WPS واحدة لتأكيد الرمز وطلب PSK…</string>
+    <string name="attack_detail_password">جارٍ فك تشفير رسالة WPS الأخيرة الحاملة لكلمة المرور…</string>
+    <string name="attack_detail_done">انتهى. الرمز وكلمة المرور في شاشة النتيجة.</string>
+    <string name="attack_detail_failed">توقف. تشرح التشخيصات في الشاشة التالية ما حدث.</string>
+    <string name="attack_facts">%1$s · %2$s</string>
+    <string name="attack_facts_capture">التُقط M1–M3</string>
+    <string name="attack_facts_crack">بحث الرمز %1$s</string>
+    <string name="attack_facts_verify">تم إرجاع PSK</string>
+    <string name="attack_facts_none">لم تكتمل أي خطوة بعد</string>
+    <string name="result_table_title">الملخص</string>
+    <string name="result_table_ssid">الشبكة</string>
+    <string name="result_table_bssid">عنوان MAC</string>
+    <string name="result_table_vendor">الشركة المصنعة</string>
+    <string name="result_vendor_unknown">شركة غير معروفة</string>
+    <string name="result_table_psk">كلمة المرور</string>
+    <string name="result_table_pin">الرمز</string>
+    <string name="result_table_clients">العملاء</string>
+    <string name="handshake_title">التقاط مصافحة WPA</string>
+    <string name="handshake_body">يستمع على قناة هذه الشبكة ويحفظ مصافحة WPA رباعية الاتجاه لعميل يعيد الاتصال. إن لم يعد أي عميل تلقائيًا، تُرسل إطارات إلغاء مصادقة قليلة للعملاء الظاهرين على هذا BSSID لإجبارهم على إعادة المصافحة. لا يُرسل شيء ما لم تبدأ الالتقاط.</string>
+    <string name="handshake_start">بدء التقاط المصافحة</string>
+    <string name="handshake_running">جارٍ الاستماع على القناة %1$d…</string>
+    <string name="handshake_stop">إيقاف الالتقاط</string>
+    <string name="handshake_consent_title">الالتقاط على شبكتك</string>
+    <string name="handshake_consent_body">يسجّل هذا مصافحة WPA للشبكة %1$s. يرسل عددًا قليلًا من إطارات إلغاء المصادقة للعملاء الظاهرين على هذه الشبكة لإجبارهم على إعادة المصافحة. تابع فقط إذا كانت الشبكة ملكك أو لديك إذن كتابي باختبارها.</string>
+    <string name="handshake_consent_start">بدء الالتقاط</string>
+    <string name="handshake_saved">حُفظ في %1$s</string>
+    <string name="handshake_partial">حُفظ الالتقاط، لكن لم تُرصد مصافحة كاملة: %1$s</string>
+    <string name="handshake_empty">لا إطار لهذه الشبكة خلال النافذة. على عميل إعادة الاتصال؛ لم يُحفظ شيء.</string>
+    <string name="handshake_complete">مصافحة كاملة: M%1$s</string>
+    <string name="handshake_messages">رسائل EAPOL المرصودة: %1$s</string>
+    <string name="handshake_copy_path">نسخ المسار</string>
+    <string name="handshake_path_copied">تم نسخ المسار</string>
+    <string name="handshake_stats">%1$d إطارًا · %2$d EAPOL · %3$d عميلًا · %4$s</string>
+    <string name="handshake_deauth_stats">إلغاء مصادقة %1$d/%2$d مؤكد · %3$d دفعة</string>
+    <string name="handshake_success_title">التُقطت مصافحة كاملة</string>
+    <string name="handshake_saved_title">حُفظ الالتقاط</string>
+    <string name="handshake_failed_title">فشل الالتقاط</string>
+    <string name="handshake_success_sub">حُفظ في %1$s</string>
+    <string name="handshake_stop_body">يوقف الالتقاط. لا تُجرى أي إعادة محاولة بعده.</string>
+    <string name="handshake_log_title">سجل العمليات</string>
+    <string name="handshake_stage_title">المراحل</string>
+    <string name="handshake_target">%1$s · %2$s</string>
+    <string name="hs_stage_usb">فتح المحول</string>
+    <string name="hs_stage_monitor">مراقبة الاستقبال</string>
+    <string name="hs_stage_deauth">إلغاء مصادقة محدود</string>
+    <string name="hs_stage_extract">استخراج EAPOL</string>
+    <string name="hs_stage_save">حفظ pcap</string>
+    <string name="hs_detail_usb">جارٍ فتح المحول وقراءة واصفات USB…</string>
+    <string name="hs_detail_monitor">الاستماع على القناة %1$d. يُقرأ كل إطار على تلك القناة.</string>
+    <string name="hs_detail_deauth">إرسال عدد قليل من إطارات إلغاء المصادقة للعملاء الظاهرين على هذا BSSID لإجبارهم على العودة.</string>
+    <string name="hs_detail_extract">استخراج EAPOL M1–M4 من الإطارات الملتقطة وقرنها.</string>
+    <string name="hs_detail_saving">كتابة pcap في مجلد المصافحات المختار.</string>
+    <string name="hs_detail_done">انتهى الالتقاط. الملف في مجلد المصافحات المختار في الإعدادات.</string>
+    <string name="hs_log_1">1/5 · فتح المحول والضبط على القناة %1$d.</string>
+    <string name="hs_log_2">2/5 · استقبال خام في وضع المراقبة: يُقرأ كل إطار على تلك القناة.</string>
+    <string name="hs_log_3">3/5 · إرسال إلغاء مصادقة محدود للعملاء الظاهرين هنا لإجبارهم على إعادة المصافحة.</string>
+    <string name="hs_log_4">4/5 · استخراج EAPOL M1–M4 من الإطارات الملتقطة.</string>
+    <string name="hs_log_5">5/5 · كتابة pcap في مجلد المصافحات المختار.</string>
+    <string name="sheet_capture">التقاط مصافحة WPA</string>
+    <string name="sheet_capture_sub">انتظر مصادقة عميل.</string>
+    <string name="sheet_attack">هجوم PixieDust</string>
+    <string name="sheet_attack_sub">استغلال ثغرة WPS.</string>
+    <string name="sheet_title">تفاصيل الشبكة</string>
+    <string name="details_clients">%1$d متصل</string>
+    <string name="details_clients_none">لا عميل مرئي</string>
+    <string name="success_title">نجحت العملية</string>
+    <string name="success_psk">تم استعادة كلمة مرور Wi-Fi</string>
+    <string name="success_pin">تم استعادة رمز WPS</string>
+    <string name="success_hint">محفوظ أيضًا في سجل التطبيق الخاص.</string>
+    <string name="success_crack">كاسر WPA</string>
+
+    <!-- ================= Router model ================= -->
+    <string name="device_vendor_model">%1$s · %2$s</string>
+    <string name="result_table_model">الطراز</string>
+    <string name="result_model_unknown">طراز غير معروف</string>
+
+    <!-- ================= Handshake validation ================= -->
+    <string name="handshake_valid_title">التُقطت مصافحة صالحة</string>
+    <string name="handshake_valid_sub">حُفظ في %1$s</string>
+    <string name="handshake_hash_sub">hc22000: %1$s</string>
+    <string name="handshake_pair_line">الزوج %1$s · %2$d زوج قابل للكسر · العميل %3$s</string>
+    <string name="handshake_no_valid_title">لا مصافحة صالحة</string>
+    <string name="handshake_no_valid_sub">لم يُحفظ شيء. %1$s</string>
+    <string name="handshake_no_valid_reason">لم يُلتقط أي زوج مصافحة قابل للكسر.</string>
+    <string name="handshake_devices_title">الأجهزة</string>
+    <string name="handshake_devices_scanning">في انتظار الأجهزة…</string>
+    <string name="handshake_devices_empty">لا يوجد أي جهاز على هذا الـBSSID.</string>
+    <!-- ================= Success dialogs ================= -->
+    <string name="hs_dialog_title">حُفظت المصافحة</string>
+    <string name="hs_dialog_body">تم التحقق من مصافحة كاملة وكتابتها في هذا الملف.</string>
+    <string name="hs_dialog_open">فتح الملف</string>
+    <string name="hs_dialog_open_failed">لا تطبيق يمكنه فتح هذا الملف. تم نسخ المسار.</string>
+    <string name="success_dialog_copy">نسخ</string>
+
+    <!-- ================= Result sheet ================= -->
+    <string name="sheet_sub_pmkid">hashcat -m 22000</string>
+    <string name="sheet_sub_handshake">pcap + hc22000</string>
+    <string name="sheet_sub_pixie">هجوم PixieDust</string>
+    <string name="sheet_pixie_title">نجح هجوم PixieDust</string>
+    <string name="sheet_label_pcap">pcap</string>
+    <string name="sheet_label_hc22000">22000</string>
+    <string name="sheet_label_pin">الرمز</string>
+    <string name="sheet_label_psk">كلمة مرور Wi-Fi</string>
+    <string name="terminal_log_live">سجل — مباشر</string>
+
+    <!-- ================= History ================= -->
+    <string name="history_title">السجل</string>
+    <string name="cd_history">السجل</string>
+    <string name="history_empty_title">لا شيء محفوظ بعد</string>
+    <string name="history_empty_body">تظهر هنا المصافحات الملتقطة والشبكات التي استُعيد فيها رمز أو كلمة مرور.</string>
+    <string name="history_clear">مسح</string>
+    <string name="history_clear_confirm">حذف كل السجل؟</string>
+    <string name="history_clear_body">يزيل هذا القائمة فقط. ملفات pcap المحفوظة في مجلد المصافحات لا تُحذف.</string>
+    <string name="history_type_handshake">مصافحة</string>
+    <string name="history_type_credentials">رمز / كلمة مرور</string>
+    <string name="history_meta">%1$d إطارًا · %2$d عميلًا</string>
+    <string name="history_path">الملف: %1$s</string>
+    <string name="history_pin">الرمز: %1$s</string>
+    <string name="history_psk">كلمة المرور: %1$s</string>
+    <string name="history_copied">تم النسخ</string>
+    <string name="history_tab_handshake">المصافحات (%1$d)</string>
+    <string name="history_tab_pixie">PixieDust (%1$d)</string>
+    <string name="history_empty_pixie_title">لا نتيجة PixieDust بعد</string>
+    <string name="history_empty_pixie_body">تظهر هنا الشبكات التي استعاد فيها PixieDust رمزًا أو كلمة المرور.</string>
+    <string name="history_clear_pixie_confirm">حذف سجل PixieDust؟</string>
+
+    <!-- ================= PMKID harvest ================= -->
+    <string name="pmkid_title">حصاد PMKID</string>
+    <string name="pmkid_target">%1$s - %2$s</string>
+    <string name="pmkid_stage_title">التقدم</string>
+    <string name="pmkid_start">بدء حصاد PMKID</string>
+    <string name="pmkid_stop">إيقاف حصاد PMKID</string>
+    <string name="pmkid_consent_title">حصاد PMKID؟</string>
+    <string name="pmkid_consent_body">سيصنع PixieCoreX ارتباطًا مزيفًا مع «%1$s» ويقرأ PMKID الذي تُرجعه نقطة الوصول. افعل ذلك فقط على شبكة تملكها أو لديك إذن باختبارها.</string>
+    <string name="pmkid_consent_start">بدء</string>
+    <string name="pmkid_stop_body">إيقاف الحصاد الآن؟ يُحتفظ بأي PMKID جُمع.</string>
+    <string name="pmkid_log_title">السجل</string>
+    <string name="pmkid_stage_usb">المحول</string>
+    <string name="pmkid_stage_assoc">الارتباط</string>
+    <string name="pmkid_stage_wait">انتظار M1</string>
+    <string name="pmkid_stage_save">النتيجة</string>
+    <string name="pmkid_detail_usb">جارٍ فتح محول USB.</string>
+    <string name="pmkid_detail_assoc">جارٍ إنشاء ارتباط على القناة %1$d...</string>
+    <string name="pmkid_detail_wait">جارٍ انتظار أول رسالة EAPOL (M1) من نقطة الوصول...</string>
+    <string name="pmkid_detail_saving">جارٍ قراءة الاستجابة...</string>
+    <string name="pmkid_detail_done">انتهى.</string>
+    <string name="pmkid_success_title">تم التقاط PMKID</string>
+    <string name="pmkid_success_sub">%1$s</string>
+    <string name="pmkid_failed_title">فشل حصاد PMKID</string>
+    <string name="pmkid_no_pmkid_title">لا PMKID مكشوف</string>
+    <string name="pmkid_no_pmkid_sub">%1$s</string>
+    <string name="pmkid_no_pmkid_reason">ردّت نقطة الوصول دون PMKID KDE.</string>
+    <string name="pmkid_no_response_reason">لم تردّ نقطة الوصول على طلب الارتباط.</string>
+    <string name="pmkid_stats">%1$.1fث - %2$d محاولة</string>
+    <string name="pmkid_dialog_title">تم التقاط PMKID</string>
+    <string name="pmkid_copy_path">نسخ المسار</string>
+    <string name="pmkid_path_copied">تم نسخ المسار</string>
+    <string name="pmkid_log_1">القناة المستهدفة %1$d.</string>
+    <string name="pmkid_log_2">فرض AKM=PSK في طلب الارتباط.</string>
+    <string name="pmkid_log_3">انتظار M1 من نقطة الوصول.</string>
+    <string name="pmkid_blocked">يحتاج PMKID إلى شبكة WPA2-PSK على 2.4 غيغاهرتز.</string>
+    <string name="sheet_pmkid">حصاد PMKID</string>
+    <string name="sheet_pmkid_sub">اقرأ PMKID الذي تُرجعه نقطة الوصول.</string>
+
+    <!-- Offline cracker -->
+    <string name="crack_section">كاسر WPA عبر قائمة كلمات</string>
+    <string name="crack_hashes_title">التجزئات</string>
+    <string name="crack_hashes_none">لا ملف تجزئة بعد</string>
+    <string name="crack_hashes_hint">ملف .hc22000، أو .pcap/.pcapng/.cap يُحوَّل أولًا.</string>
+    <string name="crack_pick_hashes">اختر .hc22000 أو التقاطًا</string>
+    <string name="crack_words_title">قائمة الكلمات</string>
+    <string name="crack_words_none">لا قائمة كلمات بعد</string>
+    <string name="crack_words_hint">مرشح واحد في كل سطر، نص عادي.</string>
+    <string name="crack_pick_words">ارفع قائمة كلمات</string>
+    <string name="crack_run_title">التشغيل</string>
+    <string name="crack_current_word_label">الكلمة الحالية</string>
+    <string name="crack_ready">اختر ملف تجزئة وقائمة كلمات.</string>
+    <string name="crack_start">ابدأ الكسر</string>
+    <string name="crack_stop">إيقاف</string>
+    <string name="crack_result_label">عبارة المرور</string>
+    <string name="crack_copy">نسخ</string>
+    <string name="crack_copied">تم نسخ عبارة المرور</string>
+    <string name="crack_save_history">حفظ في السجل</string>
+    <string name="crack_saved">حُفظ في السجل</string>
+    <string name="crack_hashes_meta">%1$d سطر تجزئة - %2$s - %3$s</string>
+    <string name="crack_hashes_meta_more">%1$d سطر تجزئة - %2$s - %3$s (+%4$d أخرى)</string>
+    <string name="crack_hashes_bad">لا سطر WPA*01 أو WPA*02 صالح في هذا الملف.</string>
+    <string name="crack_hashes_unreadable">تعذّرت قراءة هذا الملف.</string>
+    <string name="crack_words_meta">%1$s مرشحًا</string>
+    <string name="crack_words_empty">قائمة الكلمات هذه فارغة.</string>
+    <string name="crack_stats_idle">جاهز - %1$s مرشحًا، نحو %2$s بسرعة %3$s/ث.</string>
+    <string name="crack_rate">%1$s/ث</string>
+    <string name="crack_left">بقي %1$s</string>
+    <string name="crack_tested">%1$s / %2$s مفتاحًا جُرّب</string>
+    <string name="crack_stats_done">جُرّب %1$s خلال %2$s</string>
+    <string name="crack_stats_stopped">توقف بعد %1$s خلال %2$s</string>
+    <string name="crack_stats_found">وُجد بعد %1$s محاولة خلال %2$s</string>
+    <string name="crack_result_sub">%1$s - %2$s - %3$s</string>
+    <string name="crack_error_no_valid">لا سطر WPA صالح في ذلك الملف.</string>
+    <string name="crack_error_wordlist">تعذّرت قراءة قائمة الكلمات.</string>
+    <string name="crack_error_empty">قائمة الكلمات فارغة.</string>
+    <string name="crack_stop_title">إيقاف الكسر؟</string>
+    <string name="crack_stop_body">يتوقف التشغيل عند موضعه. لا يضيع ما جُرّب.</string>
+    <string name="crack_stop_yes">إيقاف</string>
+    <string name="crack_stop_no">متابعة</string>
+    <string name="crack_importing">جارٍ قراءة الملف...</string>
+    <string name="crack_converting">جارٍ تحويل الالتقاط...</string>
+    <string name="crack_convert_failed">هذا الالتقاط لا يحتوي على مصافحة WPA للتحويل.</string>
+    <string name="crack_import_failed">تعذّرت قراءة ذلك الملف</string>
+    <string name="crack_found_title">وُجدت كلمة المرور</string>
+    <string name="crack_found_note">يتوقف التشغيل هنا.</string>
+    <string name="crack_source_title">مصدر الكلمات</string>
+    <string name="crack_source_file">ارفع قائمة كلمات</string>
+    <string name="crack_source_rockyou">قوائم الكلمات من GitHub</string>
+    <string name="crack_rockyou_title">قوائم الكلمات</string>
+    <string name="crack_rockyou_body">تُنزَّل من GitHub الخاص بالمشروع، وتُفك مرة واحدة ثم يُعاد استعمالها.</string>
+    <string name="crack_rockyou_failed">تعذّر تنزيل قائمة الكلمات. تحقّق من الاتصال وحاول مجددًا.</string>
+    <string name="crack_rockyou_ready">قائمة الكلمات جاهزة.</string>
+    <string name="crack_source_builtin">قائمة مدمجة (كلمات مرور شائعة)</string>
+    <string name="crack_source_ssid">كلمات مرور مشتقة من SSID</string>
+    <string name="crack_source_mask">قناع (قوة غاشمة)</string>
+    <string name="crack_source_builtin_label">قائمة مدمجة</string>
+    <string name="crack_source_ssid_label">متغيرات SSID</string>
+    <string name="crack_source_mask_label">قناع %1$s</string>
+    <string name="crack_source_need_hashes">اختر ملف تجزئة أولًا؛ تحتاج هذه القوائم إلى SSID منه.</string>
+    <string name="crack_source_empty">لم تُنتج تلك القائمة أي مرشح.</string>
+    <string name="crack_source_ssid_empty">لا SSID مقروء في ملف التجزئة لبناء كلمات مرور منه.</string>
+    <string name="crack_mask_title">قناع</string>
+    <string name="crack_mask_hint">"?d رقم، ?l حروف صغيرة، ?u حروف كبيرة، ?s رمز، ?a كل المطبوع. علامة الاستفهام الحرفية هي ??."</string>
+    <string name="crack_mask_example">"?d?d?d?d?d?d?d?d"</string>
+    <string name="crack_mask_use">استخدم القناع</string>
+    <string name="crack_mask_invalid">هذا القناع غير صالح.</string>
+    <string name="crack_mask_too_big">قناع بهذا الحجم يستغرق ساعات. أبقِه تحت %1$s مرشح.</string>
+
+    <!-- ================= Tools ================= -->
+    <string name="tools_section">الأدوات</string>
+    <string name="tools_title">الأدوات</string>
+    <string name="tools_sub">أدوات وتفضيلات دون اتصال</string>
+    <string name="tools_cracker_title">كاسر WPA عبر قائمة كلمات</string>
+    <string name="tools_cracker_sub">.hc22000 + قائمة كلمات، المعالج فقط</string>
+    <string name="tools_settings_title">الإعدادات</string>
+    <string name="tools_settings_sub">اللغة والتخزين وفحص التحديثات</string>
+    <string name="tools_github_title">المشروع على GitHub</string>
+    <string name="tools_github_sub">الشيفرة والإصدارات والمشكلات</string>
+    <string name="tools_speed_title">اختبار الكسر</string>
+    <string name="tools_speed_sub">قياس التخمينات في الثانية</string>
+    <string name="tools_note">تعمل هذه الأدوات دون محول USB.</string>
+    <string name="tools_convert_title">محول الالتقاطات</string>
+    <string name="tools_convert_sub">pcap / pcapng / cap إلى .hc22000</string>
+    <string name="tools_hash_title">مدير التجزئات</string>
+    <string name="tools_hash_sub">دمج وإزالة تكرار وتصدير CSV</string>
+    <string name="convert_title">محول الالتقاطات</string>
+    <string name="convert_pick_title">ملف الالتقاط</string>
+    <string name="convert_pick_none">لا التقاط بعد</string>
+    <string name="convert_pick_hint">.pcap أو .pcapng أو .cap — يُكتشف التنسيق من المحتوى.</string>
+    <string name="convert_reading">جارٍ قراءة الإطارات...</string>
+    <string name="convert_result_title">النتيجة</string>
+    <string name="convert_summary">%1$s إطارًا، %2$s EAPOL، %3$s شبكة، %4$s تجزئة</string>
+    <string name="convert_result_summary">%1$s سطر تجزئة خلال %2$s</string>
+    <string name="convert_networks_title">الشبكات</string>
+    <string name="convert_hash_count">%1$s تجزئة</string>
+    <string name="convert_skipped">%1$s سجلًا لم تكن إطارات 802.11 (تُتجاهل التقاطات Ethernet).</string>
+    <string name="convert_no_hashes">لا مصافحة قابلة للكسر ولا PMKID في هذا الالتقاط.</string>
+    <string name="convert_note_hidden">SSID مخفي</string>
+    <string name="convert_note_not_crackable">غير قابل للكسر</string>
+    <string name="convert_save">حفظ .hc22000</string>
+    <string name="convert_save_failed">تعذّر حفظ الملف</string>
+    <string name="convert_saved">حُفظ في %1$s</string>
+    <string name="convert_crack">اكسر الآن</string>
+    <string name="convert_failed">فشل التحويل</string>
+    <string name="convert_err_not_capture">هذا ليس التقاط pcap أو pcapng.</string>
+    <string name="convert_err_no_frames">لا إطارات 802.11 في هذا الالتقاط.</string>
+    <string name="convert_err_unreadable">تعذّرت قراءة هذا الملف.</string>
+    <string name="convert_err_corrupt">الالتقاط تالف أو مقطوع.</string>
+    <string name="hashtool_title">مدير التجزئات</string>
+    <string name="hashtool_pick_title">ملفات التجزئة</string>
+    <string name="hashtool_pick_none">لا ملف بعد</string>
+    <string name="hashtool_pick_hint">اختر ملف .hc22000 أو أكثر للدمج.</string>
+    <string name="hashtool_files_count">%1$d ملفات</string>
+    <string name="hashtool_import_failed">تعذّرت قراءة تلك الملفات</string>
+    <string name="hashtool_merge">دمج وتنظيف</string>
+    <string name="hashtool_merging">جارٍ الدمج...</string>
+    <string name="hashtool_result_title">المجموعة المدموجة</string>
+    <string name="hashtool_summary">%1$s ملفات، %2$s تجزئة، %3$s شبكة</string>
+    <string name="hashtool_invalid">تم تخطي %1$s سطرًا غير صالح</string>
+    <string name="hashtool_networks">الشبكات</string>
+    <string name="hashtool_network_counts">%1$s تجزئة - %2$s PMKID - %3$s EAPOL</string>
+    <string name="hashtool_save_hashes">حفظ .hc22000</string>
+    <string name="hashtool_save_csv">حفظ CSV</string>
+    <string name="hashtool_saved">حُفظ في %1$s</string>
+    <string name="hashtool_save_failed">تعذّر حفظ الملف</string>
+    <string name="hashtool_none">لا سطر WPA صالح في هذه الملفات.</string>
+    <string name="tools_version">PixieCoreX %1$s</string>
+    <string name="cd_tools">الأدوات</string>
+    <string name="cd_menu">القائمة</string>
+    <string name="tools_no_browser">لا متصفح لفتح ذلك الرابط</string>
+
+    <string name="tools_rogue_title">فحص AP مزيّف</string>
+    <string name="tools_rogue_sub">نفس SSID، BSSID مختلف أو أمان أضعف</string>
+    <string name="rogue_title">فحص AP مزيّف</string>
+    <string name="rogue_none_scan">قم بمسح أولاً.</string>
+    <string name="rogue_empty">لا يوجد SSID مكرر أو تخفيض أمان في آخر مسح.</string>
+    <string name="rogue_group">%1$s — %2$d BSSID</string>
+    <string name="rogue_line">• %1$s · %2$s · %3$s · %4$d dBm</string>
+    <string name="rogue_unknown">غير معروف</string>
+
+    <!-- ================= Wi-Fi audit (WPS lab + posture) ================= -->
+    <string name="audit_title">تدقيق Wi-Fi</string>
+    <string name="audit_posture_title">الوضع الأمني</string>
+    <string name="audit_pbc">زر WPS</string>
+    <string name="audit_decloak">كشف SSID مخفي</string>
+    <string name="audit_stop">إيقاف</string>
+    <string name="audit_security_wpa3">الأمان: WPA3-SAE</string>
+    <string name="audit_security_transition">الأمان: وضع انتقالي WPA2/WPA3</string>
+    <string name="audit_security_other">الأمان: %1$s</string>
+    <string name="audit_pmf_required">حماية الإطارات 802.11w: إلزامية</string>
+    <string name="audit_pmf_optional">حماية الإطارات 802.11w: اختيارية</string>
+    <string name="audit_pmf_disabled">حماية الإطارات 802.11w: معطّلة</string>
+    <string name="audit_pmf_invalid">حماية الإطارات 802.11w: بتات غير صحيحة</string>
+    <string name="audit_wps_off">WPS: غير مُعلن</string>
+    <string name="audit_wps_on">WPS %1$s</string>
+    <string name="audit_locked_yes">قفل WPS: نعم (الراوتر يرفض PINs جديدة)</string>
+    <string name="audit_locked_no">قفل WPS: غير مرصود</string>
+    <string name="audit_pbc_open">نافذة زر WPS: مفتوحة الآن</string>
+    <string name="audit_pbc_closed">نافذة زر WPS: غير مفتوحة</string>
+    <string name="audit_pbc_hint">اضغط زر WPS على الراوتر أولاً ثم شغّل هذا.</string>
+    <string name="audit_result_probe_detail">التفصيل: %1$s</string>
+    <string name="audit_result_device">الجهاز المُعلن: %1$s</string>
+    <string name="audit_result_pbc">نتيجة زر WPS</string>
+    <string name="audit_result_pbc_psk">PSK: %1$s</string>
+    <string name="audit_result_pbc_none">لم يُستخرج أي PSK.</string>
+    <string name="audit_result_decloak">SSID المخفي</string>
+    <string name="audit_result_decloak_ok">SSID: %1$s</string>
+    <string name="audit_result_decloak_none">لا يوجد مرشّح مطابق.</string>
+    <string name="audit_result_decloak_progress">الاستكشافات المُرسلة: %1$d / %2$d</string>
+    <string name="audit_result_error">الخطأ: %1$s</string>
+
+    <!-- ================= Test crack ================= -->
+    <string name="speed_title">اختبار الكسر</string>
+    <string name="speed_running">جارٍ الاختبار…</string>
+    <string name="speed_start">ابدأ الاختبار</string>
+    <string name="speed_result_label">النتيجة</string>
+    <string name="speed_result_unit">/ ثانية</string>
+    <string name="speed_result_caption">تخمين في الثانية</string>
+    <string name="speed_failed">فشل اختبار السرعة على هذا الجهاز.</string>
+    <string name="sheet_audit_pbc_sub">اضغط زر WPS في الراوتر ثم اقرأ كلمة المرور</string>
+    <string name="sheet_audit_decloak_sub">اكتشف اسم شبكة مخفية</string>
+    <string name="audit_pbc_password_label">كلمة المرور</string>
+    <string name="audit_pbc_success_title">نجح PBC WPS</string>
+    <string name="audit_pbc_copy">نسخ كلمة المرور</string>
+    <string name="audit_pbc_copied">تم نسخ كلمة المرور</string>
+    <string name="lang_de">Deutsch</string>
+    <string name="lang_it">Italiano</string>
+    <string name="lang_ja">日本語</string>
+    <string name="lang_id">Bahasa Indonesia</string>
+    <string name="audit_working_title">جارٍ التحميل…</string>
+    <string name="audit_working_sub">محاولة واحدة. قد يستغرق ذلك بضع ثوانٍ.</string>
+    <string name="audit_busy">عملية أخرى تستخدم المحوّل. أعد المحاولة بعد قليل.</string>
+    <string name="audit_evil_twin">فحص الشبكة المزيّفة</string>
+    <string name="sheet_audit_eviltwin_sub">اكتشف نقطة وصول أخرى تنتحل اسم هذه الشبكة</string>
+    <string name="audit_result_evil_twin">فحص الشبكة المزيّفة</string>
+    <string name="audit_result_evil_twin_hint">شغّل مسحًا أولًا.</string>
+    <string name="audit_result_evil_twin_none">لا توجد نقطة وصول أخرى تستخدم هذا الاسم في آخر مسح.</string>
+    <string name="audit_result_evil_twin_count">%1$d نقاط وصول تستخدم هذا الاسم</string>
+    <string name="audit_result_evil_twin_weak">تحذير: إحداها أقل أمانًا (تخفيض محتمل)</string>
+    <string name="audit_result_evil_twin_vendor">شركات مصنّعة مختلفة تستجيب للاسم نفسه</string>
+</resources>

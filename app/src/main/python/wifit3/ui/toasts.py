@@ -61,7 +61,7 @@ class Toasts:
                              title="WPS PSK recovered", timeout=TOAST_TIMEOUT_S)
         elif isinstance(event, WpsPbcPskRecovered):
             self._app.notify(f'{name}: "{escape(event.psk)}"',
-                             title="WPS PSK recovered (PushButton)", timeout=TOAST_TIMEOUT_S)
+                             title="Wi-Fi password recovered (PBC WPS)", timeout=TOAST_TIMEOUT_S)
         elif isinstance(event, PbcWindowOpened):
             if pbc_ignore_reasons:
                 outcome = f"[dim]ignored: {', '.join(pbc_ignore_reasons)}[/dim]"

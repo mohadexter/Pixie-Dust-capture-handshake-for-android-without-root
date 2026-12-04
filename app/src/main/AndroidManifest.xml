@@ -31,7 +31,7 @@
         android:label="@string/app_name"
         android:localeConfig="@xml/locales_config"
         android:roundIcon="@mipmap/ic_launcher_round"
-        android:supportsRtl="false"
+        android:supportsRtl="true"
         android:theme="@style/Theme.PixieDust">
 
         <activity
@@ -61,15 +61,22 @@
             android:name=".ui.DisclaimerActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.DetailsActivity"
-            android:exported="false" />
-        <activity
             android:name=".ui.AttackActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
             android:exported="false"
             android:launchMode="singleTop" />
         <activity
             android:name=".ui.HandshakeActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:launchMode="singleTop" />
+        <activity
+            android:name=".ui.PmkidActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:launchMode="singleTop" />
+        <activity
+            android:name=".ui.AuditActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
             android:exported="false"
             android:launchMode="singleTop" />
@@ -92,6 +99,25 @@
             android:exported="false" />
         <activity
             android:name=".ui.HistoryActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.ToolsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.SpeedTestActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false" />
+        <activity
+            android:name=".ui.CrackActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false" />
+        <activity
+            android:name=".ui.ConvertActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false" />
+        <activity
+            android:name=".ui.HashToolActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
             android:exported="false" />
         <activity
             android:name=".ui.InstallActivity"

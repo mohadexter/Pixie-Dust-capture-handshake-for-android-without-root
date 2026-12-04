@@ -1,13 +1,20 @@
 package ma.pixiedust.app.ui;
 
 import android.content.Context;
+import android.graphics.Typeface;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -29,19 +36,98 @@ public class ApAdapter extends RecyclerView.Adapter<ApAdapter.VH> {
     private final String hidden;
     private final Set<String> animated = new HashSet<>();
     private List<Data.AccessPoint> items = Collections.emptyList();
+    /** What each row shows now, so an in-place field change still rebinds it. */
+    private List<String> signatures = Collections.emptyList();
+    private boolean animateNextSubmit;
 
     public ApAdapter(Context context, OnOpen onOpen) {
         this.onOpen = onOpen;
         this.hidden = context.getString(R.string.scan_hidden);
     }
 
+    /**
+     * Makes the next scan result replay the entrance animation on every row.
+     * Called only for a scan the user started by hand; the automatic refresh
+     * updates rows silently instead of flashing the whole list.
+     */
+    public void animateNextSubmit() {
+        animateNextSubmit = true;
+    }
+
     public void submit(List<Data.AccessPoint> list) {
         if (list == null || list == items) {
             return;
         }
+        List<Data.AccessPoint> old = items;
+        List<String> oldSignatures = signatures;
+        List<String> newSignatures = new ArrayList<>(list.size());
+        for (Data.AccessPoint ap : list) {
+            newSignatures.add(signature(ap));
+        }
         items = list;
-        animated.clear();
-        notifyDataSetChanged();
+        signatures = newSignatures;
+
+        if (animateNextSubmit) {
+            animateNextSubmit = false;
+            animated.clear();
+            notifyDataSetChanged();
+            return;
+        }
+
+        DiffUtil.DiffResult result = DiffUtil.calculateDiff(new DiffUtil.Callback() {
+            @Override
+            public int getOldListSize() {
+                return old.size();
+            }
+
+            @Override
+            public int getNewListSize() {
+                return list.size();
+            }
+
+            @Override
+            public boolean areItemsTheSame(int oldPos, int newPos) {
+                String a = old.get(oldPos).bssid;
+                String b = list.get(newPos).bssid;
+                return a == null ? b == null : a.equalsIgnoreCase(b);
+            }
+
+            @Override
+            public boolean areContentsTheSame(int oldPos, int newPos) {
+                return oldSignatures.get(oldPos).equals(newSignatures.get(newPos));
+            }
+        });
+        result.dispatchUpdatesTo(this);
+    }
+
+    /** Every field a row draws, so a change is never missed by the diff. */
+    private static String signature(Data.AccessPoint ap) {
+        return ap.ssid + '\u0001' + ap.rssi + '\u0001' + ap.channel
+                + '\u0001' + ap.encryption + '\u0001' + ap.wps
+                + '\u0001' + ap.wpsVersion + '\u0001' + ap.vendor
+                + '\u0001' + ap.model + '\u0001' + ap.clients
+                + '\u0001' + ap.locked;
+    }
+
+    /** The dBm figure takes the bars' colour, so strength reads at a glance. */
+    private static CharSequence colourSignal(Context context, String text, String dbm, int rssi) {
+        int at = dbm.isEmpty() ? -1 : text.indexOf(dbm);
+        if (at < 0) {
+            return text;
+        }
+        int end = at + dbm.length();
+        SpannableString styled = new SpannableString(text);
+        styled.setSpan(new ForegroundColorSpan(
+                        SignalBarsView.colorFor(context, Ui.signalLevel(rssi))),
+                at, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        styled.setSpan(new StyleSpan(Typeface.BOLD), at, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return styled;
+    }
+
+    @Override
+    public long getItemId(int position) {
+        String bssid = items.get(position).bssid;
+        return bssid == null || bssid.isEmpty() ? position : bssid.hashCode();
     }
 
     @NonNull
@@ -71,7 +157,8 @@ public class ApAdapter extends RecyclerView.Adapter<ApAdapter.VH> {
         if (ap.wps && !ap.wpsVersion.isEmpty()) {
             meta.append("  \u00b7  WPS ").append(ap.wpsVersion);
         }
-        b.metaText.setText(meta.toString());
+        b.metaText.setText(colourSignal(context, meta.toString(),
+                context.getString(R.string.scan_dbm, ap.rssi), ap.rssi));
 
         String vendor = ap.vendor == null ? "" : ap.vendor.trim();
         String model = ap.model == null ? "" : ap.model.trim();

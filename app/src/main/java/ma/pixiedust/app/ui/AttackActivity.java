@@ -18,6 +18,7 @@ import java.util.Locale;
 import ma.pixiedust.app.PixieApp;
 import ma.pixiedust.app.R;
 import ma.pixiedust.app.core.Data;
+import ma.pixiedust.app.core.PixieError;
 import ma.pixiedust.app.core.Prefs;
 import ma.pixiedust.app.core.Repo;
 import ma.pixiedust.app.databinding.ActivityAttackBinding;
@@ -32,6 +33,7 @@ public class AttackActivity extends AppCompatActivity implements Repo.Listener {
     private int lastStep = 0;
     private String lastLog = "";
     private boolean navigated;
+    private boolean stopped;
     private boolean vibrated;
     private ValueAnimator pulse;
 
@@ -69,6 +71,13 @@ public class AttackActivity extends AppCompatActivity implements Repo.Listener {
                 && repo.target != null
                 && ap.bssid.equalsIgnoreCase(repo.target.bssid);
         if (!alreadyRunning) {
+            if (savedInstanceState != null) {
+                // The system recreated this screen after killing the app. The
+                // consent the user gave belonged to the old process, so a new
+                // attempt is never started from a restore; leave instead.
+                finish();
+                return;
+            }
             repo.startAttack(ap, deep, verify);
         }
         AttackService.start(this);
@@ -103,6 +112,9 @@ public class AttackActivity extends AppCompatActivity implements Repo.Listener {
                 .setMessage(R.string.attack_cancel_body)
                 .setNegativeButton(R.string.generic_cancel, null)
                 .setPositiveButton(R.string.attack_cancel, (dialog, which) -> {
+                    // Stop means stop: the posted state update below must never
+                    // push the result screen after this one is closed.
+                    stopped = true;
                     repo.cancelAttack();
                     AttackService.stop(this);
                     finish();
@@ -116,7 +128,7 @@ public class AttackActivity extends AppCompatActivity implements Repo.Listener {
     }
 
     private void render() {
-        if (b == null) {
+        if (b == null || stopped || isFinishing() || isDestroyed()) {
             return;
         }
         Data.Stage stage = repo.stage;
@@ -148,10 +160,10 @@ public class AttackActivity extends AppCompatActivity implements Repo.Listener {
             Ui.enter(b.successCard);
         }
 
-        String logs = joinLogs(repo.logs);
+        String logs = TerminalLog.plain(repo.logs, repo.attacking);
         if (!logs.equals(lastLog)) {
             lastLog = logs;
-            b.logText.setText(logs);
+            b.logText.setText(TerminalLog.render(this, repo.logs, repo.attacking));
             b.logScroll.post(() -> b.logScroll.fullScroll(View.FOCUS_DOWN));
         }
 
@@ -220,6 +232,11 @@ public class AttackActivity extends AppCompatActivity implements Repo.Listener {
                 return getString(R.string.attack_detail_done);
             case FAILED:
             default:
+                if (repo.error != null) {
+                    return repo.error.kind == PixieError.Kind.NO_BEACONS
+                            ? getString(R.string.err_no_beacons, repo.error.rxFrames)
+                            : getString(repo.error.messageRes());
+                }
                 return getString(R.string.attack_detail_failed);
         }
     }
@@ -281,20 +298,5 @@ public class AttackActivity extends AppCompatActivity implements Repo.Listener {
             b.pulseIcon.setScaleX(1f);
             b.pulseIcon.setScaleY(1f);
         }
-    }
-
-    private static String joinLogs(List<String> lines) {
-        if (lines == null || lines.isEmpty()) {
-            return "";
-        }
-        int from = Math.max(0, lines.size() - 250);
-        StringBuilder sb = new StringBuilder();
-        for (int i = from; i < lines.size(); i++) {
-            if (i > from) {
-                sb.append('\n');
-            }
-            sb.append(lines.get(i));
-        }
-        return sb.toString();
     }
 }

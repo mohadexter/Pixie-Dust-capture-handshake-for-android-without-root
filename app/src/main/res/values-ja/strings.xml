@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lang_de">Deutsch</string>
+    <string name="lang_it">Italiano</string>
+    <string name="lang_ja">日本語</string>
+    <string name="lang_id">Bahasa Indonesia</string>
+
+    <string name="scan_title">ネットワークを検索</string>
+    <string name="scan_adapter_none">アダプターが接続されていません</string>
+    <string name="scan_adapter_unsupported">未対応のアダプター: %1$s</string>
+    <string name="scan_adapter_unsupported_short">未対応のアダプターが接続されています</string>
+    <string name="scan_adapter_named">アダプター: %1$s</string>
+    <string name="scan_count_zero">まだ見つかっていません</string>
+    <string name="scan_count_many">%1$d 件のネットワーク</string>
+    <string name="scan_btn_scan">検索</string>
+    <string name="scan_btn_scanning">検索中…</string>
+    <string name="scan_next_in">次回まで %1$d 秒</string>
+    <string name="scan_waiting">USB アダプターを開いています…</string>
+    <string name="scan_empty_title">まだ何もありません</string>
+    <string name="scan_empty_body">対応する USB Wi-Fi アダプターを OTG ケーブルでスマートフォンに接続し、[検索] をタップしてください。</string>
+    <string name="scan_hidden">(非表示)</string>
+    <string name="scan_ch">ch %1$d</string>
+    <string name="scan_dbm">%1$d dBm</string>
+    <string name="scan_wps">WPS</string>
+    <string name="scan_wps_lock">ロック中</string>
+    <string name="btn_drivers">アダプター</string>
+    <string name="btn_settings">設定</string>
+    <string name="cd_settings">設定</string>
+    <string name="cd_support">Telegram でサポート</string>
+    <string name="err_title">問題が発生しました</string>
+    <string name="btn_retry">再試行</string>
+
+    <string name="settings_title">設定</string>
+    <string name="settings_scan_section">検索</string>
+    <string name="settings_language_section">言語</string>
+    <string name="settings_language_system">システムに従う</string>
+    <string name="settings_language_change">変更</string>
+    <string name="settings_about_row">PixieCoreX について</string>
+
+    <string name="tools_title">ツール</string>
+
+    <string name="sheet_title">ネットワークの詳細</string>
+    <string name="sheet_capture">WPA ハンドシェイクを取得</string>
+    <string name="sheet_capture_sub">端末が接続するのを待ちます。</string>
+    <string name="sheet_attack">PixieDust 攻撃</string>
+    <string name="sheet_attack_sub">WPS の脆弱性を利用します。</string>
+    <string name="details_start">1 回だけ試す</string>
+
+    <string name="success_title">成功しました</string>
+    <string name="success_psk">Wi-Fi パスワードを取得しました</string>
+    <string name="success_pin">WPS PIN を取得しました</string>
+    <string name="result_title">結果</string>
+    <string name="result_pin_label">WPS PIN</string>
+    <string name="result_psk_label">Wi-Fi パスワード</string>
+    <string name="result_copy">コピー</string>
+    <string name="result_copied">コピーしました</string>
+
+    <string name="update_title">更新があります</string>
+    <string name="update_download">ダウンロード</string>
+    <string name="update_later">あとで</string>
+    <string name="update_checking">更新を確認しています…</string>
+    <string name="update_check_current">最新バージョンです。</string>
+    <string name="update_check_failed">更新を確認できませんでした。接続を確認して再試行してください。</string>
+
+    <string name="tg_prompt_title">Telegram の PixieCoreX</string>
+    <string name="tg_prompt_body">最新情報、ヒント、サポートは Telegram グループで。参加しますか？</string>
+    <string name="tg_prompt_join">参加</string>
+    <string name="tg_prompt_later">あとで</string>
+
+    <string name="generic_back">戻る</string>
+    <string name="generic_cancel">キャンセル</string>
+    <string name="generic_close">閉じる</string>
+    <string name="install_install">インストール</string>
+
+    <string name="audit_title">Wi-Fi チェック</string>
+    <string name="audit_pbc">PBC WPS</string>
+    <string name="audit_decloak">隠れた SSID を表示</string>
+    <string name="sheet_audit_pbc_sub">ルーターの WPS ボタンを押してパスワードを読み取ります</string>
+    <string name="sheet_audit_decloak_sub">隠れたネットワークの名前を見つけます</string>
+    <string name="audit_working_title">読み込み中…</string>
+    <string name="audit_working_sub">1 回だけ実行します。数秒かかることがあります。</string>
+    <string name="audit_busy">別の処理がアダプターを使用中です。少し待って再試行してください。</string>
+    <string name="audit_evil_twin">Evil Twin チェック</string>
+    <string name="sheet_audit_eviltwin_sub">このネットワークになりすました別のアクセスポイントを探します</string>
+    <string name="audit_result_evil_twin">Evil Twin チェック</string>
+    <string name="audit_result_evil_twin_hint">先にスキャンしてください。</string>
+    <string name="audit_result_evil_twin_none">前回のスキャンでこの名前を使う別のアクセスポイントはありません。</string>
+    <string name="audit_result_evil_twin_count">%1$d 個のアクセスポイントがこの名前を使用</string>
+    <string name="audit_result_evil_twin_weak">警告: 1 台は安全性が低い (ダウングレードの可能性)</string>
+    <string name="audit_result_evil_twin_vendor">別のメーカーが同じ名前に応答しています</string>
+</resources>

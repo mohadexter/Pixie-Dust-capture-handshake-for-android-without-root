@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ================= Scan ================= -->
+    <string name="scan_title">Procurar rede</string>
+    <string name="scan_adapter_none">Nenhum adaptador ligado</string>
+    <string name="scan_adapter_unsupported">Adaptador não suportado: %1$s</string>
+    <string name="scan_adapter_unsupported_short">Adaptador ligado não suportado</string>
+    <string name="scan_adapter_named">Adaptador: %1$s</string>
+    <string name="scan_count_zero">Ainda não há nada</string>
+    <string name="scan_count_many">%1$d redes</string>
+    <string name="scan_btn_scan">Procurar</string>
+    <string name="scan_btn_scanning">A procurar…</string>
+    <string name="scan_next_in">próxima em %1$d s</string>
+    <string name="scan_waiting">A abrir o adaptador USB…</string>
+    <string name="scan_empty_title">Ainda nada</string>
+    <string name="scan_empty_body">Liga um adaptador Wi-Fi USB compatível ao telemóvel com um cabo OTG e toca em Procurar.</string>
+    <string name="scan_hidden">(oculta)</string>
+    <string name="scan_ch">canal %1$d</string>
+    <string name="scan_dbm">%1$d dBm</string>
+    <string name="scan_wps">WPS</string>
+    <string name="scan_pixie">Pixie</string>
+    <string name="scan_wps_lock">bloqueado</string>
+    <string name="btn_drivers">Adaptador</string>
+    <string name="btn_settings">Definições</string>
+    <string name="cd_settings">Definições</string>
+    <string name="cd_support">Suporte no Telegram</string>
+    <string name="crack_entry_title">Quebrador WPA offline</string>
+    <string name="crack_entry_sub">Testa um ficheiro .hc22000 com uma lista de palavras</string>
+
+    <string name="err_title">Algo correu mal</string>
+    <string name="err_details_show">Detalhes técnicos</string>
+    <string name="btn_retry">Tentar de novo</string>
+
+    <string name="settings_title">Definições</string>
+    <string name="settings_scan_section">Procura</string>
+    <string name="settings_scan_timeout">Duração da procura</string>
+    <string name="settings_refresh">Intervalo da procura automática</string>
+    <string name="settings_seconds">%1$d s</string>
+    <string name="settings_keep_on_title">Manter o ecrã ligado</string>
+    <string name="settings_keep_on_body">Impede a CPU de dormir durante uma tentativa.</string>
+    <string name="settings_auto_title">Procura automática</string>
+    <string name="settings_auto_body">Atualiza a lista enquanto a app está aberta.</string>
+    <string name="settings_all_title">Mostrar todas as redes</string>
+    <string name="settings_all_body">Também lista redes sem WPS ou WPA. Desligado por defeito.</string>
+    <string name="settings_attack_section">Predefinições de execução</string>
+    <string name="settings_deep_title">Pesquisa profunda offline</string>
+    <string name="settings_deep_body">Testa modelos PRNG adicionais. Mais lento, por vezes decisivo.</string>
+    <string name="settings_verify_title">Obter a PSK na mesma execução</string>
+    <string name="settings_verify_body">Uma transação WPS extra quando um PIN é encontrado.</string>
+    <string name="settings_language_section">Idioma</string>
+    <string name="settings_language_system">Seguir o sistema</string>
+    <string name="settings_language_note">Inglês, francês, árabe, espanhol, português, russo, chinês e turco estão incluídos. O Android 13+ também permite escolher o idioma por app.</string>
+    <string name="settings_language_change">Alterar</string>
+    <string name="settings_driver_section">Adaptador e controlador</string>
+    <string name="settings_chipset">Forçar chipset</string>
+    <string name="settings_chipset_auto">Deteção automática</string>
+    <string name="settings_reset">Repor substituições</string>
+    <string name="settings_open_drivers">Abrir diagnóstico do adaptador</string>
+    <string name="settings_about_row">Acerca do PixieCoreX</string>
+
+    <string name="scan_only_candidates">Mostra apenas redes que o PixieCoreX pode usar (WPS + WPA). Ativa «Mostrar todas as redes» nas Definições para ver as restantes.</string>
+    <string name="scan_none_candidates_title">Nada que o PixieCoreX possa usar</string>
+    <string name="scan_none_candidates_body">Foram encontradas %1$d redes, mas nenhuma anuncia WPS sobre WPA/WPA2. Ativa «Mostrar todas as redes» nas Definições para as ver.</string>
+    <string name="scan_clients">%1$d clientes</string>
+    <string name="scan_clients_one">1 cliente</string>
+
+    <string name="crack_section">Quebrador WPA por lista de palavras</string>
+    <string name="crack_hashes_title">Hashes</string>
+    <string name="crack_hashes_none">Ainda não há ficheiro de hash</string>
+    <string name="crack_hashes_hint">Um ficheiro .hc22000, ou um .pcap/.pcapng/.cap que é convertido primeiro.</string>
+    <string name="crack_pick_hashes">Escolher .hc22000 ou captura</string>
+    <string name="crack_words_title">Lista de palavras</string>
+    <string name="crack_words_none">Ainda não há lista</string>
+    <string name="crack_words_hint">Um candidato por linha, texto simples.</string>
+    <string name="crack_pick_words">Carregar lista de palavras</string>
+    <string name="crack_run_title">Executar</string>
+    <string name="crack_current_word_label">Palavra atual</string>
+    <string name="crack_ready">Escolhe um ficheiro de hash e uma lista.</string>
+    <string name="crack_start">Começar a quebrar</string>
+    <string name="crack_stop">Parar</string>
+    <string name="crack_result_label">Frase-passe</string>
+    <string name="crack_copy">Copiar</string>
+    <string name="crack_copied">Frase copiada</string>
+    <string name="crack_save_history">Guardar no histórico</string>
+    <string name="crack_saved">Guardado no histórico</string>
+    <string name="crack_importing">A ler o ficheiro...</string>
+    <string name="crack_converting">A converter a captura...</string>
+    <string name="crack_convert_failed">Essa captura não tem um handshake WPA para converter.</string>
+    <string name="crack_source_title">Origem das palavras</string>
+    <string name="crack_source_file">Carregar lista de palavras</string>
+    <string name="crack_source_rockyou">Listas de palavras do GitHub</string>
+    <string name="crack_rockyou_title">Listas de palavras</string>
+    <string name="crack_rockyou_body">Descarregada do GitHub do projeto, descompactada uma vez e reutilizada.</string>
+    <string name="crack_rockyou_failed">Não foi possível descarregar a lista de palavras. Verifica a ligação e tenta novamente.</string>
+    <string name="crack_rockyou_ready">Lista de palavras pronta.</string>
+    <string name="crack_source_builtin">Lista integrada (palavras-passe comuns)</string>
+    <string name="crack_source_ssid">Palavras-passe derivadas do SSID</string>
+    <string name="crack_source_mask">Máscara (força bruta)</string>
+    <string name="crack_source_builtin_label">Lista integrada</string>
+    <string name="crack_source_ssid_label">Variantes do SSID</string>
+    <string name="crack_source_mask_label">Máscara %1$s</string>
+    <string name="crack_source_need_hashes">Escolhe primeiro um ficheiro de hash; estas listas precisam do SSID.</string>
+    <string name="crack_source_empty">Essa lista não produziu candidatos.</string>
+    <string name="crack_source_ssid_empty">O ficheiro de hash não tem um SSID legível.</string>
+    <string name="crack_mask_title">Máscara</string>
+    <string name="crack_mask_use">Usar máscara</string>
+    <string name="crack_mask_invalid">Essa máscara não é válida.</string>
+    <string name="crack_found_title">Palavra-passe encontrada</string>
+    <string name="crack_found_note">A execução para aqui.</string>
+
+    <string name="tools_title">Ferramentas</string>
+    <string name="tools_cracker_title">Quebrador WPA por lista de palavras</string>
+    <string name="tools_settings_title">Definições</string>
+    <string name="tools_convert_title">Conversor de capturas</string>
+    <string name="tools_hash_title">Gestor de hashes</string>
+
+    <string name="sheet_capture">Capturar handshake WPA</string>
+    <string name="sheet_capture_sub">Espera que um cliente se autentique.</string>
+    <string name="sheet_attack">Ataque PixieDust</string>
+    <string name="sheet_attack_sub">Explora a vulnerabilidade WPS.</string>
+    <string name="sheet_title">Detalhes da rede</string>
+    <string name="details_start">Iniciar a tentativa única</string>
+    <string name="details_consent_start">Executar uma tentativa</string>
+
+    <string name="success_title">Operação concluída</string>
+    <string name="success_psk">A palavra-passe Wi-Fi foi recuperada</string>
+    <string name="success_pin">O PIN WPS foi recuperado</string>
+    <string name="result_title">Resultado</string>
+    <string name="result_pin_label">PIN WPS</string>
+    <string name="result_psk_label">Palavra-passe Wi-Fi</string>
+    <string name="result_copy">Copiar</string>
+    <string name="result_copied">Copiado</string>
+
+    <string name="update_title">Atualização disponível</string>
+    <string name="update_download">Transferir</string>
+    <string name="update_later">Mais tarde</string>
+    <string name="update_checking">A procurar atualizações…</string>
+    <string name="update_check_current">Tens a versão mais recente.</string>
+    <string name="update_check_failed">Não foi possível verificar. Confirma a ligação e tenta de novo.</string>
+
+    <string name="tg_prompt_title">PixieCoreX no Telegram</string>
+    <string name="tg_prompt_body">Notícias, dicas e suporte no grupo de Telegram. Juntas-te?</string>
+    <string name="tg_prompt_join">Juntar-me</string>
+    <string name="tg_prompt_later">Mais tarde</string>
+
+    <string name="generic_back">Voltar</string>
+    <string name="generic_cancel">Cancelar</string>
+    <string name="generic_close">Fechar</string>
+    <string name="install_install">Instalar</string>
+    <string name="install_starting">A iniciar o instalador…</string>
+</resources>

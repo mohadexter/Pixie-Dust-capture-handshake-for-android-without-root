@@ -399,12 +399,29 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <TextView
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/err_title"
-                        android:textAppearance="@style/TextAppearance.PixieDust.Title"
-                        android:textColor="@color/red" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_fail"
+                            app:tint="@color/red" />
+
+                        <TextView
+                            android:id="@+id/errorTitle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:text="@string/err_title"
+                            android:textAppearance="@style/TextAppearance.PixieDust.Title"
+                            android:textColor="@color/red" />
+                    </LinearLayout>
 
                     <TextView
                         android:id="@+id/errorMessage"

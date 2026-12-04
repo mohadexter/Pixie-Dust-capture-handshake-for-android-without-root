@@ -185,7 +185,7 @@ def crack_native(values, modes: list | None = None, ui=None) -> CrackOutcome:
         mode = enum_for[name]
         outcome.modes_tried.append(name)
         if ui:
-            ui.info(f"trying {mode_label(name)} ...")
+            getattr(ui, "param", ui.info)(f"Mode: {mode_label(name)}")
         try:
             result = recover_pin(bundle, modes=[mode])
         except (AttributeError, TypeError):

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ================= Scan ================= -->
+    <string name="scan_title">Сканировать сеть</string>
+    <string name="scan_adapter_none">Адаптер не подключён</string>
+    <string name="scan_adapter_unsupported">Неподдерживаемый адаптер: %1$s</string>
+    <string name="scan_adapter_unsupported_short">Подключён неподдерживаемый адаптер</string>
+    <string name="scan_adapter_named">Адаптер: %1$s</string>
+    <string name="scan_count_zero">Пока ничего не найдено</string>
+    <string name="scan_count_many">Сети: %1$d</string>
+    <string name="scan_btn_scan">Сканировать</string>
+    <string name="scan_btn_scanning">Сканирование…</string>
+    <string name="scan_next_in">следующее через %1$d с</string>
+    <string name="scan_waiting">Открытие USB-адаптера…</string>
+    <string name="scan_empty_title">Пока ничего</string>
+    <string name="scan_empty_body">Подключите поддерживаемый USB Wi-Fi адаптер к телефону через OTG-кабель и нажмите «Сканировать».</string>
+    <string name="scan_hidden">(скрыта)</string>
+    <string name="scan_ch">канал %1$d</string>
+    <string name="scan_dbm">%1$d dBm</string>
+    <string name="scan_wps">WPS</string>
+    <string name="scan_pixie">Pixie</string>
+    <string name="scan_wps_lock">заблокирован</string>
+    <string name="btn_drivers">Адаптер</string>
+    <string name="btn_settings">Настройки</string>
+    <string name="cd_settings">Настройки</string>
+    <string name="cd_support">Поддержка в Telegram</string>
+    <string name="crack_entry_title">Офлайн-взлом WPA</string>
+    <string name="crack_entry_sub">Проверить файл .hc22000 по словарю</string>
+
+    <string name="err_title">Что-то пошло не так</string>
+    <string name="err_details_show">Технические подробности</string>
+    <string name="btn_retry">Повторить</string>
+
+    <string name="settings_title">Настройки</string>
+    <string name="settings_scan_section">Сканирование</string>
+    <string name="settings_scan_timeout">Длительность сканирования</string>
+    <string name="settings_refresh">Интервал автосканирования</string>
+    <string name="settings_seconds">%1$d с</string>
+    <string name="settings_keep_on_title">Не выключать экран</string>
+    <string name="settings_keep_on_body">Не даёт процессору заснуть во время попытки.</string>
+    <string name="settings_auto_title">Автоматическое сканирование</string>
+    <string name="settings_auto_body">Обновлять список, пока приложение открыто.</string>
+    <string name="settings_all_title">Показывать все сети</string>
+    <string name="settings_all_body">Также показывать сети без WPS или WPA. По умолчанию выключено.</string>
+    <string name="settings_attack_section">Параметры запуска</string>
+    <string name="settings_deep_title">Глубокий офлайн-поиск</string>
+    <string name="settings_deep_body">Дополнительные модели PRNG. Медленнее, иногда решает исход.</string>
+    <string name="settings_verify_title">Получать PSK в том же запуске</string>
+    <string name="settings_verify_body">Одна дополнительная WPS-транзакция при находке PIN.</string>
+    <string name="settings_language_section">Язык</string>
+    <string name="settings_language_system">Как в системе</string>
+    <string name="settings_language_note">Включены английский, французский, арабский, испанский, португальский, русский, китайский и турецкий. Android 13+ также позволяет выбрать язык для приложения.</string>
+    <string name="settings_language_change">Изменить</string>
+    <string name="settings_driver_section">Адаптер и драйвер</string>
+    <string name="settings_chipset">Принудительный чипсет</string>
+    <string name="settings_chipset_auto">Автоопределение</string>
+    <string name="settings_reset">Сбросить переопределения</string>
+    <string name="settings_open_drivers">Диагностика адаптера</string>
+    <string name="settings_about_row">О PixieCoreX</string>
+
+    <string name="scan_only_candidates">Показаны только сети, которые PixieCoreX может использовать (WPS + WPA). Включите «Показывать все сети» в настройках, чтобы увидеть остальные.</string>
+    <string name="scan_none_candidates_title">Нет сетей для PixieCoreX</string>
+    <string name="scan_none_candidates_body">Найдено сетей: %1$d, но ни одна не объявляет WPS поверх WPA/WPA2. Включите «Показывать все сети» в настройках, чтобы увидеть их.</string>
+    <string name="scan_clients">Клиенты: %1$d</string>
+    <string name="scan_clients_one">1 клиент</string>
+
+    <string name="crack_section">Взлом WPA по словарю</string>
+    <string name="crack_hashes_title">Хеши</string>
+    <string name="crack_hashes_none">Файла хешей пока нет</string>
+    <string name="crack_hashes_hint">Файл .hc22000 или .pcap/.pcapng/.cap, который сначала конвертируется.</string>
+    <string name="crack_pick_hashes">Выбрать .hc22000 или захват</string>
+    <string name="crack_words_title">Словарь</string>
+    <string name="crack_words_none">Словаря пока нет</string>
+    <string name="crack_words_hint">Один кандидат в строке, обычный текст.</string>
+    <string name="crack_pick_words">Загрузить словарь</string>
+    <string name="crack_run_title">Запуск</string>
+    <string name="crack_current_word_label">Текущее слово</string>
+    <string name="crack_ready">Выберите файл хешей и словарь.</string>
+    <string name="crack_start">Начать взлом</string>
+    <string name="crack_stop">Остановить</string>
+    <string name="crack_result_label">Парольная фраза</string>
+    <string name="crack_copy">Копировать</string>
+    <string name="crack_copied">Фраза скопирована</string>
+    <string name="crack_save_history">Сохранить в историю</string>
+    <string name="crack_saved">Сохранено в историю</string>
+    <string name="crack_importing">Чтение файла...</string>
+    <string name="crack_converting">Преобразование захвата...</string>
+    <string name="crack_convert_failed">В этом захвате нет рукопожатия WPA для преобразования.</string>
+    <string name="crack_source_title">Источник слов</string>
+    <string name="crack_source_file">Загрузить словарь</string>
+    <string name="crack_source_rockyou">Списки слов с GitHub</string>
+    <string name="crack_rockyou_title">Списки слов</string>
+    <string name="crack_rockyou_body">Загружается с GitHub проекта, распаковывается один раз и используется повторно.</string>
+    <string name="crack_rockyou_failed">Не удалось загрузить список слов. Проверьте соединение и повторите попытку.</string>
+    <string name="crack_rockyou_ready">Список слов готов.</string>
+    <string name="crack_source_builtin">Встроенный список (частые пароли)</string>
+    <string name="crack_source_ssid">Пароли на основе SSID</string>
+    <string name="crack_source_mask">Маска (перебор)</string>
+    <string name="crack_source_builtin_label">Встроенный список</string>
+    <string name="crack_source_ssid_label">Варианты SSID</string>
+    <string name="crack_source_mask_label">Маска %1$s</string>
+    <string name="crack_source_need_hashes">Сначала выберите файл хешей; этим спискам нужен его SSID.</string>
+    <string name="crack_source_empty">Этот список не дал кандидатов.</string>
+    <string name="crack_source_ssid_empty">В файле хешей нет читаемого SSID.</string>
+    <string name="crack_mask_title">Маска</string>
+    <string name="crack_mask_use">Использовать маску</string>
+    <string name="crack_mask_invalid">Эта маска недопустима.</string>
+    <string name="crack_found_title">Пароль найден</string>
+    <string name="crack_found_note">Запуск останавливается здесь.</string>
+
+    <string name="tools_title">Инструменты</string>
+    <string name="tools_cracker_title">Взлом WPA по словарю</string>
+    <string name="tools_settings_title">Настройки</string>
+    <string name="tools_convert_title">Конвертер захватов</string>
+    <string name="tools_hash_title">Менеджер хешей</string>
+
+    <string name="sheet_capture">Захват рукопожатия WPA</string>
+    <string name="sheet_capture_sub">Дождитесь аутентификации клиента.</string>
+    <string name="sheet_attack">Атака PixieDust</string>
+    <string name="sheet_attack_sub">Использовать уязвимость WPS.</string>
+    <string name="sheet_title">Сведения о сети</string>
+    <string name="details_start">Начать единственную попытку</string>
+    <string name="details_consent_start">Выполнить одну попытку</string>
+
+    <string name="success_title">Операция выполнена</string>
+    <string name="success_psk">Пароль Wi-Fi восстановлен</string>
+    <string name="success_pin">PIN WPS восстановлен</string>
+    <string name="result_title">Результат</string>
+    <string name="result_pin_label">PIN WPS</string>
+    <string name="result_psk_label">Пароль Wi-Fi</string>
+    <string name="result_copy">Копировать</string>
+    <string name="result_copied">Скопировано</string>
+
+    <string name="update_title">Доступно обновление</string>
+    <string name="update_download">Скачать</string>
+    <string name="update_later">Позже</string>
+    <string name="update_checking">Проверка обновлений…</string>
+    <string name="update_check_current">У вас последняя версия.</string>
+    <string name="update_check_failed">Не удалось проверить обновления. Проверьте соединение и повторите.</string>
+
+    <string name="tg_prompt_title">PixieCoreX в Telegram</string>
+    <string name="tg_prompt_body">Новости, советы и поддержка в группе Telegram. Присоединиться?</string>
+    <string name="tg_prompt_join">Присоединиться</string>
+    <string name="tg_prompt_later">Позже</string>
+
+    <string name="generic_back">Назад</string>
+    <string name="generic_cancel">Отмена</string>
+    <string name="generic_close">Закрыть</string>
+    <string name="install_install">Установить</string>
+    <string name="install_starting">Запуск установщика…</string>
+</resources>

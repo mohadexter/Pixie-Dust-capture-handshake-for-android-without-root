@@ -171,6 +171,11 @@ public final class Bridge {
                 point.vendor = orEmpty(str(ap.callAttr("get", "vendor")));
                 point.model = orEmpty(str(ap.callAttr("get", "model")));
                 point.clients = intOr(ap.callAttr("get", "clients"), 0);
+                point.wpa3 = bool(ap.callAttr("get", "wpa3"));
+                point.transition = bool(ap.callAttr("get", "transition"));
+                point.pmfCapable = bool(ap.callAttr("get", "pmf_capable"));
+                point.pmfRequired = bool(ap.callAttr("get", "pmf_required"));
+                point.pbcActive = bool(ap.callAttr("get", "pbc_active"));
                 out.aps.add(point);
             }
         }
@@ -201,6 +206,7 @@ public final class Bridge {
         out.clientMac = orEmpty(str(res.callAttr("get", "client_mac")));
         out.pair = orEmpty(str(res.callAttr("get", "pair")));
         out.path = orEmpty(str(res.callAttr("get", "path")));
+        out.hc22000Path = orEmpty(str(res.callAttr("get", "hc22000_path")));
         out.frames = intOr(res.callAttr("get", "frames"), 0);
         out.eapolFrames = intOr(res.callAttr("get", "eapol_frames"), 0);
         out.clients = intOr(res.callAttr("get", "clients"), 0);
@@ -219,6 +225,62 @@ public final class Bridge {
                 }
             }
         }
+        return out;
+    }
+
+    // --------------------------------------------------------------- pmkid
+
+    public Data.Pmkid pmkidAttack(String bssid, String ssid, int channel, float timeout,
+                                  String folder, LogSink sink) {
+        PyObject res = module().callAttr(
+                "pmkid_attack",
+                bssid,
+                ssid,
+                channel,
+                timeout,
+                folder,
+                callback(sink));
+        Data.Pmkid out = new Data.Pmkid();
+        out.ok = bool(res.callAttr("get", "ok"));
+        out.harvested = bool(res.callAttr("get", "harvested"));
+        out.pmkid = orEmpty(str(res.callAttr("get", "pmkid")));
+        out.clientMac = orEmpty(str(res.callAttr("get", "client_mac")));
+        out.path = orEmpty(str(res.callAttr("get", "path")));
+        out.elapsedS = floatOr(res.callAttr("get", "elapsed_s"), 0f);
+        out.attempts = intOr(res.callAttr("get", "attempts"), 0);
+        out.notes = stringList(res.callAttr("get", "notes"));
+        out.error = orEmpty(str(res.callAttr("get", "error")));
+        return out;
+    }
+
+    // ----------------------------------------------------------------- wps lab
+
+    /** Guess a hidden AP's SSID with the engine's decloak campaign. */
+    public Data.Decloak decloak(String bssid, String ssid, int channel, float timeout,
+                                LogSink sink) {
+        PyObject res = module().callAttr(
+                "decloak", bssid, ssid, channel, timeout, callback(sink));
+        Data.Decloak out = new Data.Decloak();
+        out.ok = bool(res.callAttr("get", "ok"));
+        out.ssid = orEmpty(str(res.callAttr("get", "ssid")));
+        out.detail = orEmpty(str(res.callAttr("get", "detail")));
+        out.sent = intOr(res.callAttr("get", "sent"), 0);
+        out.planned = intOr(res.callAttr("get", "planned"), 0);
+        out.error = orEmpty(str(res.callAttr("get", "error")));
+        return out;
+    }
+
+    /** Opportunistic WPS Push-Button capture (PSK from M8). */
+    public Data.Pbc pbcCapture(String bssid, String ssid, int channel, float timeout,
+                               LogSink sink) {
+        PyObject res = module().callAttr(
+                "pbc_capture", bssid, ssid, channel, timeout, callback(sink));
+        Data.Pbc out = new Data.Pbc();
+        out.ok = bool(res.callAttr("get", "ok"));
+        out.psk = orEmpty(str(res.callAttr("get", "psk")));
+        out.detail = orEmpty(str(res.callAttr("get", "detail")));
+        out.status = orEmpty(str(res.callAttr("get", "status")));
+        out.error = orEmpty(str(res.callAttr("get", "error")));
         return out;
     }
 

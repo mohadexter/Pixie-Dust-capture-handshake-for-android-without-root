@@ -288,6 +288,11 @@ public final class Ui {
         intent.putExtra("ap_vendor", ap.vendor);
         intent.putExtra("ap_model", ap.model);
         intent.putExtra("ap_clients", ap.clients);
+        intent.putExtra("ap_wpa3", ap.wpa3);
+        intent.putExtra("ap_transition", ap.transition);
+        intent.putExtra("ap_pmf_capable", ap.pmfCapable);
+        intent.putExtra("ap_pmf_required", ap.pmfRequired);
+        intent.putExtra("ap_pbc_active", ap.pbcActive);
     }
 
     public static Data.AccessPoint getAp(Intent intent) {
@@ -306,6 +311,11 @@ public final class Ui {
         ap.vendor = safe(intent.getStringExtra("ap_vendor"));
         ap.model = safe(intent.getStringExtra("ap_model"));
         ap.clients = intent.getIntExtra("ap_clients", 0);
+        ap.wpa3 = intent.getBooleanExtra("ap_wpa3", false);
+        ap.transition = intent.getBooleanExtra("ap_transition", false);
+        ap.pmfCapable = intent.getBooleanExtra("ap_pmf_capable", false);
+        ap.pmfRequired = intent.getBooleanExtra("ap_pmf_required", false);
+        ap.pbcActive = intent.getBooleanExtra("ap_pbc_active", false);
         return ap;
     }
 

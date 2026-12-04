@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A branch: the project link points at source code, not at the GitHub mark,
+     so it reads at 22dp next to the other stroke icons. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <path
+        android:pathData="M7,8.2 L7,15.8"
+        android:strokeColor="@color/ink_soft"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.8" />
+
+    <path
+        android:pathData="M7,8.2 C7,12 17,10.2 17,13.2"
+        android:strokeColor="@color/ink_soft"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.8" />
+
+    <path
+        android:fillColor="@color/ink_soft"
+        android:pathData="M7,5.6 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
+
+    <path
+        android:fillColor="@color/ink_soft"
+        android:pathData="M7,18.4 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
+
+    <path
+        android:fillColor="@color/ink_soft"
+        android:pathData="M17,15.4 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
+</vector>

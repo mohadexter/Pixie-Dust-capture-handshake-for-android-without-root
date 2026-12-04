@@ -12,7 +12,10 @@ import android.view.WindowManager;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.List;
 
@@ -24,6 +27,7 @@ import ma.pixiedust.app.core.Prefs;
 import ma.pixiedust.app.core.Repo;
 import ma.pixiedust.app.core.UpdateFlow;
 import ma.pixiedust.app.databinding.ActivityScanBinding;
+import ma.pixiedust.app.usb.Adapters;
 import ma.pixiedust.app.usb.UsbOtg;
 
 /** The only entry point: adapter state, live scan list, error card. */
@@ -36,6 +40,9 @@ public class ScanActivity extends AppCompatActivity implements Repo.Listener {
     private ApAdapter adapter;
     private boolean disclaimerLaunched;
     private boolean updatesChecked;
+
+    /** One Telegram invitation a week is plenty. */
+    private static final long TELEGRAM_PROMPT_GAP_MS = 7L * 24 * 60 * 60 * 1000;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,18 +57,22 @@ public class ScanActivity extends AppCompatActivity implements Repo.Listener {
         usb = app.usb();
 
         adapter = new ApAdapter(this, this::openDetails);
+        adapter.setHasStableIds(true);
         b.list.setLayoutManager(new LinearLayoutManager(this));
         b.list.setAdapter(adapter);
         b.list.setHasFixedSize(true);
+        // Rows animate themselves; the default item animator would fade them
+        // again on every diff update.
+        b.list.setItemAnimator(null);
 
-        b.btnScan.setOnClickListener(v -> repo.triggerScan(true));
+        b.btnScan.setOnClickListener(v -> scanNow());
         b.btnRetry.setOnClickListener(v -> {
             repo.clearError();
-            repo.triggerScan(true);
+            scanNow();
         });
         b.btnDrivers.setOnClickListener(v -> startActivity(new Intent(this, DriversActivity.class)));
         b.btnHistory.setOnClickListener(v -> startActivity(new Intent(this, HistoryActivity.class)));
-        b.btnSettings.setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)));
+        b.btnTools.setOnClickListener(v -> startActivity(new Intent(this, ToolsActivity.class)));
         b.btnSupport.setOnClickListener(v -> {
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW,
@@ -73,6 +84,38 @@ public class ScanActivity extends AppCompatActivity implements Repo.Listener {
 
         askForNotificationPermission();
         handleIntent(getIntent());
+        if (prefs.isDisclaimerAccepted()) {
+            maybeTelegramPrompt();
+        }
+    }
+
+    /**
+     * The Telegram invitation, now and then: at most once a week, only after the
+     * disclaimer is behind the user, and always dismissible with one tap.
+     */
+    private void maybeTelegramPrompt() {
+        long now = System.currentTimeMillis();
+        long last = prefs.telegramPromptAt();
+        if (last > 0L && now - last < TELEGRAM_PROMPT_GAP_MS) {
+            return;
+        }
+        prefs.setTelegramPromptAt(now);
+        new MaterialAlertDialogBuilder(this)
+                .setIcon(R.drawable.ic_telegram)
+                .setTitle(R.string.tg_prompt_title)
+                .setMessage(R.string.tg_prompt_body)
+                .setPositiveButton(R.string.tg_prompt_join, (dialog, which) -> openTelegram())
+                .setNegativeButton(R.string.tg_prompt_later, null)
+                .show();
+    }
+
+    private void openTelegram() {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW,
+                    Uri.parse("https://t.me/PixieDustapp")));
+        } catch (Exception ignored) {
+            Ui.toast(this, R.string.support_no_browser);
+        }
     }
 
     @Override
@@ -114,6 +157,7 @@ public class ScanActivity extends AppCompatActivity implements Repo.Listener {
 
     private void handleIntent(Intent intent) {
         if (intent != null && intent.getBooleanExtra("rescan", false)) {
+            adapter.animateNextSubmit();
             repo.triggerScan(true);
             intent.removeExtra("rescan");
         }
@@ -150,6 +194,47 @@ public class ScanActivity extends AppCompatActivity implements Repo.Listener {
         NetworkSheet.show(this, ap);
     }
 
+    /** The "plug an adapter" strip: red with none, amber with an unsupported one, green otherwise. */
+    private void paintAdapterBanner(Data.UsbAdapter device) {
+        UsbDevice attached = usb.findAttached();
+        boolean open = !repo.adapterDescription.isEmpty();
+        boolean supported = attached != null
+                && Adapters.find(attached.getVendorId(), attached.getProductId()) != null;
+
+        int color;
+        if (open || supported) {
+            b.adapterBanner.setBackgroundResource(R.drawable.bg_adapter_ok);
+            color = ContextCompat.getColor(this, R.color.green);
+            String name = open ? repo.adapterDescription
+                    : (device != null && !device.productName.isEmpty() ? device.productName : "");
+            b.adapterText.setText(name.isEmpty()
+                    ? getString(R.string.scan_adapter_none)
+                    : getString(R.string.scan_adapter_named, name));
+        } else if (attached != null) {
+            b.adapterBanner.setBackgroundResource(R.drawable.bg_adapter_warn);
+            color = ContextCompat.getColor(this, R.color.amber);
+            String name = device == null ? "" : device.productName;
+            b.adapterText.setText(name.isEmpty()
+                    ? getString(R.string.scan_adapter_unsupported_short)
+                    : getString(R.string.scan_adapter_unsupported, name));
+        } else {
+            b.adapterBanner.setBackgroundResource(R.drawable.bg_adapter_off);
+            color = ContextCompat.getColor(this, R.color.red);
+            b.adapterText.setText(R.string.scan_adapter_none);
+        }
+        b.adapterText.setTextColor(color);
+        b.adapterIcon.setColorFilter(color);
+    }
+
+    /** A scan the user asked for: the fresh list replays the entrance animation. */
+    private void scanNow() {
+        if (repo.scanning || repo.attacking || repo.capturing || repo.harvestingPmkid) {
+            return;
+        }
+        adapter.animateNextSubmit();
+        repo.triggerScan(true);
+    }
+
     @Override
     public void onState() {
         render();
@@ -166,13 +251,7 @@ public class ScanActivity extends AppCompatActivity implements Repo.Listener {
                 : getString(R.string.scan_count_many, accessPoints.size()));
 
         Data.UsbAdapter device = repo.currentAdapter();
-        if (!repo.adapterDescription.isEmpty()) {
-            b.adapterText.setText(getString(R.string.scan_adapter_named, repo.adapterDescription));
-        } else if (device != null && device.supported) {
-            b.adapterText.setText(getString(R.string.scan_adapter_named, device.productName));
-        } else {
-            b.adapterText.setText(R.string.scan_adapter_none);
-        }
+        paintAdapterBanner(device);
 
         if (repo.scanning) {
             b.countdownText.setText(R.string.scan_btn_scanning);
@@ -182,18 +261,10 @@ public class ScanActivity extends AppCompatActivity implements Repo.Listener {
             b.countdownText.setText("");
         }
 
-        // The scan may have found networks that were then filtered out because they
-        // cannot run PixieDust. Say that plainly instead of showing the "plug an
-        // adapter" empty state for a scan that actually worked.
-        int found = repo.lastScan == null ? 0 : repo.lastScan.aps.size();
-        boolean allFiltered = found > 0 && accessPoints.isEmpty() && !prefs.showAllNetworks();
-        if (allFiltered) {
-            b.emptyTitle.setText(R.string.scan_none_candidates_title);
-            b.emptyBody.setText(getString(R.string.scan_none_candidates_body, found));
-        } else {
-            b.emptyTitle.setText(R.string.scan_empty_title);
-            b.emptyBody.setText(R.string.scan_empty_body);
-        }
+        // Every network the radio hears is listed, so an empty list really means
+        // an empty scan: the "plug an adapter" state is accurate.
+        b.emptyTitle.setText(R.string.scan_empty_title);
+        b.emptyBody.setText(R.string.scan_empty_body);
 
         b.progress.setVisibility(repo.scanning ? View.VISIBLE : View.GONE);
         b.btnScan.setEnabled(!repo.scanning && !repo.attacking && !repo.capturing);

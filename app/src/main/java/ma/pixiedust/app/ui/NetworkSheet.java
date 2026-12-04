@@ -3,15 +3,17 @@ package ma.pixiedust.app.ui;
 import android.app.Activity;
 import android.content.Intent;
 import android.view.View;
-import android.view.ViewGroup;
 
 import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
+import ma.pixiedust.app.PixieApp;
 import ma.pixiedust.app.R;
 import ma.pixiedust.app.core.Data;
+import ma.pixiedust.app.core.Prefs;
 import ma.pixiedust.app.databinding.SheetNetworkBinding;
 
-/** Small panel shown when a network is tapped: details + two operations. */
+/** Small panel shown when a network is tapped: details + the three operations. */
 public final class NetworkSheet {
 
     public static void show(Activity activity, Data.AccessPoint ap) {
@@ -60,42 +62,75 @@ public final class NetworkSheet {
                 return;
             }
             dialog.dismiss();
-            Intent intent = new Intent(activity, DetailsActivity.class);
-            Ui.putAp(intent, ap);
-            activity.startActivity(intent);
+            confirmAttack(activity, ap);
         });
+
+        boolean pmkidable = ap.canPmkid();
+        b.cardSheetPmkid.setEnabled(pmkidable);
+        b.cardSheetPmkid.setAlpha(pmkidable ? 1f : 0.45f);
+        b.cardSheetPmkid.setOnClickListener(v -> {
+            if (!pmkidable) {
+                Ui.toast(activity, R.string.pmkid_blocked);
+                return;
+            }
+            dialog.dismiss();
+            PmkidActivity.start(activity, ap);
+        });
+
+        boolean channelOk = ap.channel >= 1 && ap.channel <= 14;
+        wireOption(b.cardAuditPbc, channelOk && ap.wps && !ap.isHidden(),
+                () -> openAudit(activity, dialog, ap, "pbc"));
+        wireOption(b.cardAuditDecloak, channelOk && ap.isHidden(),
+                () -> openAudit(activity, dialog, ap, "decloak"));
+        wireOption(b.cardAuditEvilTwin, !ap.isHidden(),
+                () -> openAudit(activity, dialog, ap, "eviltwin"));
 
         b.btnSheetClose.setOnClickListener(v -> dialog.dismiss());
         dialog.show();
+    }
 
-        // Both cards must share one height whatever the text wraps to on this
-        // screen width. They are measured with their own content first, then the
-        // shorter one is stretched to the taller one right before the first draw.
-        final View capture = b.cardSheetCapture;
-        final View attack = b.cardSheetAttack;
-        final View root = b.getRoot();
-        root.getViewTreeObserver().addOnPreDrawListener(
-                new android.view.ViewTreeObserver.OnPreDrawListener() {
-                    @Override
-                    public boolean onPreDraw() {
-                        int height = Math.max(capture.getMeasuredHeight(),
-                                attack.getMeasuredHeight());
-                        if (height <= 0) {
-                            return true;
-                        }
-                        android.view.ViewTreeObserver observer = root.getViewTreeObserver();
-                        if (observer.isAlive()) {
-                            observer.removeOnPreDrawListener(this);
-                        }
-                        for (View card : new View[]{capture, attack}) {
-                            ViewGroup.LayoutParams lp = card.getLayoutParams();
-                            if (lp.height != height) {
-                                lp.height = height;
-                                card.setLayoutParams(lp);
-                            }
-                        }
-                        return true;
-                    }
-                });
+    private static void openAudit(Activity activity, BottomSheetDialog dialog,
+                                  Data.AccessPoint ap, String tool) {
+        dialog.dismiss();
+        AuditActivity.start(activity, ap, tool);
+    }
+
+    /** A separate audit entry: dimmed and inert when the AP cannot run it. */
+    private static void wireOption(View card, boolean enabled, Runnable action) {
+        card.setEnabled(enabled);
+        card.setAlpha(enabled ? 1f : 0.45f);
+        card.setOnClickListener(v -> {
+            if (enabled) {
+                action.run();
+            }
+        });
+    }
+
+    /**
+     * The only screen between a tap and the radio: the consent text. Agreeing
+     * starts the single attempt straight away, there is no plan page any more.
+     */
+    private static void confirmAttack(Activity activity, Data.AccessPoint ap) {
+        String message = activity.getString(R.string.details_consent_body,
+                ap.displayName(activity.getString(R.string.scan_hidden)));
+        if (ap.locked) {
+            message = message + "\n\n" + activity.getString(R.string.details_consent_locked);
+        }
+        new MaterialAlertDialogBuilder(activity)
+                .setTitle(R.string.details_consent_title)
+                .setMessage(message)
+                .setNegativeButton(R.string.generic_cancel, null)
+                .setPositiveButton(R.string.details_consent_start,
+                        (dialog, which) -> startAttack(activity, ap))
+                .show();
+    }
+
+    private static void startAttack(Activity activity, Data.AccessPoint ap) {
+        Prefs prefs = PixieApp.from(activity).prefs();
+        Intent intent = new Intent(activity, AttackActivity.class);
+        Ui.putAp(intent, ap);
+        intent.putExtra("deep", prefs.deepMode());
+        intent.putExtra("verify", prefs.liveVerify());
+        activity.startActivity(intent);
     }
 }

@@ -69,6 +69,14 @@ public final class Data {
         public String model = "";
         /** Unique client MACs seen in data frames during the scan (monitor RX). */
         public int clients;
+        /** WPA3/SAE advertised (alone or in transition mode). */
+        public boolean wpa3;
+        public boolean transition;
+        /** 802.11w posture decoded from the RSN capability bits. */
+        public boolean pmfCapable;
+        public boolean pmfRequired;
+        /** True while the AP advertises an active WPS Push-Button window. */
+        public boolean pbcActive;
 
         public boolean isHidden() {
             return ssid.trim().isEmpty();
@@ -77,6 +85,24 @@ public final class Data {
         /** A usable WPS target: it must advertise WPS, be on 2.4 GHz and have a name. */
         public boolean canAttack() {
             return wps && channel >= 1 && channel <= 14 && !ssid.trim().isEmpty();
+        }
+
+        /** A PMKID is an RSN KDE: WPA2-PSK (or a WPA2/WPA3-PSK transition) only. */
+        public boolean canPmkid() {
+            if (channel < 1 || channel > 14 || isHidden()) {
+                return false;
+            }
+            String e = encryption == null ? "" : encryption.toUpperCase(java.util.Locale.ROOT);
+            if (e.isEmpty() || e.equals("OPEN") || e.equals("WEP") || e.equals("UNKNOWN")) {
+                return false;
+            }
+            if (e.equals("WPA") || e.startsWith("WPA-")) {
+                return false;   // WPA1 vendor IE: no RSN PMKID
+            }
+            if (!e.contains("PSK") && !e.contains("WPA2")) {
+                return false;
+            }
+            return !e.contains("EAP") && !e.contains("OWE");
         }
 
         public String displayName(String hiddenFallback) {
@@ -102,6 +128,45 @@ public final class Data {
         public int rssi = -100;
         /** Seconds since the last frame from this MAC. */
         public float ageS;
+    }
+
+    /** Result of one audit action (known PINs, WPS probe, decloak, PBC). */
+    public static final class Audit {
+        public String tool = "";
+        public boolean ok;
+        public String error = "";
+        public List<String> lines = new ArrayList<>();
+    }
+
+    /** Hidden-SSID decloak attempt. */
+    public static final class Decloak {
+        public boolean ok;
+        public String ssid = "";
+        public String detail = "";
+        public int sent;
+        public int planned;
+        public String error = "";
+    }
+
+    /** WPS Push-Button capture. */
+    public static final class Pbc {
+        public boolean ok;
+        public String psk = "";
+        public String detail = "";
+        public String status = "";
+        public String error = "";
+    }
+
+    /**
+     * Evil-twin comparison of the last scan: every BSSID that answers to the
+     * same name, plus whether the group mixes vendors or security levels.
+     */
+    public static final class EvilTwin {
+        public boolean ok = true;
+        public String error = "";
+        public boolean differentVendor;
+        public boolean downgrade;
+        public List<AccessPoint> aps = new ArrayList<>();
     }
 
     public static final class Capture {
@@ -182,6 +247,10 @@ public final class Data {
         public String publicPath = "";
         /** Content URI when the capture was published through MediaStore or SAF. */
         public String publicUri = "";
+        /** The same handshake as a hashcat -m 22000 (.hc22000) file. */
+        public String hc22000Path = "";
+        public String publicHc22000Path = "";
+        public String publicHc22000Uri = "";
         public int frames;
         public int eapolFrames;
         public List<Integer> messages = new ArrayList<>();
@@ -205,12 +274,52 @@ public final class Data {
             }
             return path == null ? "" : path;
         }
+
+        /** The .hc22000 path when one was written, else "". */
+        public String displayHashPath() {
+            if (publicHc22000Path != null && !publicHc22000Path.trim().isEmpty()) {
+                return publicHc22000Path;
+            }
+            return hc22000Path == null ? "" : hc22000Path;
+        }
+
+        public boolean hasHashFile() {
+            return !displayHashPath().trim().isEmpty();
+        }
+    }
+
+    /** One PMKID harvest: the hash the AP returned and where it was saved. */
+    public static final class Pmkid {
+        public boolean ok;
+        public boolean harvested;
+        public String pmkid = "";
+        public String clientMac = "";
+        /** Private staging path inside the app cache. */
+        public String path = "";
+        /** Where the user finds it: Download/&lt;folder&gt;/&lt;name&gt;. */
+        public String publicPath = "";
+        public String publicUri = "";
+        public float elapsedS;
+        public int attempts;
+        public List<String> notes = new ArrayList<>();
+        public String error = "";
+
+        public boolean hasFile() {
+            return (publicPath != null && !publicPath.trim().isEmpty())
+                    || (path != null && !path.trim().isEmpty());
+        }
+
+        public String displayPath() {
+            if (publicPath != null && !publicPath.trim().isEmpty()) {
+                return publicPath;
+            }
+            return path == null ? "" : path;
+        }
     }
 
     public static final class DriverStep {        public final String name;
         public final boolean ok;
         public final String detail;
-
         public DriverStep(String name, boolean ok, String detail) {
             this.name = name;
             this.ok = ok;

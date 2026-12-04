@@ -11,6 +11,7 @@ import com.chaquo.python.android.AndroidPlatform;
 
 import ma.pixiedust.app.core.Prefs;
 import ma.pixiedust.app.core.Repo;
+import ma.pixiedust.app.core.WpaCracker;
 import ma.pixiedust.app.usb.UsbOtg;
 
 public class PixieApp extends Application {
@@ -20,6 +21,7 @@ public class PixieApp extends Application {
     private Prefs prefs;
     private Repo repo;
     private UsbOtg usb;
+    private WpaCracker cracker;
 
     @Override
     public void onCreate() {
@@ -45,6 +47,7 @@ public class PixieApp extends Application {
         }
         usb = new UsbOtg(this);
         repo = new Repo(this, usb, prefs);
+        cracker = new WpaCracker();
         usb.register();
         repo.start();
     }
@@ -63,5 +66,9 @@ public class PixieApp extends Application {
 
     public UsbOtg usb() {
         return usb;
+    }
+
+    public WpaCracker cracker() {
+        return cracker;
     }
 }

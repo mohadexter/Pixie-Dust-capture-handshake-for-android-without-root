@@ -41,7 +41,7 @@ class WpsPbcCampaign(Campaign):
         return "● WPS PBC"
 
     def status_headlines(self, vault) -> list[str]:
-        return ["[bold green]● WPS PushButton[/bold green] window: capturing PSK"]
+        return ["[bold green]● PBC WPS[/bold green] window: capturing password"]
 
     def __init__(self, array, target, our_mac: Optional[bytes] = None, log=None,
                  tx_observer=None):

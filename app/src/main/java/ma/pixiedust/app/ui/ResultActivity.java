@@ -10,7 +10,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.widget.TextViewCompat;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import java.util.ArrayList;
+import java.util.List;
 
 import ma.pixiedust.app.PixieApp;
 import ma.pixiedust.app.R;
@@ -28,8 +29,6 @@ public class ResultActivity extends AppCompatActivity implements Repo.Listener {
     private Data.AccessPoint ap;
     private boolean pskRevealed;
     private boolean pinRevealed;
-    private boolean vibrated;
-    private boolean successDialogShown;
     private String summaryKey = "";
 
     @Override
@@ -111,40 +110,41 @@ public class ResultActivity extends AppCompatActivity implements Repo.Listener {
     }
 
     /**
-     * A small success frame shown once, when a value really was recovered. The PIN
-     * and password sit in a heavier monospace line so they can be read at a glance.
+     * The same centered result card every capture uses: what was recovered in a
+     * monospace box, plus Close and Copy.
      */
     private void showSuccessDialog(String pin, String psk) {
         if (isFinishing() || isDestroyed()) {
             return;
         }
-        View content = getLayoutInflater().inflate(R.layout.dialog_success, null);
-        TextView title = content.findViewById(R.id.dlgTitle);
-        TextView body = content.findViewById(R.id.dlgBody);
-        TextView value = content.findViewById(R.id.dlgValue);
-
-        title.setText(R.string.success_title);
-        body.setText(psk != null ? R.string.success_psk : R.string.success_pin);
-
+        List<SuccessSheet.Row> rows = new ArrayList<>();
         StringBuilder text = new StringBuilder();
-        if (psk != null) {
-            text.append(getString(R.string.result_psk_label)).append("  ").append(psk);
-        }
         if (pin != null && !pin.isEmpty()) {
-            if (text.length() > 0) {
-                text.append('\n');
-            }
+            rows.add(new SuccessSheet.Row(getString(R.string.sheet_label_pin),
+                    Ui.pinGroups(pin), R.color.indigo));
             text.append(getString(R.string.result_pin_label)).append("  ")
                     .append(Ui.pinGroups(pin));
         }
-        value.setText(text);
+        if (psk != null) {
+            rows.add(new SuccessSheet.Row(getString(R.string.sheet_label_psk),
+                    psk, R.color.green));
+            if (text.length() > 0) {
+                text.append('\n');
+            }
+            text.append(getString(R.string.result_psk_label)).append("  ").append(psk);
+        }
 
-        new MaterialAlertDialogBuilder(this)
-                .setView(content)
-                .setPositiveButton(R.string.success_dialog_copy,
-                        (d, w) -> Ui.copy(this, text.toString(), R.string.result_copied))
-                .setNegativeButton(R.string.generic_close, null)
-                .show();
+        List<SuccessSheet.Action> actions = new ArrayList<>();
+        actions.add(new SuccessSheet.Action(getString(R.string.generic_close),
+                R.color.ink_soft, null));
+        actions.add(new SuccessSheet.Action(getString(R.string.success_dialog_copy),
+                R.color.indigo,
+                () -> Ui.copy(this, text.toString(), R.string.result_copied)));
+
+        String ssid = ap == null ? "" : ap.displayName(getString(R.string.scan_hidden));
+        SuccessSheet.show(this, getString(R.string.sheet_pixie_title),
+                ssid.isEmpty() ? getString(R.string.sheet_sub_pixie) : ssid,
+                rows, actions);
     }
 
     private void render() {
@@ -193,22 +193,21 @@ public class ResultActivity extends AppCompatActivity implements Repo.Listener {
                     : R.string.result_psk_none);
         }
 
-        // Status + the success banner, announced only for a value that exists.
+        // Status + the success banner, announced only for a value that exists,
+        // and only once per run: reopening this screen never repeats the card.
         boolean recovered = hasPsk || hasPin;
-        if (recovered && !vibrated) {
-            vibrated = true;
-            Ui.vibrateSuccess(this);
+        if (recovered) {
             b.successCard.setVisibility(View.VISIBLE);
             b.successText.setText(hasPsk ? R.string.success_psk : R.string.success_pin);
             b.successSub.setText(R.string.success_hint);
-            Ui.enter(b.successCard);
-        } else if (!recovered) {
+            if (!repo.attackAnnounced) {
+                repo.attackAnnounced = true;
+                Ui.vibrateSuccess(this);
+                Ui.enter(b.successCard);
+                showSuccessDialog(pin, psk);
+            }
+        } else {
             b.successCard.setVisibility(View.GONE);
-        }
-
-        if (recovered && !successDialogShown) {
-            successDialogShown = true;
-            showSuccessDialog(pin, psk);
         }
 
         if (hasPsk) {
@@ -227,13 +226,19 @@ public class ResultActivity extends AppCompatActivity implements Repo.Listener {
 
         // Error
         PixieError error = repo.error;
-        boolean showError = error != null;
+        boolean failed = !recovered
+                && (repo.stage == Data.Stage.FAILED || repo.stage == Data.Stage.DONE);
+        boolean showError = error != null || failed;
         b.errorCard.setVisibility(showError ? View.VISIBLE : View.GONE);
         if (showError) {
-            b.errorMessage.setText(error.kind == PixieError.Kind.NO_BEACONS
-                    ? getString(R.string.err_no_beacons, error.rxFrames)
-                    : getString(error.messageRes()));
-            String details = error.technicalDetail();
+            b.errorTitle.setText(error != null
+                    ? R.string.err_title : R.string.result_failed_title);
+            b.errorMessage.setText(error != null
+                    ? (error.kind == PixieError.Kind.NO_BEACONS
+                            ? getString(R.string.err_no_beacons, error.rxFrames)
+                            : getString(error.messageRes()))
+                    : getString(R.string.result_failed_reason));
+            String details = error != null ? error.technicalDetail() : lastLogLine();
             b.errorDetails.setText(details);
             b.errorDetails.setVisibility(details.isEmpty() ? View.GONE : View.VISIBLE);
         }
@@ -252,6 +257,17 @@ public class ResultActivity extends AppCompatActivity implements Repo.Listener {
         b.heroMeta.setText(Ui.orDash(ap == null ? "" : ap.bssid) + " \u00B7 " + device);
 
         renderSummary(psk, pin);
+    }
+
+    /** The newest non-empty engine log line, used as failure detail. */
+    private String lastLogLine() {
+        for (int i = repo.logs.size() - 1; i >= 0; i--) {
+            String line = repo.logs.get(i);
+            if (line != null && !line.trim().isEmpty()) {
+                return line.trim();
+            }
+        }
+        return "";
     }
 
     /**

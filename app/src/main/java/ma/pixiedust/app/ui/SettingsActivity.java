@@ -108,13 +108,11 @@ public class SettingsActivity extends AppCompatActivity {
 
     private void bindSwitches() {
         b.switchAuto.setChecked(prefs.autoRefresh());
-        b.switchAll.setChecked(prefs.showAllNetworks());
         b.switchKeepOn.setChecked(prefs.keepScreenOn());
         b.switchDeep.setChecked(prefs.deepMode());
         b.switchVerify.setChecked(prefs.liveVerify());
 
         b.switchAuto.setOnCheckedChangeListener((v, checked) -> prefs.setAutoRefresh(checked));
-        b.switchAll.setOnCheckedChangeListener((v, checked) -> prefs.setShowAllNetworks(checked));
         b.switchKeepOn.setOnCheckedChangeListener((v, checked) -> prefs.setKeepScreenOn(checked));
         b.switchDeep.setOnCheckedChangeListener((v, checked) -> prefs.setDeepMode(checked));
         b.switchVerify.setOnCheckedChangeListener((v, checked) -> prefs.setLiveVerify(checked));
@@ -122,12 +120,27 @@ public class SettingsActivity extends AppCompatActivity {
 
     private void bindLanguage() {
         b.btnLanguage.setOnClickListener(v -> {
-            final String[] tags = {"", "en", "fr"};
-            String[] labels = {
-                    getString(R.string.settings_language_system),
-                    getString(R.string.lang_en),
-                    getString(R.string.lang_fr)
+            final String[] tags = {"", "en", "fr", "ar", "es", "pt", "ru", "zh-CN", "tr",
+                    "de", "it", "ja", "id"};
+            final int[] labelRes = {
+                    R.string.settings_language_system,
+                    R.string.lang_en,
+                    R.string.lang_fr,
+                    R.string.lang_ar,
+                    R.string.lang_es,
+                    R.string.lang_pt,
+                    R.string.lang_ru,
+                    R.string.lang_zh,
+                    R.string.lang_tr,
+                    R.string.lang_de,
+                    R.string.lang_it,
+                    R.string.lang_ja,
+                    R.string.lang_id
             };
+            String[] labels = new String[labelRes.length];
+            for (int i = 0; i < labelRes.length; i++) {
+                labels[i] = getString(labelRes[i]);
+            }
             int checked = 0;
             for (int i = 0; i < tags.length; i++) {
                 if (tags[i].equals(prefs.language())) {
@@ -160,6 +173,26 @@ public class SettingsActivity extends AppCompatActivity {
             b.languageValue.setText(R.string.settings_language_system);
         } else if ("fr".equals(tag)) {
             b.languageValue.setText(R.string.lang_fr);
+        } else if ("ar".equals(tag)) {
+            b.languageValue.setText(R.string.lang_ar);
+        } else if ("es".equals(tag)) {
+            b.languageValue.setText(R.string.lang_es);
+        } else if ("pt".equals(tag)) {
+            b.languageValue.setText(R.string.lang_pt);
+        } else if ("ru".equals(tag)) {
+            b.languageValue.setText(R.string.lang_ru);
+        } else if ("zh-CN".equals(tag) || "zh".equals(tag)) {
+            b.languageValue.setText(R.string.lang_zh);
+        } else if ("tr".equals(tag)) {
+            b.languageValue.setText(R.string.lang_tr);
+        } else if ("de".equals(tag)) {
+            b.languageValue.setText(R.string.lang_de);
+        } else if ("it".equals(tag)) {
+            b.languageValue.setText(R.string.lang_it);
+        } else if ("ja".equals(tag)) {
+            b.languageValue.setText(R.string.lang_ja);
+        } else if ("id".equals(tag)) {
+            b.languageValue.setText(R.string.lang_id);
         } else {
             b.languageValue.setText(R.string.lang_en);
         }

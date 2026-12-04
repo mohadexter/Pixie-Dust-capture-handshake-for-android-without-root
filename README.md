@@ -96,29 +96,57 @@ Written in **Java + XML** with an embedded **Python** engine on top of **libusb*
 |---|---|
 | 🎯 **Pixie Dust WPS audit** | One user-confirmed PIN attempt per run; outcome depends on the router/chipset |
 | 🤝 **WPA 4-way handshake capture** | Validated by the bundled handshake validator before a pcap is ever saved |
+| 🔁 **Capture converter** | `.pcap`, `.pcapng` or `.cap` in, hashcat `-m 22000` out, offline; format detected from the bytes |
+| 🔑 **Offline WPA cracker** | A `.hc22000` file against a wordlist, on-device; built-in list, SSID variants and mask when no wordlist is handy, plus downloadable wordlists |
+| 🧰 **Hash manager** | Merge several `.hc22000` files, drop duplicates, export the set or a CSV |
 | 🟢 **Known-router highlight** | Offline database of 800+ WPS-weak routers (Ralink / Realtek / Broadcom) flagged in the scan list |
 | 📶 **Live client table** | Tracks client MAC addresses and signal strength in real time during scan/capture |
 | 📡 **Signal-sorted network list** | Strongest first, with manufacturer and (when known) router model, cached on-device |
 | 📁 **Handshake storage** | Saved to `Download/Handshake` (not `Android/data`), configurable in Settings |
 | 📊 **Results & private history** | Split **Handshake** / **PixieDust** tabs, stored locally only |
 | 🔄 **Optional in-app updates** | GitHub changelog check, SHA-256 + signature verified download, install only on tap |
-| 🌍 **English & French** | Light theme only |
+| 🌍 **8 languages** | English, French, Arabic (RTL), Spanish, Portuguese, Russian, Chinese, Turkish |
+| **System typeface** | Roboto (the Android system font); light theme only |
 
 No third-party product name appears in the interface; required license/NOTICE files still ship with the source and app.
+
+### Adding a wordlist
+
+The app fetches `wordlists/catalog.json` from the `main` branch every time the
+wordlist screen opens, so a new list appears without an app release. Upload the
+file (or its 2 MB pieces) to `wordlists/` and append one entry:
+
+```json
+{
+  "id": "my-list",
+  "name": "My list",
+  "words": 120000,
+  "size": 1048576,
+  "sha256": "…",
+  "file": "my-list.txt.gz"
+}
+```
+
+Use `"parts": ["my-list.txt.gz.part01", "…"]` instead of `"file"` for a large
+list; the app concatenates them, checks the SHA-256 of the assembled file and
+unpacks gzip, zip or plain text from its bytes. `id` picks the cached file name
+and only `[A-Za-z0-9._-]` is accepted. RockYou is published whole
+(`rockyou.txt.gz`) and as two halves (`rockyou-part1/2.txt.gz`) so a run can
+start with the more popular first half.
 
 ## Technical architecture
 
 | Layer | Stack |
 |---|---|
-| UI | Java + XML, English + French |
+| UI | Java + XML, 8 languages (English, French, Arabic, Spanish, Portuguese, Russian, Chinese, Turkish) |
 | Engine | Python 3.11 (Chaquopy) + libusb 1.0.30 |
 | ABIs | `arm64-v8a`, `armeabi-v7a` *(no x86, no emulator)* |
-| Signing | Release, v2 — cert SHA-256 `18fab90662b96344e4548c36bcc5eebbb7c714582af2b120b746cdbfcfabb17c` |
+| Signing | Release, v2 — cert SHA-256 `7d4b2127cd71b659444d58a4da013f92cc4064e3fddc0b1c2a1eb8264bd7cb9a` |
 | Updates | HTTPS request to `docs/update.json` on launch (silent offline) → `DownloadManager` + `apksigner` verification |
 
 ## Build and verification status
 
-This source tree builds release **1.0.9** (`versionCode 10`).
+This source tree builds release **1.0.10** (`versionCode 11`).
 
 - ✅ Verify the produced APK with `apksigner` before installing
 - ✅ Check package/version with `aapt2 dump badging`
@@ -169,9 +197,9 @@ The offline engine is the public **pixiewps** tool (`RT`, `RTL819x`, `ECOS_SIMPL
 | `minSdk` | 24 — Android 7.0 (Nougat) |
 | `targetSdk` / `compileSdk` | 36 — Android 16 |
 | ABIs | `arm64-v8a`, `armeabi-v7a` |
-| Languages | English, French |
+| Languages | English, French, Arabic (RTL), Spanish, Portuguese, Russian, Chinese (Simplified), Turkish |
 | Theme | Light only |
-| Internet permission | Only for the optional update check |
+| Internet permission | Only for the optional update check and wordlist downloads |
 
 Runs on any Android 7.0–16 phone with USB OTG support (high-power adapters may need a powered hub).
 
@@ -275,13 +303,15 @@ The **Bands** column tells you whether an adapter reaches 5/6 GHz or is 2.4 GHz 
 | Atheros | AR9271 | AWUS036NHA | 2.4 GHz only |
 | Realtek | RTL8187 / RTL8188EUS / RTL8192FU | - | 2.4 GHz only |
 | Realtek | RTL8188FTV | - | 2.4 GHz only |
+| Realtek | RTL8192EU | DWA-131 rev. E | 2.4 GHz only |
+| Realtek | RTL8192CU / RTL8188CU / RTL8188RU *(experimental)* | AWUS036NHR, EW-7811Un, WNA1000M | 2.4 GHz only |
 | Realtek | RTL8812AU | AWUS036ACH | 2.4 / 5 GHz |
 | Realtek | RTL8814AU | AC1900 | 2.4 / 5 GHz |
 | Realtek | RTL8821AU | AC600 | 2.4 / 5 GHz |
 | Realtek | RTL8822BU | AC1200 | 2.4 / 5 GHz |
 | Realtek | RTL8922AU | Wi-Fi 7 | 2.4 / 5 / 6 GHz |
 | Realtek | RTL8811CU / RTL8822CU | — | 2.4 / 5 GHz |
-| TP-Link | RTL8192EU | TL-WN823N v2/v3 | 2.4 GHz only |
+| TP-Link | RTL8192EU | TL-WN821N v5/v6, TL-WN822N v4, TL-WN823N v2/v3 | 2.4 GHz only |
 | TP-Link | RTL8188EUS | TL-WN722N v2/v3 | 2.4 GHz only |
 | TP-Link | Archer T2U Plus | — | 2.4 / 5 GHz |
 
@@ -295,7 +325,7 @@ Only ARM is shipped — `arm64-v8a` and `armeabi-v7a`.
 - **Success/failure** — file path with Open/Copy on success, warning icon on failure.
 - **Settings** — handshake storage, updates, scanning, run defaults, language, adapter driver override.
 - **History** — **Handshake** / **PixieDust** tabs with live counts; Clear removes only the visible tab.
-- English & French, light theme only. Telegram support button in the scan header and in About.
+- English, French, Arabic (full, RTL), Spanish, Portuguese, Russian, Chinese and Turkish; the system typeface, light theme only. Telegram support button in the scan header and in About.
 
 ### The five-stage capture pipeline
 
@@ -359,7 +389,7 @@ It bundles Python 3.11 (Chaquopy), libusb, the engine, and native libraries extr
 
 <details>
 <summary><strong>Does it need internet?</strong></summary>
-No — scan, capture and PIN search are fully offline. Only the optional update check touches the network.
+No — scan, capture and PIN search are fully offline. Only the optional update check and the wordlist downloads touch the network.
 </details>
 
 <details>

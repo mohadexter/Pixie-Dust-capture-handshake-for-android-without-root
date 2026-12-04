@@ -18,8 +18,22 @@
     <color name="amber_soft">#FDF3DF</color>
     <color name="green">#0E7A55</color>
     <color name="green_soft">#E4F5EE</color>
+    <!-- Strong signal: the project indigo, so green stays reserved for
+         "success". This is the same shade the public GitHub build used. -->
+    <color name="signal_blue">#3B36C9</color>
     <color name="red">#B42318</color>
     <color name="red_soft">#FDECEA</color>
+
+    <!-- Terminal log -->
+    <color name="terminal_bg">#0B0D12</color>
+    <color name="terminal_line">#262A36</color>
+    <color name="terminal_text">#D7DEE8</color>
+    <color name="terminal_dim">#8B93A3</color>
+    <color name="terminal_info">#E8EDF5</color>
+    <color name="terminal_ok">#5FE0B0</color>
+    <color name="terminal_warn">#FFC24B</color>
+    <color name="terminal_err">#FF6B6B</color>
+    <color name="terminal_param">#5AD1E6</color>
 
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
