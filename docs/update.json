@@ -1,10 +1,104 @@
 {
-  "versionCode": 11,
-  "versionName": "1.0.10",
-  "url": "https://github.com/mohadexter/Pixie-Dust-capture-handshake-for-android-without-root/releases/download/v1.0.10/PixieDust-release.apk",
-  "sha256": "916855aa9869364513fab820fa9ff5ffcc39445e83250674d61c2d2649d2377e",
-  "size": 32767013,
+  "versionCode": 19,
+  "versionName": "1.1.1",
+  "url": "https://github.com/mohadexter/PixieCoreX/releases/download/v1.1.1/PixieCoreX-1.1.1.apk",
+  "sha256": "776b993f68c47600ab48a99a0908c416c40325c2d62278b12fc52782221e85fb",
+  "size": 32887839,
   "changelog": [
+    {
+      "versionCode": 19,
+      "versionName": "1.1.1",
+      "date": "2026-12-04",
+      "items": [
+        {
+          "type": "new",
+          "en": "Every failed Wi-Fi operation now shows a red X with the reason it failed",
+          "fr": "Chaque opération Wi-Fi échouée affiche désormais une croix rouge avec la raison de l'échec"
+        },
+        {
+          "type": "new",
+          "en": "A captured handshake or PMKID now offers a WPA Cracker button that opens the offline cracker with the file already loaded",
+          "fr": "Une poignée de main ou un PMKID capturé propose désormais un bouton Casseur WPA qui ouvre le casseur hors ligne avec le fichier déjà chargé"
+        },
+        {
+          "type": "improvement",
+          "en": "Evil twin now uses a hacker-style mask icon",
+          "fr": "Evil twin utilise désormais une icône de masque de hacker"
+        },
+        {
+          "type": "new",
+          "en": "The Wi-Fi audit is now just three checks: PBC WPS, Reveal a hidden SSID and Evil twin",
+          "fr": "L'audit Wi-Fi se limite désormais à trois vérifications : PBC WPS, Révéler un SSID caché et Evil twin"
+        },
+        {
+          "type": "new",
+          "en": "Evil twin check: compares every access point that advertises the same name in the last scan and flags a weaker clone; it never transmits or captures anything",
+          "fr": "Vérification Evil twin : compare tous les points d'accès qui annoncent le même nom lors de la dernière recherche et signale un clone moins sécurisé ; rien n'est émis ni capturé"
+        },
+        {
+          "type": "new",
+          "en": "PBC WPS has a new push-button icon, Reveal a hidden SSID uses the Wi-Fi icon and Evil twin uses a hacker illustration",
+          "fr": "PBC WPS a une nouvelle icône de bouton, Révéler un SSID caché utilise l'icône Wi-Fi et Evil twin une illustration de hacker"
+        },
+        {
+          "type": "improvement",
+          "en": "When no evil twin is found, a red X replaces the green check",
+          "fr": "Quand aucun evil twin n'est trouvé, une croix rouge remplace la coche verte"
+        },
+        {
+          "type": "fix",
+          "en": "Fixed a crash that closed the app when the Evil twin check opened",
+          "fr": "Correction d'un plantage qui fermait l'application à l'ouverture de la vérification Evil twin"
+        },
+        {
+          "type": "improvement",
+          "en": "Every check shows a loading card with a progress ring and a pulsing icon while the single attempt runs",
+          "fr": "Chaque vérification affiche une carte de chargement avec un anneau de progression et une icône animée pendant l'unique tentative"
+        },
+        {
+          "type": "improvement",
+          "en": "The audit rows use the same title and description style as Capture handshake and PixieDust",
+          "fr": "Les lignes de l'audit utilisent le même style de titre et de description que Capture handshake et PixieDust"
+        },
+        {
+          "type": "fix",
+          "en": "Removed the known PIN list, the WPS availability probe and the 20-second deauth watch",
+          "fr": "Suppression de la liste de PIN connus, du test de disponibilité WPS et de la surveillance deauth de 20 secondes"
+        }
+      ]
+    },
+    {
+      "versionCode": 18,
+      "versionName": "1.1.0-build7",
+      "date": "2026-12-04",
+      "items": [
+        {
+          "type": "new",
+          "en": "The app is now PixieCoreX, with a new home at github.com/mohadexter/PixieCoreX",
+          "fr": "L'application devient PixieCoreX, avec un nouveau dépôt sur github.com/mohadexter/PixieCoreX"
+        },
+        {
+          "type": "new",
+          "en": "The Wi-Fi audit is no longer one menu: PINs, WPS check, PBC WPS, hidden SSID and deauth watch each have their own entry, with a one-line explanation",
+          "fr": "L'audit Wi-Fi n'est plus un menu unique : PIN, vérification WPS, PBC WPS, SSID caché et surveillance deauth ont chacun leur entrée, avec une explication en une ligne"
+        },
+        {
+          "type": "new",
+          "en": "PBC WPS opens a success card with the recovered password and a Copy action, like the other tools",
+          "fr": "PBC WPS ouvre une carte de succès avec le mot de passe récupéré et une action Copier, comme les autres outils"
+        },
+        {
+          "type": "improvement",
+          "en": "Clearer wording across the Wi-Fi checks; Turkish is unchanged",
+          "fr": "Formulations plus claires dans les vérifications Wi-Fi ; le turc reste inchangé"
+        },
+        {
+          "type": "improvement",
+          "en": "The update check follows the latest release of the PixieCoreX repository",
+          "fr": "La vérification des mises à jour suit la dernière version du dépôt PixieCoreX"
+        }
+      ]
+    },
     {
       "versionCode": 11,
       "versionName": "1.0.10",
