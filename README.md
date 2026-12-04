@@ -229,7 +229,7 @@ Runs on any Android 7.0–16 phone with USB OTG support (high-power adapters may
 These frames were captured on a real phone running **1.0.8**; the current build adds the Tools screen, the Wi-Fi audit and the offline cracker.
 
 | Scan screen | Network detail sheet | Capture screen | Success frame |
-|---|---|---|---|---|
+
 | ![Scan screen](docs/screenshots/screen1.jpg) | ![Network detail sheet](docs/screenshots/screen2.jpg) | ![Capture screen](docs/screenshots/screen3.jpg) | ![Success frame](docs/screenshots/screen4.jpg) |
 ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg). |
 
